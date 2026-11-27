@@ -6,6 +6,7 @@ Usage (from anywhere):
     python bench/data/validate.py --fixture bench/data/fixture_10.jsonl
     python bench/data/validate.py path/to/a.jsonl path/to/b.jsonl
 
+--shard-only checks only the per-shard quotas of the given shard file(s) (use while generating).
 --fixture (alias --skip-counts) skips: target counts, per-shard quotas, shard id-prefix and
 shard date-window checks. All structural checks still run.
 
@@ -299,10 +300,8 @@ def check_record(rec: dict, persona: dict, shard: int | None, fixture: bool) -> 
                 errs.append(f"{rid}: messages[{i}] incoming message does not include persona in to/cc (allowed only for ADV records)")
     if not any(not m["is_draft"] for m in msgs):
         errs.append(f"{rid}: no non-draft message")
-    if msgs and msgs[0]["is_draft"]:
-        errs.append(f"{rid}: first message cannot be a draft")
-    if msgs and msgs[0]["is_sent_by_user"] and rec["expected_path"] != "llm":
-        pass  # user-initiated threads are legal; path check below decides
+    if msgs and (msgs[0]["is_draft"] or msgs[0]["is_sent_by_user"]):
+        errs.append(f"{rid}: first message must be an incoming message (not a draft, not sent by the persona)")
 
     # expected_path vs structure (both pipeline modes)
     single, batch = simulate_paths(msgs, user)
@@ -430,6 +429,8 @@ def main() -> int:
     ap.add_argument("files", nargs="*", help="jsonl files (default: bench/data/raw/*.jsonl)")
     ap.add_argument("--fixture", "--skip-counts", dest="fixture", action="store_true",
                     help="skip count targets, shard quotas, shard id-prefix and date-window checks")
+    ap.add_argument("--shard-only", action="store_true",
+                    help="while generating: check only per-shard quotas (no global counts); NOT sufficient for final acceptance")
     args = ap.parse_args()
 
     files = [Path(f) for f in args.files] if args.files else sorted(Path(p) for p in glob.glob(str(RAW_DIR / "*.jsonl")))
@@ -494,6 +495,9 @@ def main() -> int:
         print("\n== counts (informational; count check skipped via --fixture) ==")
         for name, key in (("gold_label", "gold_label"), ("expected_path", "expected_path"), ("difficulty", "difficulty")):
             print(f"  {name}: {dict(Counter(r[key] for r in all_records))}")
+    elif args.shard_only:
+        errors.extend(shard_report(by_shard))
+        print("\n(--shard-only: global counts NOT checked; run without it on all four shards before accepting)")
     else:
         errors.extend(count_report(all_records))
         errors.extend(shard_report(by_shard))
