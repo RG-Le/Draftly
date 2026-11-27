@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-27T16:33:46+00:00",
-  "git_commit": "4c22ac1",
+  "generated_at": "2026-11-27T19:03:15+00:00",
+  "git_commit": "3182ab2",
   "environment": {
     "python": "3.12.6",
     "node": "v22.18.0",
@@ -10,17 +10,17 @@
   "reproduce": "source bench/scripts/env.sh && \"$BENCH_PY\" bench/scripts/collect_tests.py",
   "offline_guarantee": "LLM (litellm.acompletion) and DB session factories are patched in unit tests; integration tests use only localhost Postgres database draftly_test with the LLM patched.",
   "totals": {
-    "tests": 157,
-    "passed": 154,
+    "tests": 166,
+    "passed": 163,
     "failed": 0,
     "xfail_or_todo": 3,
     "skipped": 0
   },
   "ai_engine": {
     "exit_code": 0,
-    "duration_s": 24.48,
-    "tests": 105,
-    "passed": 103,
+    "duration_s": 20.94,
+    "tests": 107,
+    "passed": 105,
     "failed": 0,
     "errors": 0,
     "xfailed": 2,
@@ -46,9 +46,9 @@
       "tool": "pytest-cov (coverage.py, statement/line coverage)",
       "scope": "all files under ai-engine/src (unexecuted files count as 0%)",
       "total": {
-        "statements": 1129,
-        "covered": 748,
-        "line_pct": 66.25
+        "statements": 1130,
+        "covered": 749,
+        "line_pct": 66.28
       },
       "target_modules": {
         "statements": 598,
@@ -84,9 +84,9 @@
           "line_pct": 70.27
         },
         "src/config/settings.py": {
-          "statements": 37,
-          "covered": 34,
-          "line_pct": 91.89
+          "statements": 38,
+          "covered": 35,
+          "line_pct": 92.11
         },
         "src/infrastructure/database/models.py": {
           "statements": 106,
@@ -168,9 +168,9 @@
   },
   "gateway": {
     "exit_code": 0,
-    "duration_s": 2.3,
-    "tests": 52,
-    "passed": 51,
+    "duration_s": 1.77,
+    "tests": 59,
+    "passed": 58,
     "failed": 0,
     "todo": 1,
     "skipped": 0,
@@ -184,19 +184,18 @@
       "tool": "node --experimental-test-coverage (V8) -> lcov",
       "scope_loaded_files": "src files imported by at least one test",
       "loaded_files_total": {
-        "statements": 718,
-        "covered": 682,
-        "line_pct": 94.99
+        "statements": 1014,
+        "covered": 846,
+        "line_pct": 83.43
       },
       "approx_all_src": {
         "note": "loaded-file lines + non-blank/non-comment lines of never-loaded src files (excl. migrations) as 0%; approximate",
-        "statements": 4116,
-        "covered": 682,
-        "line_pct": 16.57,
+        "statements": 4234,
+        "covered": 846,
+        "line_pct": 19.98,
         "unloaded_files": {
           "src/config/index.ts": 69,
           "src/domain/connectors/connection.repository.ts": 97,
-          "src/domain/connectors/email.repository.ts": 200,
           "src/domain/connectors/gmail.adapter.ts": 362,
           "src/domain/entities/index.ts": 122,
           "src/domain/users/repository.ts": 39,
@@ -210,7 +209,7 @@
           "src/infrastructure/http/middleware/rate-limiter.ts": 52,
           "src/infrastructure/http/middleware/request-logger.ts": 29,
           "src/infrastructure/http/routes/auth.ts": 181,
-          "src/infrastructure/http/routes/connections.ts": 739,
+          "src/infrastructure/http/routes/connections.ts": 750,
           "src/infrastructure/http/routes/health.ts": 33,
           "src/infrastructure/http/routes/history.ts": 42,
           "src/infrastructure/http/routes/inbox.ts": 61,
@@ -222,7 +221,7 @@
           "src/infrastructure/workers/auto-sync.service.ts": 46,
           "src/infrastructure/workers/draft-sync.worker.ts": 172,
           "src/infrastructure/workers/gmail-sync.worker.ts": 227,
-          "src/infrastructure/workers/send-reply.worker.ts": 162
+          "src/infrastructure/workers/send-reply.worker.ts": 173
         }
       },
       "line_numbers_note": "lcov lines refer to tsx-transpiled output (types/blank lines stripped), so percentages are valid but line numbers do not match source",
@@ -231,6 +230,11 @@
           "statements": 117,
           "covered": 117,
           "line_pct": 100.0
+        },
+        "src/domain/connectors/email.repository.ts": {
+          "statements": 296,
+          "covered": 164,
+          "line_pct": 55.41
         },
         "src/domain/connectors/registry.ts": {
           "statements": 77,

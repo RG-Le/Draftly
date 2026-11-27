@@ -61,6 +61,30 @@ for (const g of groups) {
       sendAttemptSequencesHistogram: hist(draftIds.map((d) => (saBy.get(d) || []).join(','))),
     },
   };
+  const { rows: sf } = await pool.query(`SELECT count(*)::int n FROM draft_actions WHERE draft_id = ANY($1) AND action_type='send_failed'`, [draftIds]);
+  rec.db.sendFailedActionRows = sf[0].n;
+  if (exhaust) {
+    // Recovery (post-WP9): the mock no longer injects failures; re-approve each exhausted draft and expect exactly one delivery.
+    await mockReset();
+    const t1 = Date.now();
+    const rhttp = (await Promise.all(tg.map((t) => api('POST', `/connections/gmail/threads/${t.thread.id}/approve`, t.user)))).map((r) => r.status);
+    while (Date.now() - t1 < 30_000) {
+      const { rows } = await pool.query(`SELECT count(*)::int n FROM drafts WHERE id = ANY($1) AND status='sent'`, [draftIds]);
+      if (rows[0].n === PER) break;
+      await sleep(1000);
+    }
+    await sleep(3000);
+    const rs = (await mockCalls()).filter(isSend);
+    const rper = tg.map((t) => rs.filter((x) => x.threadId === t.thread.externalThreadId && x.status === 200).length);
+    const { rows: rst } = await pool.query(`SELECT status, count(*)::int n FROM drafts WHERE id = ANY($1) GROUP BY 1`, [draftIds]);
+    rec.recovery = {
+      note: 're-approve after retry exhaustion',
+      reApproveHttpStatusCounts: hist(rhttp),
+      draftFinalStatus: Object.fromEntries(rst.map((r) => [r.status, r.n])),
+      successfulSendsTotal: rper.reduce((a, b) => a + b, 0),
+      duplicateSends: rper.reduce((a, n) => a + Math.max(0, n - 1), 0),
+    };
+  }
   console.log(JSON.stringify(rec));
   out.push(rec);
 }

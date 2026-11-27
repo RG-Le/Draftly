@@ -105,6 +105,7 @@ def _offline_settings(monkeypatch):
     fake = SimpleNamespace(
         llm_primary_model="test/primary", llm_fallback_model="test/fallback",
         gemini_api_key=None, openrouter_api_key=None, openai_api_key=None, openai_base_url=None,
+        llm_timeout_seconds=30.0,
     )
     monkeypatch.setattr(llm_service, "get_settings", lambda: fake)
     return fake

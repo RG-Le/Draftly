@@ -402,7 +402,7 @@ export async function editDraft(input: EditDraftInput): Promise<any> {
   return apiRequest({
     path: `/api/v1/connections/gmail/threads/${threadId}/draft`,
     method: 'PUT',
-    body: { content }
+    body: { content, expectedVersion }
   });
 }
 

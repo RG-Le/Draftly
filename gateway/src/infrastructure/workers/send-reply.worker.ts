@@ -58,6 +58,9 @@ export interface SendReplyJobData {
  */
 export async function enqueueSendReply(data: SendReplyJobData): Promise<string> {
   const queue = getSendReplyQueue();
+  // A retained failed job (retries exhausted, draft now send_failed) would swallow this add via the jobId dedup
+  const previous = await queue.getJob(`send-reply-${data.draftId}`);
+  if (previous && (await previous.isFailed())) await previous.remove();
   const job = await queue.add('send', data, {
     jobId: `send-reply-${data.draftId}`, // Idempotency: only one send per draft
   });
@@ -214,6 +217,19 @@ export function startSendReplyWorker(): Worker {
         started_at: new Date(job.processedOn || Date.now()),
         completed_at: new Date(),
       });
+
+      // Retries exhausted: don't leave the draft stuck in 'approved'. Move it to the recoverable 'send_failed' status.
+      if (job.attemptsMade >= (job.opts.attempts ?? 1)) {
+        const emailRepo = new EmailRepository(db);
+        if (await emailRepo.markDraftSendFailed(draftId)) {
+          await db('draft_actions').insert({
+            draft_id: draftId,
+            user_id: userId,
+            action_type: 'send_failed',
+            metadata: JSON.stringify({ attempts: job.attemptsMade, error: err.message }),
+          });
+        }
+      }
     }
   });
   worker.on('error', (err) => {

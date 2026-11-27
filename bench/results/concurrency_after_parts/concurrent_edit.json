@@ -1,0 +1,67 @@
+{
+  "scenario": "concurrent_edit",
+  "params": {
+    "mode": "read_then_write_expectedVersion",
+    "trials": 200,
+    "concurrentPutsPerTrial": 10,
+    "totalPuts": 2000,
+    "startVersionHistogram": {
+      "1": 200
+    },
+    "expectedFinalVersionIfSerialised": 11,
+    "requestsInFlightPerBatch": 200
+  },
+  "http": {
+    "statusCounts": {
+      "200": 200,
+      "409": 1800
+    },
+    "fireMs": 10582,
+    "successfulPutsPerTrialHistogram": {
+      "1": 200
+    },
+    "conflict409WithCurrentVersion": 1800
+  },
+  "lostUpdates": {
+    "finalVersionHistogram": {
+      "2": 200
+    },
+    "meanFinalVersion": 2,
+    "trialsWithFinalVersionBelowExpected": 0,
+    "trialsWithFinalVersionBelowExpectedRate": 0,
+    "versionIncrementsLostTotal": 0,
+    "versionIncrementsLostRate": 0,
+    "meanDistinctVersionStampsInDraftActionsPerTrial": 1,
+    "editRowsInDraftActionsTotal": 200,
+    "trialsWithDuplicateVersionNumbersInDraftActions": 0,
+    "trialsWithDuplicateVersionNumbersRate": 0,
+    "duplicateVersionRowsTotal": 0,
+    "trialsWhereClientsWereAckedTheSameVersionTwice": 0
+  },
+  "contentSurvival": {
+    "distinctPutContentsPerTrial": 10,
+    "survivingContentsPerTrial": 1,
+    "note": "Acknowledged (HTTP 200) edits that did not survive: all but the last committed one per trial. Rejected PUTs (409/428) were never acknowledged, so they are not lost updates.",
+    "acknowledgedEditsTotal": 200,
+    "acknowledgedEditsOverwrittenTotal": 0,
+    "acknowledgedEditsOverwrittenRate": 0,
+    "rejectedWritesTotal": 1800,
+    "finalContentIsOneOfThePuts": 200,
+    "finalContentEqualsPutAckedWithHighestVersion": 200,
+    "finalContentEqualsLastEditRowSnapshot": 200
+  },
+  "draftSync": {
+    "note": "draft-sync jobId = draft-sync-<action>-<draftId>; BullMQ drops later identical ids while the job exists (completed jobs retained, last 200). So K PUTs coalesce into <=1 create (+ <=1 update) per draft.",
+    "mockDraftsCreate": 200,
+    "mockDraftsUpdate": 0,
+    "mockDraftsCreateOrUpdateTotal": 200,
+    "expectedCallsIfNoDedup": 2000,
+    "settledAfterMs": 31783,
+    "putsPerMockCall": 10,
+    "draftsWithExternalDraftIdSet": 200,
+    "gmailDraftsReceivingAnyWrite": 200,
+    "gmailDraftBodyEqualsFinalDbContent": 200,
+    "gmailDraftBodyStaleVsFinalDb": 0
+  },
+  "measuredAt": "2026-11-27T18:58:42.491Z"
+}

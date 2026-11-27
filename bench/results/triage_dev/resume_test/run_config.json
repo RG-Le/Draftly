@@ -1,0 +1,11 @@
+{
+  "arm": "single",
+  "batch_size": 25,
+  "repeat": 1,
+  "limit": 10,
+  "seed": 0,
+  "dataset": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\data\\fixture_10.jsonl",
+  "dataset_sha256": "93275fcdc8b0a0c9180f63b614e23926082de2c231050b65c611eb5a03754fb0",
+  "n_threads": 10,
+  "concurrency": 1
+}

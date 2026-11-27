@@ -1,0 +1,6 @@
+{"unit": "batch|r0|pers_engmgr|c0", "n_threads": 2, "wall_ms": 1165.1, "n_calls": 1}
+{"unit": "batch|r0|pers_designer|c0", "n_threads": 2, "wall_ms": 1186.7, "n_calls": 1}
+{"unit": "batch|r0|pers_sales|c0", "n_threads": 2, "wall_ms": 1136.7, "n_calls": 1}
+{"unit": "batch|r0|pers_founder|c0", "n_threads": 2, "wall_ms": 1068.9, "n_calls": 1}
+{"unit": "batch|r0|pers_gradstudent|c0", "n_threads": 1, "wall_ms": 1159.2, "n_calls": 1}
+{"unit": "batch|r0|pers_recruiter|c0", "n_threads": 1, "wall_ms": 117.9, "n_calls": 0}

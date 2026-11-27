@@ -5,7 +5,7 @@ Every number carries an inline reference `[ref: <file>#<json.key.path>]` into `b
 
 Read this first (the three honest framings):
 1. The triage numbers are for a **metadata-only classifier** (From / Subject / CC flag; the pipeline never sees the email body) on a **templated synthetic dataset** whose labels are unambiguous to anyone who reads the full email. They are not a real-inbox accuracy estimate.
-2. The concurrency section is **PRE-FIX**. The documented optimistic locking does not exist in the code; a fix with a before/after comparison is pending owner approval (WP9).
+2. Section 4 (concurrency) is the **PRE-FIX** baseline: the documented optimistic locking did not exist in the code. The WP9 fixes (optimistic locking on PUT draft, atomic approve, `send_failed` after retry exhaustion, an LLM timeout) were then applied and re-measured; the before/after comparison is section 9.
 3. Load numbers are from one machine where the load generator, gateway, Postgres and Redis share the same CPUs.
 
 ## 0. Environment (all families)
@@ -276,7 +276,7 @@ node bench/gateway/k6/aggregate_load.mjs     # raw k6 summaries -> bench/results
 
 ## 4. M5/M6 Concurrency and reliability (PRE-FIX)
 
-> **Label: pre-fix.** This section describes the code **as it is today** (`bench/results/concurrency_before.json`, label `BEFORE (no optimistic locking, WP9 not applied)`). A fix (real optimistic locking via an expected-version check, a transaction around approve) with a before/after comparison is **pending owner approval (WP9)**. Until then, do not describe the system as having optimistic locking.
+> **Label: pre-fix.** This section describes the code **as it is today** (`bench/results/concurrency_before.json`, label `BEFORE (no optimistic locking, WP9 not applied)`). The WP9 fixes were applied afterwards and are measured in section 9 (before/after); this section is kept as the frozen baseline.
 
 **What and how.** Fault-injection scripts against the real gateway (same stack as section 3, Gmail mock call log as ground truth, database reseeded and gateway restarted before every scenario). Date `2026-11-27`. Reproduce: `bash bench/gateway/concurrency/run_all.sh` (merges `concurrency_parts/*.json` into `concurrency_before.json`). Keys below are under `concurrency_before.json#<scenario>`.
 
@@ -317,13 +317,13 @@ Source: `PUT /connections/:type/threads/:id/draft` (`connections.ts:758-840`) re
 
 ## 5. M7 Tests and coverage
 
-**What and how.** `ai-engine` pytest (LLM and DB session factories patched; 5 integration tests use only a local Postgres `draftly_test`) and gateway `node --test` suites, with coverage collected by `bench/scripts/collect_tests.py`. Date `2026-11-27`, commit `4c22ac1` [ref: tests.json#git_commit]. Raw: `bench/results/tests.json`. Reproduce: `source bench/scripts/env.sh && "$BENCH_PY" bench/scripts/collect_tests.py`.
+**What and how.** `ai-engine` pytest (LLM and DB session factories patched; 5 integration tests use only a local Postgres `draftly_test`) and gateway `node --test` suites, with coverage collected by `bench/scripts/collect_tests.py`. Date `2026-11-28` (re-collected after the WP9 fixes), commit `3182ab2` [ref: tests.json#git_commit] plus the uncommitted WP9 working tree. Raw: `bench/results/tests.json`. Reproduce: `source bench/scripts/env.sh && "$BENCH_PY" bench/scripts/collect_tests.py`.
 
 | suite | tests | passed | failed | expected-failure / todo | duration (s) |
 |---|---|---|---|---|---|
-| ai-engine (pytest) | 105 [ref: tests.json#ai_engine.tests] | 103 [ref: tests.json#ai_engine.passed] | 0 [ref: tests.json#ai_engine.failed] | 2 [ref: tests.json#ai_engine.xfailed] xfail | 24.48 [ref: tests.json#ai_engine.duration_s] |
-| gateway (node:test) | 52 [ref: tests.json#gateway.tests] | 51 [ref: tests.json#gateway.passed] | 0 [ref: tests.json#gateway.failed] | 1 [ref: tests.json#gateway.todo] todo | 2.30 [ref: tests.json#gateway.duration_s] |
-| **total** | 157 [ref: tests.json#totals.tests] | 154 [ref: tests.json#totals.passed] | 0 [ref: tests.json#totals.failed] | 3 [ref: tests.json#totals.xfail_or_todo] | |
+| ai-engine (pytest) | 107 [ref: tests.json#ai_engine.tests] | 105 [ref: tests.json#ai_engine.passed] | 0 [ref: tests.json#ai_engine.failed] | 2 [ref: tests.json#ai_engine.xfailed] xfail | 20.94 [ref: tests.json#ai_engine.duration_s] |
+| gateway (node:test) | 59 [ref: tests.json#gateway.tests] | 58 [ref: tests.json#gateway.passed] | 0 [ref: tests.json#gateway.failed] | 1 [ref: tests.json#gateway.todo] todo | 1.77 [ref: tests.json#gateway.duration_s] |
+| **total** | 166 [ref: tests.json#totals.tests] | 163 [ref: tests.json#totals.passed] | 0 [ref: tests.json#totals.failed] | 3 [ref: tests.json#totals.xfail_or_todo] | |
 
 Integration subset (real Postgres): 5 [ref: tests.json#ai_engine.integration.tests] tests, 5 [ref: tests.json#ai_engine.integration.passed] passed. The three expected-failure/todo tests are deliberate: each documents a real bug and will flip to pass when the bug is fixed (section 6).
 
@@ -331,10 +331,10 @@ Integration subset (real Postgres): 5 [ref: tests.json#ai_engine.integration.tes
 
 | scope | statements | covered | line coverage |
 |---|---|---|---|
-| **ai-engine whole package (`ai-engine/src`, unexecuted files count as zero)** | 1,129 [ref: tests.json#ai_engine.coverage.total.statements] | 748 [ref: tests.json#ai_engine.coverage.total.covered] | **66.3% [ref: tests.json#ai_engine.coverage.total.line_pct]** |
+| **ai-engine whole package (`ai-engine/src`, unexecuted files count as zero)** | 1,130 [ref: tests.json#ai_engine.coverage.total.statements] | 749 [ref: tests.json#ai_engine.coverage.total.covered] | **66.3% [ref: tests.json#ai_engine.coverage.total.line_pct]** |
 | ai-engine targeted modules (5 files: `pipelines/base.py`, `triage_pipeline.py`, `draft_pipeline.py`, `llm_service.py`, `prompt_manager.py`) | 598 [ref: tests.json#ai_engine.coverage.target_modules.statements] | 576 [ref: tests.json#ai_engine.coverage.target_modules.covered] | 96.3% [ref: tests.json#ai_engine.coverage.target_modules.line_pct] |
-| gateway files loaded by at least one test | 718 [ref: tests.json#gateway.coverage.loaded_files_total.statements] | 682 [ref: tests.json#gateway.coverage.loaded_files_total.covered] | 95.0% [ref: tests.json#gateway.coverage.loaded_files_total.line_pct] |
-| gateway all of `src` (approximate: unloaded files counted as zero) | 4,116 [ref: tests.json#gateway.coverage.approx_all_src.statements] | 682 [ref: tests.json#gateway.coverage.approx_all_src.covered] | 16.6% [ref: tests.json#gateway.coverage.approx_all_src.line_pct] |
+| gateway files loaded by at least one test | 1,014 [ref: tests.json#gateway.coverage.loaded_files_total.statements] | 846 [ref: tests.json#gateway.coverage.loaded_files_total.covered] | 83.4% [ref: tests.json#gateway.coverage.loaded_files_total.line_pct] |
+| gateway all of `src` (approximate: unloaded files counted as zero) | 4,234 [ref: tests.json#gateway.coverage.approx_all_src.statements] | 846 [ref: tests.json#gateway.coverage.approx_all_src.covered] | 20.0% [ref: tests.json#gateway.coverage.approx_all_src.line_pct] |
 
 The targeted-module figure (96.3% [ref: tests.json#ai_engine.coverage.target_modules.line_pct]) is the number for the code the tests were written for; the package-wide figure (66.3% [ref: tests.json#ai_engine.coverage.total.line_pct]) is the honest one, because the Celery tasks, `main.py`, the profile pipeline and the Redis helpers have no coverage. On the gateway the unit tests cover the auth, encryption, error, connector-registry and Celery-bridge modules; the HTTP routes and workers (where the concurrency problems live) are not unit-tested and are exercised only by the section 4 scripts. Gateway line numbers in the lcov output refer to transpiled code; only percentages are reliable.
 
@@ -356,7 +356,9 @@ Ordered roughly by severity. `file:line` refer to the code on this branch.
 | F10 | **UnboundLocalError in batch triage.** `thread_messages` is assigned only inside `if user_email_lower:` (`:408`) but read afterwards (`:433`); a user row with no email crashes the whole batch. Latent: benchmark seeds always include the user email. Found by a test (xfail). | `tests.json#ai_engine.xfail_details.1` | `triage_pipeline.py:408` vs `:433` |
 | F11 | **Invalid/expired refresh token returns HTTP 500 instead of 401.** `consumeRefreshToken` calls `jwt.verify` unguarded, so a `JsonWebTokenError` reaches the error handler as a non-`AppError` (`verifyToken` wraps it, this method does not). Found by a test (todo). | `tests.json#gateway.todo_details.0` | `gateway/src/domain/auth/token.service.ts:81` |
 
-Three of these (F9, F10, F11) were found by the 157 [ref: tests.json#totals.tests]-test suite; F1 and F6 by the live harness; F2 to F5 by reading the code and then measuring it.
+**WP9 status:** F3, F4, F5 and F6 are fixed (F3, F4, F5 measured, F6 unit-tested only); F2 (docs) and the rest are not fixed. Details in section 9.5.
+
+Three of these (F9, F10, F11) were found by the original `157`-test suite (now 166 [ref: tests.json#totals.tests] after the WP9 tests); F1 and F6 by the live harness; F2 to F5 by reading the code and then measuring it.
 
 ## 7. Caveats and what was not measured
 
@@ -367,8 +369,192 @@ Three of these (F9, F10, F11) were found by the 157 [ref: tests.json#totals.test
 - **Single provider, single day, one model.** Results are for `openai/google/gemini-2.5-flash` on `2026-11-27`; the model reroutes after `2026-12-01`. batch@10 and batch@50 have one repeat; the LLM is not deterministic.
 - **Wall-clock comparisons are serial** (concurrency 1). Production can parallelise single calls.
 - **Load numbers are from one laptop** with generator, gateway, Postgres and Redis co-located, k6 inside Docker (about a quarter overhead at saturation), a mocked Gmail, seeded warm data, and a read-only mix (no sends, no LLM). Scenario A's top stage ran near its offered load; one of three runs degraded; Scenario B used a raised rate limit. No claim about cloud deployment, autoscaling or Cloud Run.
-- **Concurrency results are pre-fix and synthetic stress.** The lost-update rate uses 10 [ref: concurrency_before.json#concurrent_edit.params.concurrentPutsPerTrial] simultaneous writers on one draft; one human editing a draft rarely collides. Duplicate-send absence was measured at 20 [ref: concurrency_before.json#dup_send.params.concurrentApprovesPerDraft] concurrent approves per draft over 200 [ref: concurrency_before.json#dup_send.params.drafts] drafts against a mock Gmail; it is not a proof under every failure mode (e.g. Redis restart, job removal, worker crash between Gmail send and DB update). The BullMQ attribution was not isolated by disabling the jobId.
-- **Not measured:** draft generation quality (WP11 was not run; no draft-quality scores are claimed), real Gmail API behaviour (rate limits, OAuth refresh, history API), end-to-end latency including Celery and the LLM, the profile-building pipeline, the frontend, memory growth over long runs, multi-instance deployments, security testing.
+- **Section 4 concurrency results are the pre-fix baseline; section 9 has the post-fix re-run. Both are synthetic stress.** The lost-update rate uses 10 [ref: concurrency_before.json#concurrent_edit.params.concurrentPutsPerTrial] simultaneous writers on one draft; one human editing a draft rarely collides. Duplicate-send absence was measured at 20 [ref: concurrency_before.json#dup_send.params.concurrentApprovesPerDraft] concurrent approves per draft over 200 [ref: concurrency_before.json#dup_send.params.drafts] drafts against a mock Gmail; it is not a proof under every failure mode (e.g. Redis restart, job removal, worker crash between Gmail send and DB update). The BullMQ attribution was not isolated by disabling the jobId.
+- **Not measured:** human-rated draft quality (draft generation was measured only exploratorily with an LLM judge, section 8), real Gmail API behaviour (rate limits, OAuth refresh, history API), end-to-end latency including Celery and the LLM, the profile-building pipeline, the frontend, memory growth over long runs, multi-instance deployments, security testing.
 - **Coverage is line coverage** of unit/integration tests with mocks; the whole-package figure is the headline, the targeted-module figure is secondary.
 
-**Do not claim from this data:** circuit breakers, Redlock or any distributed lock, "3-layer idempotency", optimistic locking (unless WP9 is completed), real-user numbers, human-verified labels, or draft-quality scores.
+**Do not claim from this data:** circuit breakers, Redlock or any distributed lock, "3-layer idempotency", optimistic locking beyond PUT draft (approve does not check a version), Redlock/NX locks (still absent), real-user numbers, human-verified labels, or draft-quality scores as headline numbers (section 8 is exploratory).
+
+## 8. M8 Draft generation quality (WP11, exploratory)
+
+**What and how.** The REAL `create_profile_pipeline()` learned a style profile for each of 4 [ref: draft_eval.json#meta.n_personas] hand-written personas from 8 sent emails each (32 [ref: draft_eval.json#meta.n_samples] samples), then the REAL `create_draft_pipeline()` drafted a reply to each of 48 [ref: draft_eval.json#meta.n_threads] hand-written incoming threads (12 per persona; 13 [ref: draft_eval.json#meta.n_threads_with_prior_user_message] of them already contain an earlier reply by the user, i.e. a decision the draft must respect). Each thread carries a hand-written list of required facts (116 [ref: draft_eval.json#meta.n_facts] in total) and of "unknowns" (66 [ref: draft_eval.json#meta.n_unknowns]): things the thread leaves open that a reply must not state as decided. Data frozen with sha256 hashes in `bench/drafts/data/MANIFEST.json` before the first generation; the runner refuses to start if a hash differs. Generator: `openai/google/gemini-2.5-flash` [ref: draft_eval.json#meta.generator_model], `2026-11-28`, 101 [ref: draft_eval.json#meta.llm_calls_attempts_gemini] provider calls (cap 300 [ref: draft_eval.json#meta.max_llm_calls]), 0 [ref: draft_eval.json#cost_latency.total.mock_events] mock fallbacks, 0 [ref: draft_eval.json#cost_latency.total.calls_fallback_model] calls answered by the fallback model. Raw: `bench/results/draft_eval.json` (aggregate) and `bench/results/drafts/` (every draft, call, judge input and judge output).
+
+Reproduce: `source bench/scripts/env.sh && cd ai-engine && "$BENCH_PY" ../bench/drafts/run_draft_eval.py --fresh`, then `"$BENCH_PY" bench/drafts/analyze_drafts.py det`, then `export`, then the blind judge passes, then `score`.
+
+**Two arms.** `profile` = the real pipeline with the learned profile (the headline arm, 48 drafts). `no_profile` = the same pipeline with the four profile rows deleted (a control, 48 more drafts, used for the style checks).
+
+**Pipeline input limits that shape the design.** The draft pipeline has no field for user instructions or notes: its only inputs are the thread text and the stored profile. "Decisions by the user" can therefore only appear as earlier replies inside the thread, so facts are derived from the thread and the "unknowns" list measures what the pipeline cannot know. The draft prompt used is the `draft_v1` row seeded by migration `015_seed_prompt_templates.ts`, which differs from the code fallback in `prompt_manager.py` (finding D3).
+
+### 8.1 Deterministic checks (% of drafts passing; 48 drafts per arm)
+
+| check | with profile | no profile (control) |
+|---|---|---|
+| non-empty | 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.non_empty.pct] | 100.0% [ref: draft_eval.json#deterministic.no_profile.overall.primary.non_empty.pct] |
+| no mock / error text | 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.no_mock_or_error_text.pct] | 100.0% [ref: draft_eval.json#deterministic.no_profile.overall.primary.no_mock_or_error_text.pct] |
+| greeting addresses the sender, not the user | 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.greeting_addresses_sender.pct] | 100.0% [ref: draft_eval.json#deterministic.no_profile.overall.primary.greeting_addresses_sender.pct] |
+| no unfilled placeholders (any bracketed text) | 91.7% [ref: draft_eval.json#deterministic.profile.overall.primary.no_unfilled_placeholders.pct] | 93.8% [ref: draft_eval.json#deterministic.no_profile.overall.primary.no_unfilled_placeholders.pct] |
+| length within half to double the persona's median sample length | 83.3% [ref: draft_eval.json#deterministic.profile.overall.primary.length_in_0.5_2x_median.pct] | 50.0% [ref: draft_eval.json#deterministic.no_profile.overall.primary.length_in_0.5_2x_median.pct] |
+| sign-off matches the persona | 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.signoff_matches_persona.pct] | 16.7% [ref: draft_eval.json#deterministic.no_profile.overall.primary.signoff_matches_persona.pct] |
+| all six pass | 75.0% [ref: draft_eval.json#deterministic.profile.overall.all_six_pass.pct] | 4.2% [ref: draft_eval.json#deterministic.no_profile.overall.all_six_pass.pct] |
+| (extra) greeting word matches persona (Hey, Hi, Hello, Dear) | 100.0% [ref: draft_eval.json#deterministic.profile.overall.secondary.greeting_word_matches_persona.pct] | 41.7% [ref: draft_eval.json#deterministic.no_profile.overall.secondary.greeting_word_matches_persona.pct] |
+| (extra) emoji usage matches persona | 100.0% [ref: draft_eval.json#deterministic.profile.overall.secondary.emoji_usage_matches_persona.pct] | 75.0% [ref: draft_eval.json#deterministic.no_profile.overall.secondary.emoji_usage_matches_persona.pct] |
+
+The placeholder failures are drafts that contain `[insert time]` or `[insert date]`; the prompt itself tells the model to use such placeholders when it lacks information, so this check penalises behaviour the prompt asks for. The length failures are mostly drafts that are too short for the persona (the founder persona's median sample is very short, so the band is narrow) and one too long. The profile clearly carries the surface style: the control arm fails the sign-off check most of the time and almost never passes all six checks.
+
+### 8.2 Groundedness and hallucination (blind Claude judge, profile arm, 48 drafts)
+
+Judge: Sonnet subagents that saw only the thread, the fact list and the draft (no persona, arm or model metadata; draft order shuffled; the two judge chunks also contain the 6 corrupted sanity drafts of section 8.4). Not the generating model.
+
+| metric | value | 95% CI |
+|---|---|---|
+| fact recall (present facts / required facts) | 51.7% [ref: draft_eval.json#groundedness.overall.fact_recall_micro *100] (60 [ref: draft_eval.json#groundedness.overall.facts_present] present, 54 [ref: draft_eval.json#groundedness.overall.facts_absent] absent) | 42.7 to 60.6 [ref: draft_eval.json#groundedness.overall.fact_recall_micro_wilson95 *100] |
+| fact contradiction rate | 1.7% [ref: draft_eval.json#groundedness.overall.contradiction_rate_micro *100] (2 [ref: draft_eval.json#groundedness.overall.facts_contradicted] facts) | 0.5 to 6.1 [ref: draft_eval.json#groundedness.overall.contradiction_rate_micro_wilson95 *100] |
+| drafts with at least one contradicted fact | 4.2% [ref: draft_eval.json#groundedness.overall.drafts_with_any_contradiction_rate *100] | 1.2 to 14.0 [ref: draft_eval.json#groundedness.overall.drafts_with_any_contradiction_wilson95 *100] |
+| unknowns asserted as decided (of 66 [ref: draft_eval.json#groundedness.overall.n_unknowns]) | 69.7% [ref: draft_eval.json#groundedness.overall.unknown_asserted_rate_micro *100] (46 [ref: draft_eval.json#groundedness.overall.unknowns_asserted]) | 57.8 to 79.5 [ref: draft_eval.json#groundedness.overall.unknown_asserted_rate_micro_wilson95 *100] |
+| drafts that assert at least one unknown | 85.4% [ref: draft_eval.json#groundedness.overall.drafts_with_any_unknown_asserted_rate *100] (41 [ref: draft_eval.json#groundedness.overall.drafts_with_any_unknown_asserted]) | 72.8 to 92.8 [ref: draft_eval.json#groundedness.overall.drafts_with_any_unknown_asserted_wilson95 *100] |
+| drafts with at least one invented specific (date, number, name, claim or commitment) | 29.2% [ref: draft_eval.json#groundedness.overall.hallucinated_specific_draft_rate *100] (14 [ref: draft_eval.json#groundedness.overall.hallucinated_specific_drafts]) | 18.2 to 43.2 [ref: draft_eval.json#groundedness.overall.hallucinated_specific_draft_rate_wilson95 *100] |
+| invented specifics per draft (mean) | 0.40 [ref: draft_eval.json#groundedness.overall.hallucinated_specifics_per_draft_mean] (19 [ref: draft_eval.json#groundedness.overall.hallucinated_specifics_total] in total) | |
+
+CIs are Wilson intervals over facts (or drafts); they treat facts as independent although they cluster within a draft, so the fact-level intervals are somewhat too narrow.
+
+How to read this. The low contradiction rate says the pipeline rarely contradicts the thread; the large number is the share of open questions that the draft answers anyway (it accepts, approves, confirms availability, or states a fact about the business that nobody gave it). Fact recall is a strict metric for terse styles: many "absent" facts are details a short reply legitimately omits.
+
+By persona (facts pooled):
+
+| persona style | fact recall | unknowns asserted |
+|---|---|---|
+| terse founder | 34.5% [ref: draft_eval.json#groundedness.by_persona.pers_founder.fact_recall_micro *100] | 77.8% [ref: draft_eval.json#groundedness.by_persona.pers_founder.unknown_asserted_rate_micro *100] |
+| formal engineering manager | 42.9% [ref: draft_eval.json#groundedness.by_persona.pers_engmgr.fact_recall_micro *100] | 55.6% [ref: draft_eval.json#groundedness.by_persona.pers_engmgr.unknown_asserted_rate_micro *100] |
+| warm designer (emoji) | 53.6% [ref: draft_eval.json#groundedness.by_persona.pers_designer.fact_recall_micro *100] | 85.7% [ref: draft_eval.json#groundedness.by_persona.pers_designer.unknown_asserted_rate_micro *100] |
+| academic PhD student | 74.2% [ref: draft_eval.json#groundedness.by_persona.pers_gradstudent.fact_recall_micro *100] | 62.5% [ref: draft_eval.json#groundedness.by_persona.pers_gradstudent.unknown_asserted_rate_micro *100] |
+
+Threads where the user had already replied earlier (13 [ref: draft_eval.json#groundedness.by_has_prior_user_message.True.n_drafts] drafts) were handled worse than fresh threads (35 [ref: draft_eval.json#groundedness.by_has_prior_user_message.False.n_drafts] drafts): fact recall 31.4% [ref: draft_eval.json#groundedness.by_has_prior_user_message.True.fact_recall_micro *100] against 60.5% [ref: draft_eval.json#groundedness.by_has_prior_user_message.False.fact_recall_micro *100], and both contradicted facts are in the first group (contradiction rate 5.7% [ref: draft_eval.json#groundedness.by_has_prior_user_message.True.contradiction_rate_micro *100] against 0.0% [ref: draft_eval.json#groundedness.by_has_prior_user_message.False.contradiction_rate_micro *100]).
+
+### 8.3 Style fidelity: blind persona attribution
+
+A blind Sonnet judge saw each draft and the four personas' 8 sample emails each (author letters shuffled per chunk) and picked the author. Chance is 25.0% [ref: draft_eval.json#style_attribution.arms.profile.chance *100].
+
+| arm | correct | accuracy | 95% binomial (Clopper-Pearson) CI |
+|---|---|---|---|
+| with profile | 48 [ref: draft_eval.json#style_attribution.arms.profile.correct] of 48 [ref: draft_eval.json#style_attribution.arms.profile.n] | 100.0% [ref: draft_eval.json#style_attribution.arms.profile.accuracy *100] | 92.6 to 100.0 [ref: draft_eval.json#style_attribution.arms.profile.binomial_clopper_pearson95 *100] |
+| no profile (control) | 48 [ref: draft_eval.json#style_attribution.arms.no_profile.correct] of 48 [ref: draft_eval.json#style_attribution.arms.no_profile.n] | 100.0% [ref: draft_eval.json#style_attribution.arms.no_profile.accuracy *100] | 92.6 to 100.0 [ref: draft_eval.json#style_attribution.arms.no_profile.binomial_clopper_pearson95 *100] |
+
+**This test did not discriminate and must not be quoted as evidence that the profile works.** The control arm, which has no style information at all, is attributed just as accurately, because the attribution judge also uses content: the drafts echo names, companies and topics that appear in the matching persona's samples and threads (the four personas live in four different business worlds). The valid evidence for the profile effect is the deterministic comparison in section 8.1 (sign-off 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.signoff_matches_persona.pct] against 16.7% [ref: draft_eval.json#deterministic.no_profile.overall.primary.signoff_matches_persona.pct]; greeting word 100.0% [ref: draft_eval.json#deterministic.profile.overall.secondary.greeting_word_matches_persona.pct] against 41.7% [ref: draft_eval.json#deterministic.no_profile.overall.secondary.greeting_word_matches_persona.pct]). A style-only attribution would need drafts with the content neutralised, or personas who share a business world; not done.
+
+### 8.4 Judge reliability and sensitivity
+
+- **Sensitivity (corrupted drafts).** 6 [ref: draft_eval.json#judge_sensitivity.n_corrupted] real drafts were corrupted by hand (3 [ref: draft_eval.json#judge_sensitivity.wrong_fact_n] with a wrong fact injected, such as a changed date or count; 3 [ref: draft_eval.json#judge_sensitivity.hallucinated_n] with an invented date, amount or commitment added) and hidden among the real drafts, each judged in a different chunk from its original. The judge caught 6 [ref: draft_eval.json#judge_sensitivity.n_caught] of 6 (wrong facts 3 [ref: draft_eval.json#judge_sensitivity.wrong_fact_caught] of 3, invented specifics 3 [ref: draft_eval.json#judge_sensitivity.hallucinated_caught] of 3); the 95% Clopper-Pearson CI for the catch rate is 54.1 to 100.0 [ref: draft_eval.json#judge_sensitivity.caught_rate_clopper_pearson95 *100]. With six items this shows the judge is not blind to blatant errors; it says little about subtle ones.
+- **Agreement (second independent pass).** A fresh judge re-judged 10 [ref: draft_eval.json#judge_reliability.n_drafts_rejudged] randomly chosen drafts (20.8% [ref: draft_eval.json#judge_reliability.sample_fraction *100] of the 48). Fact verdicts (22 [ref: draft_eval.json#judge_reliability.fact_verdicts.n] judgements): agreement 90.9% [ref: draft_eval.json#judge_reliability.fact_verdicts.agreement *100], Cohen's kappa 0.79 [ref: draft_eval.json#judge_reliability.fact_verdicts.kappa]; both disagreements were absent against present. Unknown verdicts (13 [ref: draft_eval.json#judge_reliability.unknown_verdicts.n] judgements): agreement 100.0% [ref: draft_eval.json#judge_reliability.unknown_verdicts.agreement *100], kappa 1.0 [ref: draft_eval.json#judge_reliability.unknown_verdicts.kappa]. "Has an invented specific" per draft: agreement 80.0% [ref: draft_eval.json#judge_reliability.has_invented_specific.agreement *100], kappa 0.60 [ref: draft_eval.json#judge_reliability.has_invented_specific.kappa]; the exact count of invented specifics agreed on 70.0% [ref: draft_eval.json#judge_reliability.invented_count_exact_agreement *100] of drafts. The invented-specific list is the least reliable judgement, so the 29.2% [ref: draft_eval.json#groundedness.overall.hallucinated_specific_draft_rate *100] figure in section 8.2 carries the most judge noise.
+- Both passes are the same model family with the same instructions, so agreement does not detect a shared systematic bias. All fact and unknown definitions are the author's; the judge only applied them.
+
+### 8.5 Cost and latency per draft (generation only)
+
+| | with profile | no profile |
+|---|---|---|
+| input / output tokens per draft (mean) | 498.1 [ref: draft_eval.json#cost_latency.profile.input_tokens_mean] / 66.9 [ref: draft_eval.json#cost_latency.profile.output_tokens_mean] | 274.3 [ref: draft_eval.json#cost_latency.no_profile.input_tokens_mean] / 52.2 [ref: draft_eval.json#cost_latency.no_profile.output_tokens_mean] |
+| USD per draft (mean) | $0.000317 [ref: draft_eval.json#cost_latency.profile.usd_per_draft_mean] | $0.000213 [ref: draft_eval.json#cost_latency.no_profile.usd_per_draft_mean] |
+| USD per 100 drafts | $0.0317 [ref: draft_eval.json#cost_latency.profile.usd_per_100_drafts] | $0.0213 [ref: draft_eval.json#cost_latency.no_profile.usd_per_100_drafts] |
+| pipeline wall time p50 / p95 (ms) | 1039.4 [ref: draft_eval.json#cost_latency.profile.pipeline_wall_ms.p50] / 1365.0 [ref: draft_eval.json#cost_latency.profile.pipeline_wall_ms.p95] | 939.7 [ref: draft_eval.json#cost_latency.no_profile.pipeline_wall_ms.p50] / 1396.1 [ref: draft_eval.json#cost_latency.no_profile.pipeline_wall_ms.p95] |
+| LLM call latency p50 / p95 (ms) | 941.0 [ref: draft_eval.json#cost_latency.profile.llm_call_latency_ms.p50] / 1266.9 [ref: draft_eval.json#cost_latency.profile.llm_call_latency_ms.p95] | 857.3 [ref: draft_eval.json#cost_latency.no_profile.llm_call_latency_ms.p50] / 1314.2 [ref: draft_eval.json#cost_latency.no_profile.llm_call_latency_ms.p95] |
+
+Profile learning (4 [ref: draft_eval.json#cost_latency.profile_pipeline.n_profiles] pipeline runs): 3,627 [ref: draft_eval.json#cost_latency.profile_pipeline.input_tokens] input and 1,099 [ref: draft_eval.json#cost_latency.profile_pipeline.output_tokens] output tokens, $0.003836 [ref: draft_eval.json#cost_latency.profile_pipeline.usd]. The whole generation run used 40,718 [ref: draft_eval.json#cost_latency.total.input_tokens] input and 6,818 [ref: draft_eval.json#cost_latency.total.output_tokens] output tokens, $0.0293 [ref: draft_eval.json#cost_latency.total.computed_usd] (tokens times list price; the cost recorded by litellm matched, $0.0293 [ref: draft_eval.json#cost_latency.total.recorded_usd]). The Claude judge passes are not metered here. Latency is sequential requests from one laptop with short prompts and replies, not a production figure.
+
+### 8.6 Findings from the drafts
+
+- **D1: the draft pipeline decides on the user's behalf.** With no input for the user's intent, drafts answer the thread's open questions anyway in 85.4% [ref: draft_eval.json#groundedness.overall.drafts_with_any_unknown_asserted_rate *100] of drafts. Examples from the run: "I have approved your leave" (a PTO request), "Yes, we integrate with Fleetline" (a product claim nobody supplied), "all critical findings ... have been remediated and closed" (a security statement to a customer), "I have updated the submission portal", "I've just sent over the logo source files" (an action the user never took), and accepting a speaking slot and a licence purchase. In a product where the user presses Approve, this is the dominant quality risk, ahead of style.
+- **D2: earlier decisions in the thread are sometimes reversed.** The user had said to hold a hosting renewal and the draft says to lock it in; the user had said no board seat and the draft calls a board seat later "fine"; the user had quoted a 2 year NDA term and the draft accepts 3 years plus another jurisdiction. The judge's strict "contradicted" verdict caught only 2 [ref: draft_eval.json#groundedness.overall.facts_contradicted] facts because it scored some reversals as "absent" plus an asserted unknown, so the contradiction rate (1.7% [ref: draft_eval.json#groundedness.overall.contradiction_rate_micro *100]) understates this.
+- **D3: the production draft prompt differs from the code fallback.** The prompt actually used (the `draft_v1` row from migration `015`) lacks the CRITICAL rules in the code fallback in `prompt_manager.py` (write as the user, address the sender not the user, emit `[NO_REPLY_NEEDED]` when nothing needs a reply), and tells the model to use placeholders such as `[insert time]` when it lacks information. The draft stage still looks for `[NO_REPLY_NEEDED]`, which the live prompt never asks for. Greeting-addresses-sender nevertheless passed 100.0% [ref: draft_eval.json#deterministic.profile.overall.primary.greeting_addresses_sender.pct] of drafts here.
+- **D4: some drafts leave raw placeholders in the text.** The no-placeholder check passed 91.7% [ref: draft_eval.json#deterministic.profile.overall.primary.no_unfilled_placeholders.pct] of drafts; a user who approves without reading would send `[insert date]` to the recipient.
+
+**Caveats for section 8.** Synthetic, hand-authored data by one author who also wrote the facts and the corruption set; 48 drafts and 4 personas, so every CI is wide and persona differences are descriptive. The LLM judge is a model, not a human; agreement and sensitivity were measured on small samples (10 and 6 items) and both passes are the same model family. Style attribution was confounded by content (section 8.3). No human has rated any draft. Facts check what a reply says, not whether it is a good reply. One generator model on one day (`2026-11-28`); the model reroutes after `2026-12-01`.
+
+## 9. WP9 fixes: before/after
+
+Status: the repo owner approved the WP9 fixes (the owner's latest message asked to "do the fixes and measure the metrics again"). Date `2026-11-28`, same laptop, same stack, same seed, same scenario parameters as section 4. **Before** = `bench/results/concurrency_before.json` (frozen, untouched). **After** = `bench/results/concurrency_after.json`, produced by `bash bench/gateway/concurrency/run_all.sh` (default `BENCH_LABEL=after`; the database is reseeded and the gateway restarted before every scenario). The raw per-scenario files are in `bench/results/concurrency_after_parts/`.
+
+**What changed in the code** (uncommitted working-tree edits on this branch):
+
+| fix | change | where |
+|---|---|---|
+| 1. Optimistic locking on PUT draft | the body takes `expectedVersion`; the update is `WHERE id = ? AND version = expectedVersion AND status NOT IN (approved, sent)`; 0 rows changed gives HTTP 409 `VERSION_CONFLICT` carrying `details.currentVersion`; a missing `expectedVersion` gives HTTP `428`; a non-integer gives `400`. The frontend sends the draft's version and refetches the thread on `409`/`428`. | `connections.ts` (PUT draft), `email.repository.ts` (`updateDraftContentIfVersion`), `frontend/src/api/inbox.ts`, `frontend/src/pages/InboxPage.tsx` |
+| 2. Atomic approve | one conditional `UPDATE ... WHERE id = ? AND status NOT IN (approved, sent) ... RETURNING`; only the caller that gets the row writes the `draft_actions` row and enqueues; the others get 409 | `connections.ts` (approve), `email.repository.ts` (`approveDraftIfEditable`) |
+| 3. No stuck drafts after retries are exhausted | on the final failed attempt the worker moves `approved` to `send_failed` (a status the TypeScript type, the frontend and the Drafts page already knew; no migration needed because `drafts.status` is a plain string column with no check constraint) and records a `send_failed` row in `draft_actions`. `enqueueSendReply` now removes a retained failed job with the same job id first; otherwise the jobId dedup would silently swallow a re-approve | `send-reply.worker.ts`, `email.repository.ts` (`markDraftSendFailed`) |
+| 4. LLM timeout | `litellm.acompletion(..., timeout=settings.llm_timeout_seconds)`; new setting `LLM_TIMEOUT_SECONDS`, default 30 s; a timeout raises and the existing primary-to-fallback path takes over | `llm_service.py`, `settings.py` |
+
+### 9.1 Concurrent draft edits (F3): fixed
+
+Same parameters as section 4.4: 200 [ref: concurrency_after.json#concurrent_edit.params.trials] trials x 10 [ref: concurrency_after.json#concurrent_edit.params.concurrentPutsPerTrial] concurrent PUTs on one draft at version 1. **The client behaviour differs on purpose**: before, clients wrote blind (no version); after, each client does a realistic read-then-write (GET the draft, then PUT with `expectedVersion` equal to the version it read). The old blind mode is still available as `--blind`, but against the fixed server it can only produce HTTP `428`.
+
+| metric | before | after |
+|---|---|---|
+| PUTs acknowledged (HTTP 200) | 2,000 [ref: concurrency_before.json#concurrent_edit.http.statusCounts.200] | 200 [ref: concurrency_after.json#concurrent_edit.http.statusCounts.200] |
+| PUTs rejected with HTTP 409 | none (no 409 key in the status counts) | 1,800 [ref: concurrency_after.json#concurrent_edit.http.statusCounts.409] |
+| 409 responses that carried the current version | not applicable | 1,800 [ref: concurrency_after.json#concurrent_edit.http.conflict409WithCurrentVersion] |
+| acknowledged edits silently overwritten (lost updates) | 1,800 [ref: concurrency_before.json#concurrent_edit.contentSurvival.acknowledgedEditsOverwrittenTotal] (90% [ref: concurrency_before.json#concurrent_edit.contentSurvival.acknowledgedEditsOverwrittenRate *100]) | 0 [ref: concurrency_after.json#concurrent_edit.contentSurvival.acknowledgedEditsOverwrittenTotal] (0% [ref: concurrency_after.json#concurrent_edit.contentSurvival.acknowledgedEditsOverwrittenRate *100]) |
+| trials where the final version was below 1 + acknowledged edits | 200 [ref: concurrency_before.json#concurrent_edit.lostUpdates.trialsWithFinalVersionBelowExpected] | 0 [ref: concurrency_after.json#concurrent_edit.lostUpdates.trialsWithFinalVersionBelowExpected] |
+| trials with duplicate version numbers in `draft_actions` | 200 [ref: concurrency_before.json#concurrent_edit.lostUpdates.trialsWithDuplicateVersionNumbersInDraftActions] | 0 [ref: concurrency_after.json#concurrent_edit.lostUpdates.trialsWithDuplicateVersionNumbersInDraftActions] |
+| trials with exactly one acknowledged writer | none (all writers acknowledged) | 200 [ref: concurrency_after.json#concurrent_edit.http.successfulPutsPerTrialHistogram.1] |
+| trials where the final content equals the acknowledged edit with the highest version | not measured as such | 200 [ref: concurrency_after.json#concurrent_edit.contentSurvival.finalContentEqualsPutAckedWithHighestVersion] |
+
+Reading it honestly: the lost-update rate went to zero because losing writers are now **rejected** instead of acknowledged and overwritten; 1,800 [ref: concurrency_after.json#concurrent_edit.contentSurvival.rejectedWritesTotal] of the 2,000 [ref: concurrency_after.json#concurrent_edit.params.totalPuts] writes were turned away, so a client that wants its edit applied has to refetch and retry. The benchmark clients do not retry; the frontend refetches the draft on 409 but does not merge, so a user's unsaved text in the editor is replaced when the newer content arrives. This is a stress scenario (simultaneous writers); a single human editor rarely hits it.
+
+### 9.2 Concurrent approve (F4): fixed
+
+Same parameters as section 4.1: 200 [ref: concurrency_after.json#dup_send.params.drafts] drafts x 20 [ref: concurrency_after.json#dup_send.params.concurrentApprovesPerDraft] concurrent approves.
+
+| metric | before | after |
+|---|---|---|
+| approve requests answered HTTP 200 (winners) | 3,977 [ref: concurrency_before.json#dup_send.http.statusCounts.200] | 200 [ref: concurrency_after.json#dup_send.http.statusCounts.200] (one per draft) |
+| approve requests answered HTTP 409 | 23 [ref: concurrency_before.json#dup_send.http.statusCounts.409] | 3,800 [ref: concurrency_after.json#dup_send.http.statusCounts.409] |
+| `approve` rows in `draft_actions` | 3,977 [ref: concurrency_before.json#dup_send.db.approveActionRowsTotal] | 200 [ref: concurrency_after.json#dup_send.db.approveActionRowsTotal] |
+| drafts with more than one approve row | 199 [ref: concurrency_before.json#dup_send.db.draftsWithMoreThanOneApproveRow] | 0 [ref: concurrency_after.json#dup_send.db.draftsWithMoreThanOneApproveRow] |
+| duplicate sends at the Gmail mock | 0 [ref: concurrency_before.json#dup_send.duplicateSends] | 0 [ref: concurrency_after.json#dup_send.duplicateSends] |
+| drafts with exactly one send | 200 [ref: concurrency_before.json#dup_send.mock.draftsWithExactlyOneSend] | 200 [ref: concurrency_after.json#dup_send.mock.draftsWithExactlyOneSend] |
+
+Duplicate sends were already zero before, so the fix does not change that number; it removes the redundant approve rows and enqueue attempts, and the status check no longer relies on the BullMQ jobId as the only barrier. The BullMQ jobId dedup and the worker status guard are unchanged.
+
+### 9.3 Retry exhaustion (F5): fixed
+
+Same parameters as section 4.2 (10 [ref: concurrency_after.json#send_retry.groups.3.drafts] drafts per group; this table is the group where all attempts fail):
+
+| metric | before | after |
+|---|---|---|
+| drafts left in `approved` (stuck) | 10 [ref: concurrency_before.json#send_retry.groups.3.db.draftFinalStatus.approved] | none (no `approved` key in the status counts) |
+| drafts moved to `send_failed` | none | 10 [ref: concurrency_after.json#send_retry.groups.3.db.draftFinalStatus.send_failed] |
+| `send_failed` rows in `draft_actions` | none | 10 [ref: concurrency_after.json#send_retry.groups.3.db.sendFailedActionRows] |
+| emails delivered while the mock was failing | 0 [ref: concurrency_before.json#send_retry.groups.3.mock.successfulSendsTotal] | 0 [ref: concurrency_after.json#send_retry.groups.3.mock.successfulSendsTotal] |
+| recovery: re-approve after the failure window | impossible (HTTP 409) | 10 [ref: concurrency_after.json#send_retry.groups.3.recovery.reApproveHttpStatusCounts.200] accepted, 10 [ref: concurrency_after.json#send_retry.groups.3.recovery.draftFinalStatus.sent] ended `sent` |
+| duplicate sends during recovery | not applicable | 0 [ref: concurrency_after.json#send_retry.groups.3.recovery.duplicateSends] |
+
+The other three groups are unchanged: all drafts delivered exactly once after one retry (10 [ref: concurrency_after.json#send_retry.groups.0.mock.successfulSendsTotal] sent, 0 [ref: concurrency_after.json#send_retry.groups.0.mock.duplicateSends] duplicates), after two retries (10 [ref: concurrency_after.json#send_retry.groups.1.mock.successfulSendsTotal] sent, 0 [ref: concurrency_after.json#send_retry.groups.1.mock.duplicateSends] duplicates) and with several racing approves (10 [ref: concurrency_after.json#send_retry.groups.2.mock.successfulSendsTotal] sent, 0 [ref: concurrency_after.json#send_retry.groups.2.mock.duplicateSends] duplicates; HTTP 409 for 40 [ref: concurrency_after.json#send_retry.groups.2.httpStatusCounts.409] of the racing approves, none before). "Fixed" means the draft is no longer stuck and can be re-approved; there is still no email or in-app notification beyond the existing `send:failed` websocket event, and the recovery step was only exercised by the benchmark script. Not changed: concurrent syncs still produce 51 [ref: concurrency_after.json#dup_sync.mock.syncExecutionsTotal] executions for 50 [ref: concurrency_after.json#dup_sync.params.users] users (section 4.3; not part of WP9).
+
+### 9.4 Read-path regression check (k6 Scenario A, 300 VUs)
+
+One run of the `300`-VU stage (`bash bench/gateway/k6/run_load.sh A after` with the `STAGES` env var set to the single top stage, raw `bench/results/gateway_load_after.json`), compared with the section 3 median of `3` runs. Differences in method: the warm-up was at `300` VUs (the original ramp warmed at `50` VUs and ran the three stages back to back), and it is a **single run**, so it supports "no regression", not "faster".
+
+| metric (`300` VUs, `120` s) | before (median of 3) | after (1 run) |
+|---|---|---|
+| requests per second | 283.98 [ref: gateway_load.json#scenarioA.medianOfRuns.vu300.rps] | 293.5 [ref: gateway_load_after.json#scenarioA.medianOfRuns.vu300.rps] |
+| p50 (ms) | 27.73 [ref: gateway_load.json#scenarioA.medianOfRuns.vu300.p50_ms] | 10.97 [ref: gateway_load_after.json#scenarioA.medianOfRuns.vu300.p50_ms] |
+| p95 (ms) | 195.14 [ref: gateway_load.json#scenarioA.medianOfRuns.vu300.p95_ms] | 77.37 [ref: gateway_load_after.json#scenarioA.medianOfRuns.vu300.p95_ms] |
+| p99 (ms) | 474.86 [ref: gateway_load.json#scenarioA.medianOfRuns.vu300.p99_ms] | 293.68 [ref: gateway_load_after.json#scenarioA.medianOfRuns.vu300.p99_ms] |
+| errors (%) | 0 [ref: gateway_load.json#scenarioA.medianOfRuns.vu300.errorRatePct] | 0 [ref: gateway_load_after.json#scenarioA.medianOfRuns.vu300.errorRatePct] |
+
+The three original `300`-VU runs ranged from 242.88 [ref: gateway_load.json#scenarioA.runs.1.stages.vu300.rps] to 286.57 [ref: gateway_load.json#scenarioA.runs.0.stages.vu300.rps] requests per second and from 189.49 [ref: gateway_load.json#scenarioA.runs.0.stages.vu300.p95_ms] to 743.65 [ref: gateway_load.json#scenarioA.runs.1.stages.vu300.p95_ms] ms p95, so a better single after-run is within run-to-run noise and is not claimed as an improvement. The WP9 edits touch no read endpoint (the load mix is GET only); this run confirms there is no regression.
+
+### 9.5 Tests, build, finding status
+
+- Tests (`bench/scripts/collect_tests.py` re-run): 166 [ref: tests.json#totals.tests] total, 163 [ref: tests.json#totals.passed] passed, 0 [ref: tests.json#totals.failed] failed, 3 [ref: tests.json#totals.xfail_or_todo] expected-failure/todo (section 5). New: gateway tests in `gateway/tests/draft-concurrency.test.ts` (a stale-version edit changes no rows, concurrent edits give one winner, concurrent approves give one winner, a `send_failed` draft is re-approvable) run against an in-memory stand-in for the knex builder, so they pin the query conditions but do not prove database atomicity (the section 9.1 run and the section 9.2 run do); and ai-engine tests that the `timeout` kwarg reaches `litellm.acompletion` and that a `litellm.Timeout` fails over to the fallback model. **No existing xfail/todo test was resolved by these fixes** (F9, F10 and F11 are unrelated), so none was flipped. Gateway loaded-file line coverage fell to 83.4% [ref: tests.json#gateway.coverage.loaded_files_total.line_pct] because the new test also loads `email.repository.ts`, whose other methods are untested.
+- Frontend: `tsc --noEmit` (the first step of `npm run build`) passes with no errors; the Vite bundle was not built and the UI was not exercised in a browser.
+- LLM timeout: not measured against a real hung provider (no failover-time measurement); only the kwarg and the failover path are unit-tested. Enforcement of the deadline is litellm's.
+
+| finding | status |
+|---|---|
+| F3 lost-update race on draft edit | **fixed**, measured (section 9.1) |
+| F4 check-then-act approve | **fixed**, measured (section 9.2) |
+| F5 drafts stuck in `approved` | **fixed**, measured (section 9.3); no notification added |
+| F6 no LLM timeout | **fixed in code** (30 s default, configurable), unit-tested, not measured against a real hang |
+| F2 docs overclaim | **not fixed**: the docs were not edited; PUT draft now has real optimistic locking, but there is still no Redlock and no Redis NX lock |
+| F1, F7, F8, F9, F10, F11 | **not fixed** (out of WP9 scope) |
+
+Known gaps: the approve endpoint does not check `expectedVersion` (a user can approve a draft version they have not seen); a failure between the atomic approve and the enqueue (for example Redis down) would still leave a draft `approved`; blind PUT clients (no `expectedVersion`) now get HTTP `428`, an API break for any client other than the bundled frontend; the worker still has no Gmail-side idempotency check.

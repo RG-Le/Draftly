@@ -1,0 +1,67 @@
+{
+  "scenario": "dup_sync",
+  "params": {
+    "users": 50,
+    "concurrentSyncsPerUser": 20,
+    "totalSyncRequests": 1000
+  },
+  "http": {
+    "statusCounts": {
+      "200": 1000
+    },
+    "distinctJobIdsReturned": 50,
+    "fireMs": 3114
+  },
+  "mock": {
+    "totalCalls": 3009,
+    "callsByOp": {
+      "threads.list": 204,
+      "threads.get": 2805
+    },
+    "syncExecutionsTotal": 51,
+    "syncExecutionsPerUserHistogram": {
+      "1": 49,
+      "2": 1
+    },
+    "usersWithMoreThanOneExecution": 1,
+    "usersWithZeroExecutions": 0,
+    "maxExecutionsForOneUser": 2,
+    "sentMailListCalls": 51
+  },
+  "db": {
+    "before": {
+      "threads": 2500,
+      "messages": 5000
+    },
+    "after": {
+      "threads": 2500,
+      "messages": 5000
+    },
+    "duplicateThreadRows": 0
+  },
+  "celeryQueue": {
+    "lenBefore": {
+      "profile": 0,
+      "triage": 0,
+      "draft": 0
+    },
+    "lenAfter": {
+      "profile": 51,
+      "triage": 0,
+      "draft": 0
+    },
+    "pushedDuringRun": {
+      "profile": 51,
+      "triage": 0,
+      "draft": 0
+    },
+    "note": "Redis lists profile-queue/triage-queue/draft-queue (no consumer in bench). A profile-build task is pushed per sync execution while the user has no calibrated profile."
+  },
+  "dedupeFactor": {
+    "requests": 1000,
+    "executions": 51,
+    "requestsPerExecution": 19.61
+  },
+  "measuredAt": "2026-11-27T18:57:51.095Z",
+  "note": "A sync execution = one first-page threads.list (no pageToken, not q=in:sent) at the mock. enqueueGmailSync dedups only while the job is waiting/active/delayed; a completed job is removed and re-added."
+}

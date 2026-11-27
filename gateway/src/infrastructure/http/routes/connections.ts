@@ -759,10 +759,18 @@ connectionsRouter.put('/:type/threads/:id/draft', requireAuth, userRateLimitMidd
   const userId = (req as any).user.id;
   const type = req.params.type as string;
   const id = req.params.id as string;
-  const { content } = req.body;
+  const { content, expectedVersion } = req.body;
 
   if (!content || typeof content !== 'string') {
     res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'content (string) is required' } });
+    return;
+  }
+  if (expectedVersion === undefined || expectedVersion === null) {
+    res.status(428).json({ error: { code: 'PRECONDITION_REQUIRED', message: 'expectedVersion (integer) is required' } });
+    return;
+  }
+  if (!Number.isInteger(expectedVersion)) {
+    res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'expectedVersion must be an integer' } });
     return;
   }
 
@@ -792,13 +800,19 @@ connectionsRouter.put('/:type/threads/:id/draft', requireAuth, userRateLimitMidd
     return;
   }
 
-  // Update the draft's current_content and bump the version
-  const [updated] = await db('drafts').where({ id: draft.id }).update({
-    current_content: content,
-    status: 'edited',
-    version: draft.version + 1,
-    updated_at: new Date(),
-  }).returning('*');
+  // Optimistic lock: UPDATE ... WHERE id = ? AND version = expectedVersion; 0 rows means someone else wrote first
+  const updated = await emailRepo.updateDraftContentIfVersion(draft.id, expectedVersion, content);
+  if (!updated) {
+    const current = await emailRepo.findLatestDraftByThreadId(id);
+    res.status(409).json({
+      error: {
+        code: 'VERSION_CONFLICT',
+        message: 'Draft was modified by another request; reload and retry',
+        details: { currentVersion: current?.version, expectedVersion, status: current?.status },
+      },
+    });
+    return;
+  }
 
   // Record the action
   await db('draft_actions').insert({
@@ -806,7 +820,7 @@ connectionsRouter.put('/:type/threads/:id/draft', requireAuth, userRateLimitMidd
     user_id: userId,
     action_type: 'edit',
     snapshot_after: content,
-    metadata: JSON.stringify({ version: draft.version + 1 }),
+    metadata: JSON.stringify({ version: updated.version }),
   });
 
   // Sync the updated content to Gmail draft
@@ -877,11 +891,12 @@ connectionsRouter.post('/:type/threads/:id/approve', requireAuth, userRateLimitM
     return;
   }
 
-  // Update status to approved
-  await db('drafts').where({ id: draft.id }).update({
-    status: 'approved',
-    updated_at: new Date(),
-  });
+  // Atomic transition: only one concurrent approve gets the row back; the rest see 0 rows and get 409
+  const approved = await emailRepo.approveDraftIfEditable(draft.id);
+  if (!approved) {
+    res.status(409).json({ error: { code: 'CONFLICT', message: 'Draft is already approved or sent' } });
+    return;
+  }
 
   // Record the action
   await db('draft_actions').insert({

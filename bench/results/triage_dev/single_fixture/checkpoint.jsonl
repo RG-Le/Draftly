@@ -1,0 +1,10 @@
+{"unit": "single|r0|fx-01", "n_threads": 1, "wall_ms": 1336.0, "n_calls": 1}
+{"unit": "single|r0|fx-02", "n_threads": 1, "wall_ms": 1135.6, "n_calls": 1}
+{"unit": "single|r0|fx-03", "n_threads": 1, "wall_ms": 1140.1, "n_calls": 1}
+{"unit": "single|r0|fx-04", "n_threads": 1, "wall_ms": 1109.1, "n_calls": 1}
+{"unit": "single|r0|fx-05", "n_threads": 1, "wall_ms": 1143.2, "n_calls": 1}
+{"unit": "single|r0|fx-06", "n_threads": 1, "wall_ms": 142.4, "n_calls": 0}
+{"unit": "single|r0|fx-07", "n_threads": 1, "wall_ms": 148.9, "n_calls": 0}
+{"unit": "single|r0|fx-08", "n_threads": 1, "wall_ms": 151.4, "n_calls": 0}
+{"unit": "single|r0|fx-09", "n_threads": 1, "wall_ms": 124.6, "n_calls": 0}
+{"unit": "single|r0|fx-10", "n_threads": 1, "wall_ms": 129.5, "n_calls": 0}

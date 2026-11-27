@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     openai_base_url: str | None = Field(default=None, alias="OPENAI_BASE_URL")
     llm_primary_model: str = Field(default="gemini/gemini-2.0-flash", alias="LLM_PRIMARY_MODEL")
     llm_fallback_model: str = Field(default="gemini/gemini-1.5-flash", alias="LLM_FALLBACK_MODEL")
+    llm_timeout_seconds: float = Field(default=30.0, alias="LLM_TIMEOUT_SECONDS")
 
     # Budget
     llm_budget_hourly_tokens: int = Field(default=50000, alias="LLM_BUDGET_HOURLY_TOKENS")

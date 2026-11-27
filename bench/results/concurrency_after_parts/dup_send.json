@@ -1,0 +1,52 @@
+{
+  "scenario": "dup_send",
+  "params": {
+    "drafts": 200,
+    "concurrentApprovesPerDraft": 20,
+    "totalApproveRequests": 4000,
+    "requestsInFlightPerBatch": 400
+  },
+  "http": {
+    "statusCounts": {
+      "200": 200,
+      "409": 3800
+    },
+    "fireMs": 9936
+  },
+  "mock": {
+    "totalCallsByOpStatus": {
+      "messages.send:200": 200
+    },
+    "successfulSendsTotal": 200,
+    "sendCallsAnyStatusTotal": 200,
+    "draftsWithZeroSends": 0,
+    "draftsWithExactlyOneSend": 200,
+    "draftsWithMoreThanOneSend": 0,
+    "successfulSendsPerDraftHistogram": {
+      "1": 200
+    },
+    "maxSendsOnOneThread": 1,
+    "anyStatusSendsPerThreadHistogram": {
+      "1": 200
+    }
+  },
+  "duplicateSends": 0,
+  "db": {
+    "draftFinalStatus": {
+      "sent": 200
+    },
+    "deliveredSendAttemptsPerDraftHistogram": {
+      "1": 200
+    },
+    "draftsWithMoreThanOneDelivered": 0,
+    "failedSendAttemptsTotal": 0,
+    "approveActionRowsPerDraftHistogram": {
+      "1": 200
+    },
+    "approveActionRowsTotal": 200,
+    "draftsWithMoreThanOneApproveRow": 0
+  },
+  "drainMs": 41787,
+  "measuredAt": "2026-11-27T18:55:02.471Z",
+  "note": "duplicateSends = sum over drafts of max(0, successful mock sends - 1). approveActionRows >1 means several requests passed the non-transactional status check."
+}

@@ -53,6 +53,22 @@ async def test_structured_forwards_response_format_and_max_tokens(acompletion):
     assert kw["max_tokens"] == 777
 
 
+async def test_every_call_carries_the_configured_timeout(acompletion, _offline_settings):
+    acompletion.return_value = llm_response("ok")
+    await LLMService().generate("s", "u")
+    assert acompletion.await_args.kwargs["timeout"] == 30.0  # default (settings.llm_timeout_seconds)
+    _offline_settings.llm_timeout_seconds = 7.5
+    await LLMService().generate("s", "u")
+    assert acompletion.await_args.kwargs["timeout"] == 7.5
+
+
+async def test_hung_primary_times_out_and_fails_over_to_fallback_with_timeout(acompletion):
+    acompletion.side_effect = [litellm.Timeout("hung", model="test/primary", llm_provider="test"), llm_response("rescued", 5, 2)]
+    content, m = await LLMService().generate("s", "u")
+    assert content == "rescued" and m["model"] == "test/fallback"
+    assert [c.kwargs["timeout"] for c in acompletion.await_args_list] == [30.0, 30.0]
+
+
 async def test_primary_failure_falls_back_in_order_and_reports_fallback_model(acompletion):
     acompletion.side_effect = [RuntimeError("404 model discontinued"), llm_response("from fallback", 7, 3)]
     content, m = await LLMService().generate("s", "u")

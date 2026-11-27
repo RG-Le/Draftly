@@ -1,5 +1,7 @@
 // Aggregate raw k6 summaries (bench/results/gateway_load_raw/*.json) into bench/results/gateway_load.json
 //   node bench/gateway/k6/aggregate_load.mjs
+// WP9 re-measurement (single 300-VU stage, no overwrite of gateway_load.json):
+//   AGG_A_PATTERN='^A_runafter\.json$' AGG_OUT=gateway_load_after.json node bench/gateway/k6/aggregate_load.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -69,7 +71,7 @@ const result = {
 };
 
 // ---- scenario A
-const aFiles = fs.readdirSync(RAW).filter((f) => /^A_run\d+\.json$/.test(f)).sort();
+const aFiles = fs.readdirSync(RAW).filter((f) => new RegExp(process.env.AGG_A_PATTERN || '^A_run\\d+\\.json$').test(f)).sort();
 if (aFiles.length) {
   const runs = aFiles.map((f) => ({ file: f, ...read(f) }));
   const stageNames = runs[0].stages;
@@ -86,7 +88,7 @@ if (aFiles.length) {
 }
 
 // ---- scenario B
-const bFiles = fs.readdirSync(RAW).filter((f) => /^B_run\d+\.json$/.test(f)).sort();
+const bFiles = process.env.AGG_A_PATTERN ? [] : fs.readdirSync(RAW).filter((f) => /^B_run\d+\.json$/.test(f)).sort();
 if (bFiles.length) {
   const runs = bFiles.map((f) => ({ file: f, ...read(f) }));
   const stepDur = Number(process.env.STEP_S || 45);
@@ -109,9 +111,10 @@ if (bFiles.length) {
 }
 
 // ---- extra files (autocannon comparison etc.) if present
-for (const f of ['autocannon_compare.json']) {
+for (const f of process.env.AGG_A_PATTERN ? [] : ['autocannon_compare.json']) {
   const p = path.join(RAW, f);
   if (fs.existsSync(p)) result[f.replace('.json', '')] = JSON.parse(fs.readFileSync(p, 'utf8'));
 }
-fs.writeFileSync(path.join(ROOT, 'bench', 'results', 'gateway_load.json'), JSON.stringify(result, null, 2));
-console.log('wrote bench/results/gateway_load.json');
+const OUT_FILE = process.env.AGG_OUT || 'gateway_load.json';
+fs.writeFileSync(path.join(ROOT, 'bench', 'results', OUT_FILE), JSON.stringify(result, null, 2));
+console.log(`wrote bench/results/${OUT_FILE}`);

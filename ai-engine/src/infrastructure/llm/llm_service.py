@@ -111,7 +111,8 @@ class LLMService:
                 
     async def _call_model(self, model: str, kwargs: dict) -> tuple[str, dict[str, Any]]:
         """Execute liteLLM call and extract metrics."""
-        response = await litellm.acompletion(model=model, **kwargs)
+        # Client-side deadline: a hung provider call raises litellm.Timeout, which fails over to the fallback model
+        response = await litellm.acompletion(model=model, timeout=self.settings.llm_timeout_seconds, **kwargs)
         
         content = response.choices[0].message.content
         

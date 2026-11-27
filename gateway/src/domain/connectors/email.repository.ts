@@ -1,6 +1,9 @@
 import { Knex } from 'knex';
 import { EmailThread, EmailMessage } from '../entities/index.js';
 
+/** Draft statuses that can no longer be edited or approved (approved = queued for send). */
+export const NON_EDITABLE_DRAFT_STATUSES = ['approved', 'sent'];
+
 /**
  * Repository for email_threads and email_messages tables.
  */
@@ -99,6 +102,45 @@ export class EmailRepository {
       .orderBy('created_at', 'desc')
       .first();
     return row || null;
+  }
+
+  /**
+   * Optimistic-lock edit: only writes if the row is still at `expectedVersion` and not yet approved/sent.
+   * Returns the updated row, or null when 0 rows matched (stale version or no longer editable).
+   */
+  async updateDraftContentIfVersion(draftId: string, expectedVersion: number, content: string): Promise<any | null> {
+    const [row] = await this.db('drafts')
+      .where({ id: draftId, version: expectedVersion })
+      .whereNotIn('status', NON_EDITABLE_DRAFT_STATUSES)
+      .update({
+        current_content: content,
+        status: 'edited',
+        version: expectedVersion + 1,
+        updated_at: new Date(),
+      })
+      .returning('*');
+    return row || null;
+  }
+
+  /**
+   * Atomic approve: one conditional UPDATE ... WHERE status NOT IN (approved, sent) RETURNING.
+   * Exactly one of N concurrent callers gets the row back; the rest get null.
+   */
+  async approveDraftIfEditable(draftId: string): Promise<any | null> {
+    const [row] = await this.db('drafts')
+      .where({ id: draftId })
+      .whereNotIn('status', NON_EDITABLE_DRAFT_STATUSES)
+      .update({ status: 'approved', updated_at: new Date() })
+      .returning('*');
+    return row || null;
+  }
+
+  /** Send retries exhausted: approved -> send_failed (recoverable: editable and re-approvable). */
+  async markDraftSendFailed(draftId: string): Promise<boolean> {
+    const n = await this.db('drafts')
+      .where({ id: draftId, status: 'approved' })
+      .update({ status: 'send_failed', updated_at: new Date() });
+    return n > 0;
   }
 
   async upsertThread(thread: {

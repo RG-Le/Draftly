@@ -61,9 +61,11 @@ export async function preflight() {
 }
 
 export function writePart(name, obj) {
-  const dir = path.join(ROOT, 'bench', 'results', 'concurrency_parts');
+  const label = process.env.BENCH_LABEL || 'after'; // 'before' parts are the frozen pre-fix raw files
+  const dirName = label === 'before' ? 'concurrency_parts' : `concurrency_${label}_parts`;
+  const dir = path.join(ROOT, 'bench', 'results', dirName);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, name + '.json'), JSON.stringify(obj, null, 2));
-  console.log(`wrote bench/results/concurrency_parts/${name}.json`);
+  console.log(`wrote bench/results/${dirName}/${name}.json`);
 }
 export const isSend = (c) => c.op === 'messages.send' || c.op === 'drafts.send';

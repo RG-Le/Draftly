@@ -20,6 +20,7 @@ import { LoadingCard } from '../components/LoadingCard';
 import { MessageTimeline } from '../components/MessageTimeline';
 import { ThreadList } from '../components/ThreadList';
 import { getApiErrorMessage } from '../lib/api-error';
+import { ApiError } from '../lib/http';
 
 const triageFilters = [
   { key: '', label: 'All' },
@@ -193,6 +194,11 @@ export function InboxPage() {
       queryClient.invalidateQueries({ queryKey: ['sends'] });
     },
     onError: (error: any) => {
+      // 409/428 on save means the draft changed under us (stale version): refetch so the next save sends the current version
+      if (error instanceof ApiError && (error.status === 409 || error.status === 428)) {
+        queryClient.invalidateQueries({ queryKey: ['thread-detail', threadId] });
+        queryClient.invalidateQueries({ queryKey: ['drafts'] });
+      }
       pushToast({
         title: 'Action failed',
         description: getApiErrorMessage(error, 'Could not complete this draft action.'),

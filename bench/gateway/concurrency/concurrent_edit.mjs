@@ -1,8 +1,12 @@
-// WP7: K concurrent PUT /draft on the same draft, N trials (distinct drafts). Measures lost updates (no optimistic locking).
-//   node bench/gateway/concurrency/concurrent_edit.mjs [--trials 200] [--k 10] [--batch 20]
+// WP7: K concurrent PUT /draft on the same draft, N trials (distinct drafts). Measures lost updates.
+//   node bench/gateway/concurrency/concurrent_edit.mjs [--trials 200] [--k 10] [--batch 20] [--blind]
+// Default (versioned) mode is a realistic read-then-write: each client GETs the draft, then PUTs with expectedVersion = the
+// version it read. --blind reproduces the original WP7 behaviour (PUT without expectedVersion); it is only meaningful against
+// the pre-fix gateway (the fixed gateway answers 428 to every blind write).
 import { tokens, api, db, mockReset, mockCalls, sleep, hist, preflight, writePart, arg } from './lib.mjs';
 
 const T = arg('trials', 200), K = arg('k', 10), BATCH = arg('batch', 20);
+const BLIND = process.argv.includes('--blind') || process.env.BLIND === '1';
 await preflight();
 const pool = db();
 const trials = tokens.users.slice(0, T).map((u, i) => ({ i, user: u, thread: u.threads[0] })); // K req/user < 100/min
@@ -17,7 +21,17 @@ const t0 = Date.now();
 for (let i = 0; i < trials.length; i += BATCH) {
   const batch = trials.slice(i, i + BATCH);
   const res = await Promise.all(batch.map(async (t) => {
-    const rs = await Promise.all(Array.from({ length: K }, (_, k) => api('PUT', `/connections/gmail/threads/${t.thread.id}/draft`, t.user, { content: content(t, k) }).then((r) => ({ k, ...r }))));
+    const rs = await Promise.all(Array.from({ length: K }, async (_, k) => {
+      let body = { content: content(t, k) };
+      let readVersion;
+      if (!BLIND) { // read, then write with the version we read
+        const g = await api('GET', `/connections/gmail/threads/${t.thread.id}/draft`, t.user);
+        readVersion = g.json?.version;
+        body = { ...body, expectedVersion: readVersion };
+      }
+      const r = await api('PUT', `/connections/gmail/threads/${t.thread.id}/draft`, t.user, body);
+      return { k, readVersion, ...r };
+    }));
     return { t, rs };
   }));
   respByTrial.push(...res);
@@ -45,9 +59,9 @@ for (const a of acts) {
   actsBy.get(a.draft_id).push(a);
 }
 
-const expectedFinal = 1 + K;
+const expectedFinal = 1 + K; // blind mode: every PUT is acknowledged, so a serialised history would end at 1 + K
 let trialsFinalLtExpected = 0, lostIncrements = 0, trialsWithDupVersions = 0, dupVersionRowsTotal = 0, distinctVersionsSum = 0;
-let ackDupTrials = 0, finalContentIsOneOfPuts = 0, finalMatchesHighestAcked = 0, finalMatchesLastRow = 0;
+let ackedTotal = 0, ackDupTrials = 0, finalContentIsOneOfPuts = 0, finalMatchesHighestAcked = 0, finalMatchesLastRow = 0;
 const finalVersions = [], successes = [], http = [];
 for (const { t, rs } of respByTrial) {
   const d = dById.get(t.thread.draftId);
@@ -55,7 +69,8 @@ for (const { t, rs } of respByTrial) {
   http.push(...rs.map((r) => r.status));
   successes.push(ok.length);
   finalVersions.push(d.version);
-  if (d.version < expectedFinal) { trialsFinalLtExpected++; lostIncrements += expectedFinal - d.version; }
+  const expectedForTrial = 1 + ok.length; // every acknowledged (HTTP 200) edit must add exactly one version
+  if (d.version < expectedForTrial) { trialsFinalLtExpected++; lostIncrements += expectedForTrial - d.version; }
   const rows = actsBy.get(d.id) || [];
   const vs = rows.map((r) => r.v);
   const distinct = new Set(vs).size;
@@ -65,6 +80,7 @@ for (const { t, rs } of respByTrial) {
   if (new Set(acked).size < acked.length) ackDupTrials++;
   const contents = new Set(Array.from({ length: K }, (_, k) => content(t, k)));
   if (contents.has(d.current_content)) finalContentIsOneOfPuts++;
+  ackedTotal += ok.length;
   const maxAck = Math.max(...acked);
   if (ok.filter((r) => r.json?.version === maxAck).some((r) => content(t, r.k) === d.current_content)) finalMatchesHighestAcked++;
   if (rows.length && rows[rows.length - 1].snapshot_after === d.current_content) finalMatchesLastRow++;
@@ -84,10 +100,11 @@ for (const { t } of respByTrial) {
   }
 }
 const totalPuts = T * K;
+const conflictsWithVersion = respByTrial.flatMap(({ rs }) => rs).filter((r) => r.status === 409 && Number.isInteger(r.json?.error?.details?.currentVersion)).length;
 const result = {
   scenario: 'concurrent_edit',
-  params: { trials: T, concurrentPutsPerTrial: K, totalPuts, startVersionHistogram: startVersions, expectedFinalVersionIfSerialised: expectedFinal, requestsInFlightPerBatch: BATCH * K },
-  http: { statusCounts: hist(http), fireMs, successfulPutsPerTrialHistogram: hist(successes) },
+  params: { mode: BLIND ? 'blind_write' : 'read_then_write_expectedVersion', trials: T, concurrentPutsPerTrial: K, totalPuts, startVersionHistogram: startVersions, expectedFinalVersionIfSerialised: expectedFinal, requestsInFlightPerBatch: BATCH * K },
+  http: { statusCounts: hist(http), fireMs, successfulPutsPerTrialHistogram: hist(successes), conflict409WithCurrentVersion: conflictsWithVersion },
   lostUpdates: {
     finalVersionHistogram: hist(finalVersions),
     meanFinalVersion: +(finalVersions.reduce((a, b) => a + b, 0) / T).toFixed(3),
@@ -104,8 +121,10 @@ const result = {
   },
   contentSurvival: {
     distinctPutContentsPerTrial: K, survivingContentsPerTrial: 1,
-    note: 'Whichever PUT commits last wins current_content; the other K-1 acknowledged (HTTP 200) edits are overwritten with no 409 and no detection.',
-    acknowledgedEditsOverwrittenTotal: totalPuts - T, acknowledgedEditsOverwrittenRate: +((totalPuts - T) / totalPuts).toFixed(4),
+    note: 'Acknowledged (HTTP 200) edits that did not survive: all but the last committed one per trial. Rejected PUTs (409/428) were never acknowledged, so they are not lost updates.',
+    acknowledgedEditsTotal: ackedTotal,
+    acknowledgedEditsOverwrittenTotal: ackedTotal - T, acknowledgedEditsOverwrittenRate: +((ackedTotal - T) / totalPuts).toFixed(4),
+    rejectedWritesTotal: totalPuts - ackedTotal,
     finalContentIsOneOfThePuts: finalContentIsOneOfPuts,
     finalContentEqualsPutAckedWithHighestVersion: finalMatchesHighestAcked,
     finalContentEqualsLastEditRowSnapshot: finalMatchesLastRow,

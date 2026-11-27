@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-11-27T19:02:03.729Z",
+  "topology": "k6 (grafana/k6 docker container, Docker Desktop VM) -> host.docker.internal:3000 -> gateway (node/tsx, NODE_ENV=production, LOG_LEVEL=warn, HTTP + 3 BullMQ workers in ONE process, on the Windows host) -> Postgres 16 + Redis 7 (docker containers, published ports). Gmail mock on host :4010 (not hit by read endpoints). Single laptop; load generator co-located.",
+  "environment": {
+    "generated_at_utc": "2026-11-27T16:20:39.990811+00:00",
+    "git_sha": "961c5e472134c928dd6f144a5c3b940cf2b16bd9",
+    "git_branch": "bench/eval-harness",
+    "os": "Windows-11-10.0.26320-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cpu_logical_cores": 12,
+    "ram_gb": 15.8,
+    "python": "3.12.6",
+    "node": "v22.18.0",
+    "docker": "Docker version 28.3.0, build 38b7060",
+    "postgres_image": "postgres:16-alpine",
+    "redis_image": "redis:7-alpine",
+    "packages": {
+      "litellm": "1.111.0",
+      "sqlalchemy": "2.1.9",
+      "asyncpg": "0.32.0",
+      "scikit-learn": "1.9.1",
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0"
+    },
+    "note": "Single laptop; load generator, gateway, DB and Redis are co-located."
+  },
+  "mix": {
+    "inbox": 40,
+    "thread": 25,
+    "draft": 15,
+    "triage": 10,
+    "usage": 5,
+    "me": 5
+  },
+  "seed": "300 users x 50 threads (draftly_gw), distinct RS256 token per user",
+  "scenarioA": {
+    "description": "Closed model, DEFAULT rate limits (100 req/min/user), each VU = a distinct user with its own token, 1 s think time (<= 1 rps/user). 30 s warm-up (excluded) then 120 s per stage.",
+    "rateLimits": {
+      "RATE_LIMIT_USER_PER_MIN": 100,
+      "RATE_LIMIT_IP_PER_MIN": 200,
+      "note": "IP limiter is not applied to authenticated routes"
+    },
+    "runsCount": 1,
+    "medianOfRuns": {
+      "vu300": {
+        "duration_s": 120,
+        "requests": 35220,
+        "rps": 293.5,
+        "count": 35220,
+        "p50_ms": 10.97,
+        "p95_ms": 77.37,
+        "p99_ms": 293.68,
+        "avg_ms": 25.01,
+        "max_ms": 773.05,
+        "errorsByStatus": {},
+        "responses429": 0,
+        "nonSuccessful": 0,
+        "errorRatePct": 0,
+        "perEndpoint": {
+          "inbox": {
+            "count": 14129,
+            "p50_ms": 10.55,
+            "p95_ms": 57.82,
+            "p99_ms": 211.51,
+            "avg_ms": 21.68,
+            "max_ms": 571.78,
+            "rps": 117.74,
+            "share_pct": 40.12,
+            "target_share_pct": 40
+          },
+          "thread": {
+            "count": 8810,
+            "p50_ms": 11.03,
+            "p95_ms": 82.02,
+            "p99_ms": 306.59,
+            "avg_ms": 26.87,
+            "max_ms": 679.87,
+            "rps": 73.42,
+            "share_pct": 25.01,
+            "target_share_pct": 25
+          },
+          "draft": {
+            "count": 5173,
+            "p50_ms": 11.06,
+            "p95_ms": 89.67,
+            "p99_ms": 297.02,
+            "avg_ms": 27.44,
+            "max_ms": 680.26,
+            "rps": 43.11,
+            "share_pct": 14.69,
+            "target_share_pct": 15
+          },
+          "triage": {
+            "count": 3557,
+            "p50_ms": 10.81,
+            "p95_ms": 89.15,
+            "p99_ms": 291.58,
+            "avg_ms": 27.12,
+            "max_ms": 687.76,
+            "rps": 29.64,
+            "share_pct": 10.1,
+            "target_share_pct": 10
+          },
+          "usage": {
+            "count": 1788,
+            "p50_ms": 20.65,
+            "p95_ms": 128.03,
+            "p99_ms": 521.91,
+            "avg_ms": 42.38,
+            "max_ms": 773.05,
+            "rps": 14.9,
+            "share_pct": 5.08,
+            "target_share_pct": 5
+          },
+          "me": {
+            "count": 1763,
+            "p50_ms": 5.85,
+            "p95_ms": 38.66,
+            "p99_ms": 164.78,
+            "avg_ms": 13.4,
+            "max_ms": 377.07,
+            "rps": 14.69,
+            "share_pct": 5.01,
+            "target_share_pct": 5
+          }
+        }
+      }
+    },
+    "runs": [
+      {
+        "file": "A_runafter.json",
+        "stages": {
+          "vu300": {
+            "duration_s": 120,
+            "requests": 35220,
+            "rps": 293.5,
+            "count": 35220,
+            "p50_ms": 10.97,
+            "p95_ms": 77.37,
+            "p99_ms": 293.68,
+            "avg_ms": 25.01,
+            "max_ms": 773.05,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 14129,
+                "p50_ms": 10.55,
+                "p95_ms": 57.82,
+                "p99_ms": 211.51,
+                "avg_ms": 21.68,
+                "max_ms": 571.78,
+                "rps": 117.74,
+                "share_pct": 40.12,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 8810,
+                "p50_ms": 11.03,
+                "p95_ms": 82.02,
+                "p99_ms": 306.59,
+                "avg_ms": 26.87,
+                "max_ms": 679.87,
+                "rps": 73.42,
+                "share_pct": 25.01,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 5173,
+                "p50_ms": 11.06,
+                "p95_ms": 89.67,
+                "p99_ms": 297.02,
+                "avg_ms": 27.44,
+                "max_ms": 680.26,
+                "rps": 43.11,
+                "share_pct": 14.69,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 3557,
+                "p50_ms": 10.81,
+                "p95_ms": 89.15,
+                "p99_ms": 291.58,
+                "avg_ms": 27.12,
+                "max_ms": 687.76,
+                "rps": 29.64,
+                "share_pct": 10.1,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 1788,
+                "p50_ms": 20.65,
+                "p95_ms": 128.03,
+                "p99_ms": 521.91,
+                "avg_ms": 42.38,
+                "max_ms": 773.05,
+                "rps": 14.9,
+                "share_pct": 5.08,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 1763,
+                "p50_ms": 5.85,
+                "p95_ms": 38.66,
+                "p99_ms": 164.78,
+                "avg_ms": 13.4,
+                "max_ms": 377.07,
+                "rps": 14.69,
+                "share_pct": 5.01,
+                "target_share_pct": 5
+              }
+            }
+          }
+        }
+      }
+    ],
+    "peakSnapshots": [
+      {
+        "run": "A_runafter.json",
+        "text": "takenAt=2026-11-27T19:01:09.6270496Z\nlogicalProcessors=12\ngateway_pid=138948 gateway_cpu_cores_avg=0.888 gateway_working_set_mb=371.6\nsystem_cpu_percent_avg=38.6 (over 10s)\n--- docker stats --no-stream\nNAME                     CPU %     MEM USAGE / LIMIT    NET I/O\nk6load-A-after           29.86%    227.9MiB / 7.65GiB   337MB / 41.8MB\ndraftly-bench-redis      3.73%     6.285MiB / 7.65GiB   117MB / 41.8MB\ndraftly-bench-postgres   42.47%    460.4MiB / 7.65GiB   1.22GB / 3.44GB\n"
+      }
+    ]
+  }
+}
