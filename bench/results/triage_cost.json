@@ -1,0 +1,993 @@
+{
+  "_meta": {
+    "unit_note": "per_100_threads = per 100 thread-runs (all threads incl. heuristic-resolved); per_100_llm_routed_threads = per 100 thread-runs that reached the LLM.",
+    "computed_cost": "input_tokens/1e6*price_in + output_tokens/1e6*price_out from bench/config/pricing.json (gateway-served openai/google/* ids use the 'openrouter' block, which is unverified and assumed equal to Google list)",
+    "wall_clock": "sum of per-unit wall times with --concurrency 1 (== elapsed). One single-arm unit = one thread; one batch unit = one chunk of up to batch_size LLM threads of one persona.",
+    "pricing_file": "bench/config/pricing.json",
+    "preflight_and_orphan_calls": "excluded from per-arm numbers, included in total_spend"
+  },
+  "arms": {
+    "naive_single": {
+      "provider_attempts": 1080,
+      "calls_primary": 1080,
+      "calls_fallback": 0,
+      "calls_ok": 1080,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 1080
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 1080
+      },
+      "mock_events": 0,
+      "input_tokens": 341601,
+      "output_tokens": 50728,
+      "recorded_cost_usd": 0.2293,
+      "computed_cost_usd": 0.2293,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 100.0,
+        "tokens": 36326.8,
+        "computed_cost_usd": 0.021232,
+        "wall_s_unit_sum": 112.99
+      },
+      "call_latency_ms": {
+        "mean": 972.9,
+        "p50": 954.2,
+        "p95": 1132.7
+      },
+      "wall_s_unit_sum": 1220.26,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1).",
+      "n_thread_runs": 1080,
+      "n_llm_routed_thread_runs": 1080,
+      "per_100_threads": {
+        "calls": 100.0,
+        "tokens": 36326.8,
+        "input_tokens": 31629.7,
+        "output_tokens": 4697.0,
+        "computed_cost_usd": 0.021231,
+        "wall_s": 112.99
+      },
+      "per_100_llm_routed_threads": {
+        "calls": 100.0,
+        "tokens": 36326.8,
+        "computed_cost_usd": 0.021231,
+        "wall_s": 112.99
+      },
+      "omission_rate_of_llm_routed": 0.0,
+      "omitted": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "invalid_reasons": {},
+      "heuristic_resolution_pct_of_threads": 0.0,
+      "recorded_vs_computed_usd": {
+        "recorded": 0.2293,
+        "computed": 0.2293,
+        "ratio_recorded_over_computed": 1.0
+      },
+      "primary_fallback_split": {
+        "ok_by_role": {
+          "primary": 1080
+        },
+        "attempts_primary": 1080,
+        "attempts_fallback": 0,
+        "answering_models": {
+          "openai/google/gemini-2.5-flash": 1080
+        }
+      },
+      "per_repeat": {
+        "0": {
+          "calls": 360,
+          "input_tokens": 113867,
+          "output_tokens": 16878,
+          "computed_cost_usd": 0.076355,
+          "per_100_threads": {
+            "calls": 100.0,
+            "tokens": 36318.1,
+            "input_tokens": 31629.7,
+            "output_tokens": 4688.3,
+            "computed_cost_usd": 0.02121,
+            "wall_s": 116.32
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 36318.1,
+            "computed_cost_usd": 0.02121,
+            "wall_s": 116.32
+          },
+          "call_latency_ms": {
+            "mean": 986.9,
+            "p50": 967.2,
+            "p95": 1127.0
+          }
+        },
+        "1": {
+          "calls": 360,
+          "input_tokens": 113867,
+          "output_tokens": 16922,
+          "computed_cost_usd": 0.076465,
+          "per_100_threads": {
+            "calls": 100.0,
+            "tokens": 36330.3,
+            "input_tokens": 31629.7,
+            "output_tokens": 4700.6,
+            "computed_cost_usd": 0.02124,
+            "wall_s": 115.04
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 36330.3,
+            "computed_cost_usd": 0.02124,
+            "wall_s": 115.04
+          },
+          "call_latency_ms": {
+            "mean": 975.3,
+            "p50": 949.3,
+            "p95": 1158.4
+          }
+        },
+        "2": {
+          "calls": 360,
+          "input_tokens": 113867,
+          "output_tokens": 16928,
+          "computed_cost_usd": 0.07648,
+          "per_100_threads": {
+            "calls": 100.0,
+            "tokens": 36331.9,
+            "input_tokens": 31629.7,
+            "output_tokens": 4702.2,
+            "computed_cost_usd": 0.021244,
+            "wall_s": 107.59
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 36331.9,
+            "computed_cost_usd": 0.021244,
+            "wall_s": 107.59
+          },
+          "call_latency_ms": {
+            "mean": 956.4,
+            "p50": 943.5,
+            "p95": 1092.4
+          }
+        }
+      },
+      "mean_and_range_across_repeats": {
+        "calls_per_100_threads": {
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tokens_per_100_threads": {
+          "mean": 36326.76667,
+          "min": 36318.1,
+          "max": 36331.9
+        },
+        "computed_usd_per_100_threads": {
+          "mean": 0.02123,
+          "min": 0.02121,
+          "max": 0.02124
+        },
+        "wall_s_per_100_threads": {
+          "mean": 112.98333,
+          "min": 107.59,
+          "max": 116.32
+        },
+        "mean_call_latency_ms": {
+          "mean": 972.86667,
+          "min": 956.4,
+          "max": 986.9
+        },
+        "p95_call_latency_ms": {
+          "mean": 1125.93333,
+          "min": 1092.4,
+          "max": 1158.4
+        }
+      },
+      "spend_all_raw_calls": {
+        "calls_all": 1082,
+        "provider_attempts": 1082,
+        "calls_failed": 0,
+        "computed_usd": 0.229314,
+        "recorded_usd": 0.229314,
+        "unpriced_calls_by_model": {}
+      },
+      "arm": "naive_single",
+      "batch_size": null,
+      "n_repeats": 3,
+      "exit_code": 0,
+      "answering_models_summary": {
+        "openai/google/gemini-2.5-flash": 1080
+      }
+    },
+    "single": {
+      "provider_attempts": 798,
+      "calls_primary": 798,
+      "calls_fallback": 0,
+      "calls_ok": 798,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 798
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 798
+      },
+      "mock_events": 0,
+      "input_tokens": 249825,
+      "output_tokens": 36611,
+      "recorded_cost_usd": 0.166475,
+      "computed_cost_usd": 0.166475,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 73.89,
+        "tokens": 26521.9,
+        "computed_cost_usd": 0.015414,
+        "wall_s_unit_sum": 86.75
+      },
+      "call_latency_ms": {
+        "mean": 962.1,
+        "p50": 939.8,
+        "p95": 1135.6
+      },
+      "wall_s_unit_sum": 936.9,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1).",
+      "n_thread_runs": 1080,
+      "n_llm_routed_thread_runs": 798,
+      "per_100_threads": {
+        "calls": 73.889,
+        "tokens": 26521.9,
+        "input_tokens": 23131.9,
+        "output_tokens": 3389.9,
+        "computed_cost_usd": 0.015414,
+        "wall_s": 86.75
+      },
+      "per_100_llm_routed_threads": {
+        "calls": 100.0,
+        "tokens": 35894.2,
+        "computed_cost_usd": 0.020862,
+        "wall_s": 117.41
+      },
+      "omission_rate_of_llm_routed": 0.0,
+      "omitted": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "invalid_reasons": {},
+      "heuristic_resolution_pct_of_threads": 26.11,
+      "recorded_vs_computed_usd": {
+        "recorded": 0.166475,
+        "computed": 0.166475,
+        "ratio_recorded_over_computed": 1.0
+      },
+      "primary_fallback_split": {
+        "ok_by_role": {
+          "primary": 798
+        },
+        "attempts_primary": 798,
+        "attempts_fallback": 0,
+        "answering_models": {
+          "openai/google/gemini-2.5-flash": 798
+        }
+      },
+      "per_repeat": {
+        "0": {
+          "calls": 266,
+          "input_tokens": 83275,
+          "output_tokens": 12203,
+          "computed_cost_usd": 0.05549,
+          "per_100_threads": {
+            "calls": 73.889,
+            "tokens": 26521.7,
+            "input_tokens": 23131.9,
+            "output_tokens": 3389.7,
+            "computed_cost_usd": 0.015414,
+            "wall_s": 85.79
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 35894.0,
+            "computed_cost_usd": 0.020861,
+            "wall_s": 116.11
+          },
+          "call_latency_ms": {
+            "mean": 957.5,
+            "p50": 938.9,
+            "p95": 1142.6
+          }
+        },
+        "1": {
+          "calls": 266,
+          "input_tokens": 83275,
+          "output_tokens": 12065,
+          "computed_cost_usd": 0.055145,
+          "per_100_threads": {
+            "calls": 73.889,
+            "tokens": 26483.3,
+            "input_tokens": 23131.9,
+            "output_tokens": 3351.4,
+            "computed_cost_usd": 0.015318,
+            "wall_s": 84.36
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 35842.1,
+            "computed_cost_usd": 0.020731,
+            "wall_s": 114.17
+          },
+          "call_latency_ms": {
+            "mean": 941.7,
+            "p50": 928.7,
+            "p95": 1060.7
+          }
+        },
+        "2": {
+          "calls": 266,
+          "input_tokens": 83275,
+          "output_tokens": 12343,
+          "computed_cost_usd": 0.05584,
+          "per_100_threads": {
+            "calls": 73.889,
+            "tokens": 26560.6,
+            "input_tokens": 23131.9,
+            "output_tokens": 3428.6,
+            "computed_cost_usd": 0.015511,
+            "wall_s": 90.09
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 100.0,
+            "tokens": 35946.6,
+            "computed_cost_usd": 0.020992,
+            "wall_s": 121.93
+          },
+          "call_latency_ms": {
+            "mean": 987.3,
+            "p50": 955.4,
+            "p95": 1192.6
+          }
+        }
+      },
+      "mean_and_range_across_repeats": {
+        "calls_per_100_threads": {
+          "mean": 73.889,
+          "min": 73.889,
+          "max": 73.889
+        },
+        "tokens_per_100_threads": {
+          "mean": 26521.86667,
+          "min": 26483.3,
+          "max": 26560.6
+        },
+        "computed_usd_per_100_threads": {
+          "mean": 0.01541,
+          "min": 0.01532,
+          "max": 0.01551
+        },
+        "wall_s_per_100_threads": {
+          "mean": 86.74667,
+          "min": 84.36,
+          "max": 90.09
+        },
+        "mean_call_latency_ms": {
+          "mean": 962.16667,
+          "min": 941.7,
+          "max": 987.3
+        },
+        "p95_call_latency_ms": {
+          "mean": 1131.96667,
+          "min": 1060.7,
+          "max": 1192.6
+        }
+      },
+      "spend_all_raw_calls": {
+        "calls_all": 800,
+        "provider_attempts": 800,
+        "calls_failed": 0,
+        "computed_usd": 0.166489,
+        "recorded_usd": 0.166489,
+        "unpriced_calls_by_model": {}
+      },
+      "arm": "single",
+      "batch_size": null,
+      "n_repeats": 3,
+      "exit_code": 0,
+      "answering_models_summary": {
+        "openai/google/gemini-2.5-flash": 798
+      }
+    },
+    "batch_25": {
+      "provider_attempts": 54,
+      "calls_primary": 54,
+      "calls_fallback": 0,
+      "calls_ok": 54,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 54
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 54
+      },
+      "mock_events": 0,
+      "input_tokens": 51269,
+      "output_tokens": 37086,
+      "recorded_cost_usd": 0.108096,
+      "computed_cost_usd": 0.108096,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 5.0,
+        "tokens": 8181.0,
+        "computed_cost_usd": 0.010009,
+        "wall_s_unit_sum": 19.84
+      },
+      "call_latency_ms": {
+        "mean": 3786.6,
+        "p50": 4194.1,
+        "p95": 5400.3
+      },
+      "wall_s_unit_sum": 214.32,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1).",
+      "n_thread_runs": 1080,
+      "n_llm_routed_thread_runs": 798,
+      "per_100_threads": {
+        "calls": 5.0,
+        "tokens": 8181.0,
+        "input_tokens": 4747.1,
+        "output_tokens": 3433.9,
+        "computed_cost_usd": 0.010009,
+        "wall_s": 19.84
+      },
+      "per_100_llm_routed_threads": {
+        "calls": 6.767,
+        "tokens": 11072.1,
+        "computed_cost_usd": 0.013546,
+        "wall_s": 26.86
+      },
+      "omission_rate_of_llm_routed": 0.0,
+      "omitted": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "invalid_reasons": {},
+      "heuristic_resolution_pct_of_threads": 26.11,
+      "recorded_vs_computed_usd": {
+        "recorded": 0.108096,
+        "computed": 0.108096,
+        "ratio_recorded_over_computed": 1.0
+      },
+      "primary_fallback_split": {
+        "ok_by_role": {
+          "primary": 54
+        },
+        "attempts_primary": 54,
+        "attempts_fallback": 0,
+        "answering_models": {
+          "openai/google/gemini-2.5-flash": 54
+        }
+      },
+      "per_repeat": {
+        "0": {
+          "calls": 18,
+          "input_tokens": 17086,
+          "output_tokens": 12333,
+          "computed_cost_usd": 0.035958,
+          "per_100_threads": {
+            "calls": 5.0,
+            "tokens": 8171.9,
+            "input_tokens": 4746.1,
+            "output_tokens": 3425.8,
+            "computed_cost_usd": 0.009988,
+            "wall_s": 19.67
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 6.767,
+            "tokens": 11059.8,
+            "computed_cost_usd": 0.013518,
+            "wall_s": 26.62
+          },
+          "call_latency_ms": {
+            "mean": 3759.7,
+            "p50": 4006.0,
+            "p95": 5543.2
+          }
+        },
+        "1": {
+          "calls": 18,
+          "input_tokens": 17092,
+          "output_tokens": 12356,
+          "computed_cost_usd": 0.036018,
+          "per_100_threads": {
+            "calls": 5.0,
+            "tokens": 8180.0,
+            "input_tokens": 4747.8,
+            "output_tokens": 3432.2,
+            "computed_cost_usd": 0.010005,
+            "wall_s": 19.8
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 6.767,
+            "tokens": 11070.7,
+            "computed_cost_usd": 0.013541,
+            "wall_s": 26.8
+          },
+          "call_latency_ms": {
+            "mean": 3784.9,
+            "p50": 4211.2,
+            "p95": 5256.5
+          }
+        },
+        "2": {
+          "calls": 18,
+          "input_tokens": 17091,
+          "output_tokens": 12397,
+          "computed_cost_usd": 0.03612,
+          "per_100_threads": {
+            "calls": 5.0,
+            "tokens": 8191.1,
+            "input_tokens": 4747.5,
+            "output_tokens": 3443.6,
+            "computed_cost_usd": 0.010033,
+            "wall_s": 20.06
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 6.767,
+            "tokens": 11085.7,
+            "computed_cost_usd": 0.013579,
+            "wall_s": 27.15
+          },
+          "call_latency_ms": {
+            "mean": 3815.1,
+            "p50": 4330.0,
+            "p95": 5300.9
+          }
+        }
+      },
+      "mean_and_range_across_repeats": {
+        "calls_per_100_threads": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "tokens_per_100_threads": {
+          "mean": 8181.0,
+          "min": 8171.9,
+          "max": 8191.1
+        },
+        "computed_usd_per_100_threads": {
+          "mean": 0.01001,
+          "min": 0.00999,
+          "max": 0.01003
+        },
+        "wall_s_per_100_threads": {
+          "mean": 19.84333,
+          "min": 19.67,
+          "max": 20.06
+        },
+        "mean_call_latency_ms": {
+          "mean": 3786.56667,
+          "min": 3759.7,
+          "max": 3815.1
+        },
+        "p95_call_latency_ms": {
+          "mean": 5366.86667,
+          "min": 5256.5,
+          "max": 5543.2
+        }
+      },
+      "spend_all_raw_calls": {
+        "calls_all": 55,
+        "provider_attempts": 55,
+        "calls_failed": 0,
+        "computed_usd": 0.108103,
+        "recorded_usd": 0.108103,
+        "unpriced_calls_by_model": {}
+      },
+      "arm": "batch",
+      "batch_size": 25,
+      "n_repeats": 3,
+      "exit_code": 0,
+      "answering_models_summary": {
+        "openai/google/gemini-2.5-flash": 54
+      }
+    },
+    "batch_10": {
+      "provider_attempts": 38,
+      "calls_primary": 38,
+      "calls_fallback": 0,
+      "calls_ok": 38,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 38
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 38
+      },
+      "mock_events": 0,
+      "input_tokens": 22461,
+      "output_tokens": 12488,
+      "recorded_cost_usd": 0.037958,
+      "computed_cost_usd": 0.037958,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 10.56,
+        "tokens": 9708.1,
+        "computed_cost_usd": 0.010544,
+        "wall_s_unit_sum": 25.57
+      },
+      "call_latency_ms": {
+        "mean": 2266.9,
+        "p50": 2316.8,
+        "p95": 2939.3
+      },
+      "wall_s_unit_sum": 92.06,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1).",
+      "n_thread_runs": 360,
+      "n_llm_routed_thread_runs": 266,
+      "per_100_threads": {
+        "calls": 10.556,
+        "tokens": 9708.1,
+        "input_tokens": 6239.2,
+        "output_tokens": 3468.9,
+        "computed_cost_usd": 0.010544,
+        "wall_s": 25.57
+      },
+      "per_100_llm_routed_threads": {
+        "calls": 14.286,
+        "tokens": 13138.7,
+        "computed_cost_usd": 0.01427,
+        "wall_s": 34.61
+      },
+      "omission_rate_of_llm_routed": 0.0,
+      "omitted": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "invalid_reasons": {},
+      "heuristic_resolution_pct_of_threads": 26.11,
+      "recorded_vs_computed_usd": {
+        "recorded": 0.037958,
+        "computed": 0.037958,
+        "ratio_recorded_over_computed": 1.0
+      },
+      "primary_fallback_split": {
+        "ok_by_role": {
+          "primary": 38
+        },
+        "attempts_primary": 38,
+        "attempts_fallback": 0,
+        "answering_models": {
+          "openai/google/gemini-2.5-flash": 38
+        }
+      },
+      "per_repeat": {
+        "0": {
+          "calls": 38,
+          "input_tokens": 22461,
+          "output_tokens": 12488,
+          "computed_cost_usd": 0.037958,
+          "per_100_threads": {
+            "calls": 10.556,
+            "tokens": 9708.1,
+            "input_tokens": 6239.2,
+            "output_tokens": 3468.9,
+            "computed_cost_usd": 0.010544,
+            "wall_s": 25.57
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 14.286,
+            "tokens": 13138.7,
+            "computed_cost_usd": 0.01427,
+            "wall_s": 34.61
+          },
+          "call_latency_ms": {
+            "mean": 2266.9,
+            "p50": 2316.8,
+            "p95": 2939.3
+          }
+        }
+      },
+      "spend_all_raw_calls": {
+        "calls_all": 39,
+        "provider_attempts": 39,
+        "calls_failed": 0,
+        "computed_usd": 0.037965,
+        "recorded_usd": 0.037965,
+        "unpriced_calls_by_model": {}
+      },
+      "arm": "batch",
+      "batch_size": 10,
+      "n_repeats": 1,
+      "exit_code": 0,
+      "answering_models_summary": {
+        "openai/google/gemini-2.5-flash": 38
+      }
+    },
+    "batch_50": {
+      "provider_attempts": 12,
+      "calls_primary": 12,
+      "calls_fallback": 0,
+      "calls_ok": 12,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 12
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 12
+      },
+      "mock_events": 0,
+      "input_tokens": 15502,
+      "output_tokens": 12659,
+      "recorded_cost_usd": 0.036298,
+      "computed_cost_usd": 0.036298,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 3.33,
+        "tokens": 7822.5,
+        "computed_cost_usd": 0.010083,
+        "wall_s_unit_sum": 17.9
+      },
+      "call_latency_ms": {
+        "mean": 5174.2,
+        "p50": 5080.4,
+        "p95": 9015.6
+      },
+      "wall_s_unit_sum": 64.44,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1).",
+      "n_thread_runs": 360,
+      "n_llm_routed_thread_runs": 266,
+      "per_100_threads": {
+        "calls": 3.333,
+        "tokens": 7822.5,
+        "input_tokens": 4306.1,
+        "output_tokens": 3516.4,
+        "computed_cost_usd": 0.010083,
+        "wall_s": 17.9
+      },
+      "per_100_llm_routed_threads": {
+        "calls": 4.511,
+        "tokens": 10586.8,
+        "computed_cost_usd": 0.013646,
+        "wall_s": 24.23
+      },
+      "omission_rate_of_llm_routed": 0.0,
+      "omitted": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "invalid_reasons": {},
+      "heuristic_resolution_pct_of_threads": 26.11,
+      "recorded_vs_computed_usd": {
+        "recorded": 0.036298,
+        "computed": 0.036298,
+        "ratio_recorded_over_computed": 1.0
+      },
+      "primary_fallback_split": {
+        "ok_by_role": {
+          "primary": 12
+        },
+        "attempts_primary": 12,
+        "attempts_fallback": 0,
+        "answering_models": {
+          "openai/google/gemini-2.5-flash": 12
+        }
+      },
+      "per_repeat": {
+        "0": {
+          "calls": 12,
+          "input_tokens": 15502,
+          "output_tokens": 12659,
+          "computed_cost_usd": 0.036298,
+          "per_100_threads": {
+            "calls": 3.333,
+            "tokens": 7822.5,
+            "input_tokens": 4306.1,
+            "output_tokens": 3516.4,
+            "computed_cost_usd": 0.010083,
+            "wall_s": 17.9
+          },
+          "per_100_llm_routed_threads": {
+            "calls": 4.511,
+            "tokens": 10586.8,
+            "computed_cost_usd": 0.013646,
+            "wall_s": 24.23
+          },
+          "call_latency_ms": {
+            "mean": 5174.2,
+            "p50": 5080.4,
+            "p95": 9015.6
+          }
+        }
+      },
+      "spend_all_raw_calls": {
+        "calls_all": 13,
+        "provider_attempts": 13,
+        "calls_failed": 0,
+        "computed_usd": 0.036305,
+        "recorded_usd": 0.036305,
+        "unpriced_calls_by_model": {}
+      },
+      "arm": "batch",
+      "batch_size": 50,
+      "n_repeats": 1,
+      "exit_code": 0,
+      "answering_models_summary": {
+        "openai/google/gemini-2.5-flash": 12
+      }
+    }
+  },
+  "batch_vs_single_on_identical_llm_routed_subset": {
+    "llm_routed_thread_set_identical": true,
+    "n_llm_routed_threads_single": 266,
+    "n_llm_routed_threads_batch": 266,
+    "batch_25": {
+      "n_llm_routed_thread_runs": [
+        798,
+        798
+      ],
+      "per_100_llm_routed_threads_single": {
+        "calls": 100.0,
+        "tokens": 35894.2,
+        "computed_cost_usd": 0.020862,
+        "wall_s": 117.41
+      },
+      "per_100_llm_routed_threads_batch": {
+        "calls": 6.767,
+        "tokens": 11072.1,
+        "computed_cost_usd": 0.013546,
+        "wall_s": 26.86
+      },
+      "reduction_pct_calls": 93.23,
+      "reduction_pct_total_tokens": 69.15,
+      "reduction_pct_input_tokens": 79.48,
+      "reduction_pct_output_tokens": -1.3,
+      "reduction_pct_usd": 35.07,
+      "reduction_pct_wall_clock": 77.12,
+      "reduction_pct_usd_per_repeat_range": {
+        "min": 34.68,
+        "max": 35.31
+      }
+    },
+    "batch_10": {
+      "n_llm_routed_thread_runs": [
+        798,
+        266
+      ],
+      "per_100_llm_routed_threads_single": {
+        "calls": 100.0,
+        "tokens": 35894.2,
+        "computed_cost_usd": 0.020862,
+        "wall_s": 117.41
+      },
+      "per_100_llm_routed_threads_batch": {
+        "calls": 14.286,
+        "tokens": 13138.7,
+        "computed_cost_usd": 0.01427,
+        "wall_s": 34.61
+      },
+      "reduction_pct_calls": 85.71,
+      "reduction_pct_total_tokens": 63.4,
+      "reduction_pct_input_tokens": 73.03,
+      "reduction_pct_output_tokens": -2.33,
+      "reduction_pct_usd": 31.6,
+      "reduction_pct_wall_clock": 70.52,
+      "reduction_pct_usd_per_repeat_range": null
+    },
+    "batch_50": {
+      "n_llm_routed_thread_runs": [
+        798,
+        266
+      ],
+      "per_100_llm_routed_threads_single": {
+        "calls": 100.0,
+        "tokens": 35894.2,
+        "computed_cost_usd": 0.020862,
+        "wall_s": 117.41
+      },
+      "per_100_llm_routed_threads_batch": {
+        "calls": 4.511,
+        "tokens": 10586.8,
+        "computed_cost_usd": 0.013646,
+        "wall_s": 24.23
+      },
+      "reduction_pct_calls": 95.49,
+      "reduction_pct_total_tokens": 70.51,
+      "reduction_pct_input_tokens": 81.38,
+      "reduction_pct_output_tokens": -3.73,
+      "reduction_pct_usd": 34.59,
+      "reduction_pct_wall_clock": 79.36,
+      "reduction_pct_usd_per_repeat_range": null
+    }
+  },
+  "heuristics_vs_naive": {
+    "calls_per_100_threads": [
+      100.0,
+      73.889
+    ],
+    "usd_per_100_threads": [
+      0.021231,
+      0.015414
+    ],
+    "call_reduction_pct": 26.11,
+    "usd_reduction_pct": 27.4
+  },
+  "dataset_mix": {
+    "n_threads": 360,
+    "expected_path_counts": {
+      "llm": 266,
+      "heuristic_noreply": 40,
+      "heuristic_replied": 30,
+      "heuristic_draft": 24
+    },
+    "heuristic_share_pct": 26.11,
+    "llm_share_pct": 73.89,
+    "note": "Heuristic share is a property of this synthetic dataset's mix (built to include ~26% no-reply/replied/draft threads), not of real inboxes."
+  },
+  "heuristic_resolution": {
+    "single_arm_observed_heuristic_pct": 26.11,
+    "routing_path_agreement_single": 1.0,
+    "stated_with_dataset_mix": {
+      "n_threads": 360,
+      "expected_path_counts": {
+        "llm": 266,
+        "heuristic_noreply": 40,
+        "heuristic_replied": 30,
+        "heuristic_draft": 24
+      },
+      "heuristic_share_pct": 26.11,
+      "llm_share_pct": 73.89,
+      "note": "Heuristic share is a property of this synthetic dataset's mix (built to include ~26% no-reply/replied/draft threads), not of real inboxes."
+    }
+  },
+  "total_spend": {
+    "computed_usd": 0.578176,
+    "recorded_usd": 0.578176,
+    "calls_all": 1989,
+    "calls_failed": 0,
+    "note": "All provider calls in every run dir (incl. preflight, orphan and failed attempts). computed_usd uses pricing.json; recorded_usd is what litellm reported.",
+    "budget_usd": 2.0
+  }
+}

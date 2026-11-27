@@ -7,34 +7,71 @@
   },
   "models": {
     "gemini-2.5-flash": {
-      "match": ["google/gemini-2.5-flash", "gemini/gemini-2.5-flash"],
+      "match": [
+        "google/gemini-2.5-flash",
+        "gemini/gemini-2.5-flash"
+      ],
       "google_list": {
-        "input": 0.30, "output": 2.50,
+        "input": 0.3,
+        "output": 2.5,
         "source": "https://aistudio.google.com/docs/pricing (redirect of https://ai.google.dev/gemini-api/docs/pricing)",
         "verified": true
       },
       "openrouter": {
-        "input": 0.30, "output": 2.50,
+        "input": 0.3,
+        "output": 2.5,
         "source": "https://openrouter.ai/google/gemini-2.5-flash",
         "verified": false,
         "note": "Page lists three price rows (0.15/1.25, 0.30/2.50, 0.54/4.50, all 'Google AI Studio'); the 0.30/2.50 row is assumed to be the standard variant and matches Google list price. Confirm in the OpenRouter activity page."
       },
-      "flags": ["google_page_says_gemini-2.5-flash_deprecated_and_from_2026-12-01_routes_to_Gemini_3.5_Flash-Lite_at_that_model's_rates"]
+      "flags": [
+        "google_page_says_gemini-2.5-flash_deprecated_and_from_2026-12-01_routes_to_Gemini_3.5_Flash-Lite_at_that_model's_rates"
+      ]
     },
     "gemini-2.0-flash-001": {
-      "match": ["google/gemini-2.0-flash-001", "gemini/gemini-2.0-flash", "gemini/gemini-2.0-flash-001"],
+      "match": [
+        "google/gemini-2.0-flash-001",
+        "gemini/gemini-2.0-flash",
+        "gemini/gemini-2.0-flash-001"
+      ],
       "google_list": {
-        "input": null, "output": null,
+        "input": null,
+        "output": null,
         "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing (Vertex: 0.15 in / 0.60 out)",
         "verified": false,
         "note": "Direct Gemini API price for 2.0 Flash not shown on the current ai.google.dev pricing page (only 2.5/3.x listed). Vertex list is 0.15/0.60 but that is a different product, so left null."
       },
       "openrouter": {
-        "input": 0.10, "output": 0.40,
+        "input": 0.1,
+        "output": 0.4,
         "source": "https://openrouter.ai/google/gemini-2.0-flash-001 (search-result summary; /pricing sub-page returned 404)",
         "verified": false
       },
-      "flags": ["openrouter_says_model_scheduled_to_be_discontinued_2026-06-01_so_may_not_be_serveable", "google_list_price_unverified"]
+      "flags": [
+        "openrouter_says_model_scheduled_to_be_discontinued_2026-06-01_so_may_not_be_serveable",
+        "google_list_price_unverified"
+      ]
+    },
+    "gemini-2.5-flash-lite": {
+      "match": [
+        "google/gemini-2.5-flash-lite",
+        "gemini/gemini-2.5-flash-lite"
+      ],
+      "google_list": {
+        "input": 0.1,
+        "output": 0.4,
+        "source": "https://aistudio.google.com/docs/pricing (redirect of https://ai.google.dev/gemini-api/docs/pricing)",
+        "verified": true,
+        "verified_on": "2026-11-27",
+        "note": "Standard paid tier, text/image/video input; audio input is 0.30. Output includes thinking tokens. Page does not mark 2.5 Flash-Lite as deprecated."
+      },
+      "openrouter": {
+        "input": 0.1,
+        "output": 0.4,
+        "source": "assumed equal to Google list; not separately checked",
+        "verified": false
+      },
+      "flags": []
     }
   }
 }

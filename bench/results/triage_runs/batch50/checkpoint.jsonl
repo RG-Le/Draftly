@@ -1,0 +1,12 @@
+{"unit": "batch|r0|pers_founder|c0", "n_threads": 50, "wall_ms": 8388.7, "n_calls": 1}
+{"unit": "batch|r0|pers_founder|c1", "n_threads": 18, "wall_ms": 3188.7, "n_calls": 1}
+{"unit": "batch|r0|pers_engmgr|c0", "n_threads": 50, "wall_ms": 8369.2, "n_calls": 1}
+{"unit": "batch|r0|pers_engmgr|c1", "n_threads": 6, "wall_ms": 2031.0, "n_calls": 1}
+{"unit": "batch|r0|pers_sales|c0", "n_threads": 50, "wall_ms": 7357.8, "n_calls": 1}
+{"unit": "batch|r0|pers_sales|c1", "n_threads": 9, "wall_ms": 2436.6, "n_calls": 1}
+{"unit": "batch|r0|pers_designer|c0", "n_threads": 50, "wall_ms": 10155.9, "n_calls": 1}
+{"unit": "batch|r0|pers_designer|c1", "n_threads": 8, "wall_ms": 1677.4, "n_calls": 1}
+{"unit": "batch|r0|pers_gradstudent|c0", "n_threads": 50, "wall_ms": 8467.0, "n_calls": 1}
+{"unit": "batch|r0|pers_gradstudent|c1", "n_threads": 15, "wall_ms": 2656.3, "n_calls": 1}
+{"unit": "batch|r0|pers_recruiter|c0", "n_threads": 50, "wall_ms": 7864.0, "n_calls": 1}
+{"unit": "batch|r0|pers_recruiter|c1", "n_threads": 4, "wall_ms": 1844.9, "n_calls": 1}

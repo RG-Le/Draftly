@@ -1,0 +1,11 @@
+{
+  "arm": "single",
+  "batch_size": 25,
+  "repeat": 3,
+  "limit": null,
+  "seed": 0,
+  "dataset": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\data\\triage_gold_v1.jsonl",
+  "dataset_sha256": "307b9bd42ef3f06751615611d4f3e6e1cbf5c0a2b9823c6405d592b2e99c7722",
+  "n_threads": 360,
+  "concurrency": 1
+}

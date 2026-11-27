@@ -1,0 +1,1314 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "arm": "batch",
+  "args": {
+    "arm": "batch",
+    "dataset": "bench/data/triage_gold_v1.jsonl",
+    "batch_size": 50,
+    "repeat": 1,
+    "max_llm_calls": 60,
+    "limit": null,
+    "out": "bench/results/triage_runs/batch50",
+    "concurrency": 1,
+    "seed": 0,
+    "retries_429": 3,
+    "max_mock_events": 5,
+    "max_invalid_rate": 0.02,
+    "n_boot": 1000,
+    "fresh": false
+  },
+  "git_sha": "6dd6fd86245245c0664044568f039ca090f251d5",
+  "git_branch": "bench/eval-harness",
+  "git_dirty": true,
+  "dataset": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\data\\triage_gold_v1.jsonl",
+  "dataset_sha256": "307b9bd42ef3f06751615611d4f3e6e1cbf5c0a2b9823c6405d592b2e99c7722",
+  "n_dataset_threads": 360,
+  "thread_runs_completed": 360,
+  "thread_runs_expected": 360,
+  "models": {
+    "configured_primary": "openai/google/gemini-2.5-flash",
+    "configured_fallback": "openai/google/gemini-2.5-flash-lite",
+    "answering": {
+      "openai/google/gemini-2.5-flash": 12
+    }
+  },
+  "llm_calls": {
+    "run_total_incl_preflight_and_orphans": 13,
+    "primary": 13,
+    "fallback": 0,
+    "failed": 0,
+    "mock_events": 0,
+    "counted_in_metrics": 12,
+    "counted_primary": 12,
+    "counted_fallback": 0,
+    "max_llm_calls": 60
+  },
+  "elapsed_s_this_invocation": 76.81,
+  "metrics": {
+    "run_dir": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\results\\triage_runs\\batch50",
+    "n_thread_runs": 360,
+    "n_unique_threads": 360,
+    "quality": {
+      "overall": {
+        "n": 360,
+        "n_threads": 360,
+        "accuracy": 0.8111,
+        "accuracy_ci95": [
+          0.7694,
+          0.8528
+        ],
+        "macro_f1": 0.8157,
+        "macro_f1_ci95": [
+          0.7742,
+          0.8572
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.78,
+            "recall": 0.78,
+            "f1": 0.78,
+            "support": 100
+          },
+          "already_replied": {
+            "precision": 0.814,
+            "recall": 0.9722,
+            "f1": 0.8861,
+            "support": 36
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          },
+          "promotions": {
+            "precision": 0.9423,
+            "recall": 0.7538,
+            "f1": 0.8376,
+            "support": 65
+          },
+          "info": {
+            "precision": 0.7177,
+            "recall": 0.9674,
+            "f1": 0.8241,
+            "support": 92
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.3953,
+            "f1": 0.5667,
+            "support": 43
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              78,
+              4,
+              0,
+              0,
+              18,
+              0
+            ],
+            [
+              1,
+              35,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              49,
+              12,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              89,
+              0
+            ],
+            [
+              16,
+              2,
+              0,
+              3,
+              5,
+              17
+            ]
+          ]
+        }
+      },
+      "llm_path": {
+        "n": 266,
+        "n_threads": 266,
+        "accuracy": 0.797,
+        "accuracy_ci95": [
+          0.7481,
+          0.8459
+        ],
+        "macro_f1": 0.7299,
+        "macro_f1_ci95": [
+          0.6457,
+          0.799
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.78,
+            "recall": 0.8125,
+            "f1": 0.7959,
+            "support": 96
+          },
+          "already_replied": {
+            "precision": 0.3846,
+            "recall": 0.8333,
+            "f1": 0.5263,
+            "support": 6
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.9423,
+            "recall": 0.8448,
+            "f1": 0.8909,
+            "support": 58
+          },
+          "info": {
+            "precision": 0.75,
+            "recall": 0.9545,
+            "f1": 0.84,
+            "support": 66
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.425,
+            "f1": 0.5965,
+            "support": 40
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              78,
+              4,
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              49,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              63,
+              0
+            ],
+            [
+              16,
+              2,
+              0,
+              3,
+              2,
+              17
+            ]
+          ]
+        }
+      },
+      "heuristic_path": {
+        "n": 94,
+        "n_threads": 94,
+        "accuracy": 0.8511,
+        "accuracy_ci95": [
+          0.7766,
+          0.9149
+        ],
+        "macro_f1": 0.4646,
+        "macro_f1_ci95": [
+          0.4427,
+          0.4815
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "already_replied": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 30
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "info": {
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.7879,
+            "support": 26
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              30,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "hard": {
+        "n": 114,
+        "n_threads": 114,
+        "accuracy": 0.6228,
+        "accuracy_ci95": [
+          0.5351,
+          0.7018
+        ],
+        "macro_f1": 0.6451,
+        "macro_f1_ci95": [
+          0.544,
+          0.7124
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.6452,
+            "recall": 0.5882,
+            "f1": 0.6154,
+            "support": 34
+          },
+          "already_replied": {
+            "precision": 0.8462,
+            "recall": 0.9167,
+            "f1": 0.88,
+            "support": 12
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "promotions": {
+            "precision": 0.8235,
+            "recall": 0.56,
+            "f1": 0.6667,
+            "support": 25
+          },
+          "info": {
+            "precision": 0.4375,
+            "recall": 0.875,
+            "f1": 0.5833,
+            "support": 24
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.0667,
+            "f1": 0.125,
+            "support": 15
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              20,
+              0,
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              1,
+              11,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              14,
+              10,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              21,
+              0
+            ],
+            [
+              7,
+              1,
+              0,
+              3,
+              3,
+              1
+            ]
+          ]
+        }
+      },
+      "easy": {
+        "n": 246,
+        "n_threads": 246,
+        "accuracy": 0.8984,
+        "accuracy_ci95": [
+          0.8577,
+          0.935
+        ],
+        "macro_f1": 0.8922,
+        "macro_f1_ci95": [
+          0.8486,
+          0.9298
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.8406,
+            "recall": 0.8788,
+            "f1": 0.8593,
+            "support": 66
+          },
+          "already_replied": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 24
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 20
+          },
+          "promotions": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333,
+            "support": 40
+          },
+          "info": {
+            "precision": 0.8947,
+            "recall": 1.0,
+            "f1": 0.9444,
+            "support": 68
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.5714,
+            "f1": 0.7273,
+            "support": 28
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              58,
+              4,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              24,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              20,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              35,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              68,
+              0
+            ],
+            [
+              9,
+              1,
+              0,
+              0,
+              2,
+              16
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_draft": {
+        "n": 24,
+        "n_threads": 24,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1_labels": [
+          "draft_in_progress"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_noreply": {
+        "n": 40,
+        "n_threads": 40,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.475,
+          0.8
+        ],
+        "macro_f1": 0.197,
+        "macro_f1_ci95": [
+          0.161,
+          0.2222
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "info": {
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.7879,
+            "support": 26
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_replied": {
+        "n": 30,
+        "n_threads": 30,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1_labels": [
+          "already_replied"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "already_replied": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 30
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              30,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_path=llm": {
+        "n": 266,
+        "n_threads": 266,
+        "accuracy": 0.797,
+        "accuracy_ci95": [
+          0.7481,
+          0.8459
+        ],
+        "macro_f1": 0.7299,
+        "macro_f1_ci95": [
+          0.6457,
+          0.799
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.78,
+            "recall": 0.8125,
+            "f1": 0.7959,
+            "support": 96
+          },
+          "already_replied": {
+            "precision": 0.3846,
+            "recall": 0.8333,
+            "f1": 0.5263,
+            "support": 6
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.9423,
+            "recall": 0.8448,
+            "f1": 0.8909,
+            "support": 58
+          },
+          "info": {
+            "precision": 0.75,
+            "recall": 0.9545,
+            "f1": 0.84,
+            "support": 66
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.425,
+            "f1": 0.5965,
+            "support": 40
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              78,
+              4,
+              0,
+              0,
+              14,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              49,
+              5,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              63,
+              0
+            ],
+            [
+              16,
+              2,
+              0,
+              3,
+              2,
+              17
+            ]
+          ]
+        }
+      },
+      "overall_valid_only": {
+        "n": 360,
+        "n_threads": 360,
+        "accuracy": 0.8111,
+        "accuracy_ci95": [
+          0.7694,
+          0.8528
+        ],
+        "macro_f1": 0.8157,
+        "macro_f1_ci95": [
+          0.7742,
+          0.8572
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.78,
+            "recall": 0.78,
+            "f1": 0.78,
+            "support": 100
+          },
+          "already_replied": {
+            "precision": 0.814,
+            "recall": 0.9722,
+            "f1": 0.8861,
+            "support": 36
+          },
+          "draft_in_progress": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          },
+          "promotions": {
+            "precision": 0.9423,
+            "recall": 0.7538,
+            "f1": 0.8376,
+            "support": 65
+          },
+          "info": {
+            "precision": 0.7177,
+            "recall": 0.9674,
+            "f1": 0.8241,
+            "support": 92
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.3953,
+            "f1": 0.5667,
+            "support": 43
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              78,
+              4,
+              0,
+              0,
+              18,
+              0
+            ],
+            [
+              1,
+              35,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              0,
+              49,
+              12,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              89,
+              0
+            ],
+            [
+              16,
+              2,
+              0,
+              3,
+              5,
+              17
+            ]
+          ]
+        }
+      },
+      "per_repeat_accuracy": {
+        "0": 0.8111
+      }
+    },
+    "routing": {
+      "observed_path_counts": {
+        "llm": 266,
+        "heuristic_noreply": 40,
+        "heuristic_replied": 30,
+        "heuristic_draft": 24
+      },
+      "expected_path_counts": {
+        "llm": 266,
+        "heuristic_noreply": 40,
+        "heuristic_replied": 30,
+        "heuristic_draft": 24
+      },
+      "path_agreement": 1.0,
+      "heuristic_resolution_pct": 26.11,
+      "expected_heuristic_pct": 26.11,
+      "path_mismatches": []
+    },
+    "validity": {
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "omitted": 0,
+      "omission_rate_of_llm_routed": 0.0,
+      "reasons": {}
+    },
+    "cost_efficiency": {
+      "provider_attempts": 12,
+      "calls_primary": 12,
+      "calls_fallback": 0,
+      "calls_ok": 12,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 12
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 12
+      },
+      "mock_events": 0,
+      "input_tokens": 15502,
+      "output_tokens": 12659,
+      "recorded_cost_usd": 0.036298,
+      "computed_cost_usd": 0.036298,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 3.33,
+        "tokens": 7822.5,
+        "computed_cost_usd": 0.010083,
+        "wall_s_unit_sum": 17.9
+      },
+      "call_latency_ms": {
+        "mean": 5174.2,
+        "p50": 5080.4,
+        "p95": 9015.6
+      },
+      "wall_s_unit_sum": 64.44,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1)."
+    },
+    "raw_calls_total_incl_preflight_and_orphans": 13,
+    "preflight_calls_excluded": 1,
+    "orphan_calls_ignored": 0
+  }
+}

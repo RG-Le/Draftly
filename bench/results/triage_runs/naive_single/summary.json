@@ -1,0 +1,1614 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "arm": "naive_single",
+  "args": {
+    "arm": "naive_single",
+    "dataset": "bench/data/triage_gold_v1.jsonl",
+    "batch_size": 25,
+    "repeat": 3,
+    "max_llm_calls": 1300,
+    "limit": null,
+    "out": "bench/results/triage_runs/naive_single",
+    "concurrency": 1,
+    "seed": 0,
+    "retries_429": 3,
+    "max_mock_events": 5,
+    "max_invalid_rate": 0.02,
+    "n_boot": 1000,
+    "fresh": false
+  },
+  "git_sha": "6dd6fd86245245c0664044568f039ca090f251d5",
+  "git_branch": "bench/eval-harness",
+  "git_dirty": true,
+  "dataset": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\data\\triage_gold_v1.jsonl",
+  "dataset_sha256": "307b9bd42ef3f06751615611d4f3e6e1cbf5c0a2b9823c6405d592b2e99c7722",
+  "n_dataset_threads": 360,
+  "thread_runs_completed": 1080,
+  "thread_runs_expected": 1080,
+  "models": {
+    "configured_primary": "openai/google/gemini-2.5-flash",
+    "configured_fallback": "openai/google/gemini-2.5-flash-lite",
+    "answering": {
+      "openai/google/gemini-2.5-flash": 1080
+    }
+  },
+  "llm_calls": {
+    "run_total_incl_preflight_and_orphans": 1082,
+    "primary": 1082,
+    "fallback": 0,
+    "failed": 0,
+    "mock_events": 0,
+    "counted_in_metrics": 1080,
+    "counted_primary": 1080,
+    "counted_fallback": 0,
+    "max_llm_calls": 1300
+  },
+  "elapsed_s_this_invocation": 1234.79,
+  "metrics": {
+    "run_dir": "C:\\Users\\rajat\\OneDrive\\Desktop\\airtribe\\Capstone - Draftly\\bench\\results\\triage_runs\\naive_single",
+    "n_thread_runs": 1080,
+    "n_unique_threads": 360,
+    "quality": {
+      "overall": {
+        "n": 1080,
+        "n_threads": 360,
+        "accuracy": 0.7389,
+        "accuracy_ci95": [
+          0.6935,
+          0.7806
+        ],
+        "macro_f1": 0.5727,
+        "macro_f1_ci95": [
+          0.5286,
+          0.6127
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.6092,
+            "recall": 0.8367,
+            "f1": 0.7051,
+            "support": 300
+          },
+          "already_replied": {
+            "precision": 0.7273,
+            "recall": 0.1481,
+            "f1": 0.2462,
+            "support": 108
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 72
+          },
+          "promotions": {
+            "precision": 0.9143,
+            "recall": 0.9846,
+            "f1": 0.9481,
+            "support": 195
+          },
+          "info": {
+            "precision": 0.7357,
+            "recall": 0.9783,
+            "f1": 0.8398,
+            "support": 276
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.5349,
+            "f1": 0.697,
+            "support": 129
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              251,
+              3,
+              0,
+              0,
+              46,
+              0
+            ],
+            [
+              64,
+              16,
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              69,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              192,
+              3,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              270,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              18,
+              20,
+              69
+            ]
+          ]
+        }
+      },
+      "llm_path": {
+        "n": 798,
+        "n_threads": 266,
+        "accuracy": 0.8371,
+        "accuracy_ci95": [
+          0.7932,
+          0.8785
+        ],
+        "macro_f1": 0.6606,
+        "macro_f1_ci95": [
+          0.6168,
+          0.698
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.8419,
+            "recall": 0.8507,
+            "f1": 0.8463,
+            "support": 288
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.9048,
+            "recall": 0.9828,
+            "f1": 0.9421,
+            "support": 174
+          },
+          "info": {
+            "precision": 0.7529,
+            "recall": 0.9697,
+            "f1": 0.8477,
+            "support": 198
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 120
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              245,
+              3,
+              0,
+              0,
+              40,
+              0
+            ],
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              171,
+              3,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              192,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              18,
+              20,
+              60
+            ]
+          ]
+        }
+      },
+      "heuristic_path": {
+        "n": 282,
+        "n_threads": 94,
+        "accuracy": 0.461,
+        "accuracy_ci95": [
+          0.3617,
+          0.5638
+        ],
+        "macro_f1": 0.5341,
+        "macro_f1_ci95": [
+          0.3685,
+          0.5761
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0496,
+            "recall": 0.5,
+            "f1": 0.0902,
+            "support": 12
+          },
+          "already_replied": {
+            "precision": 0.8421,
+            "recall": 0.1778,
+            "f1": 0.2936,
+            "support": 90
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 72
+          },
+          "promotions": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "info": {
+            "precision": 0.6964,
+            "recall": 1.0,
+            "f1": 0.8211,
+            "support": 78
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              6,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              46,
+              16,
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              69,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              21,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              78,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      "hard": {
+        "n": 342,
+        "n_threads": 114,
+        "accuracy": 0.6754,
+        "accuracy_ci95": [
+          0.5965,
+          0.7544
+        ],
+        "macro_f1": 0.4895,
+        "macro_f1_ci95": [
+          0.4149,
+          0.5636
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.5806,
+            "recall": 0.7059,
+            "f1": 0.6372,
+            "support": 102
+          },
+          "already_replied": {
+            "precision": 0.5,
+            "recall": 0.0833,
+            "f1": 0.1429,
+            "support": 36
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          "promotions": {
+            "precision": 0.8929,
+            "recall": 1.0,
+            "f1": 0.9434,
+            "support": 75
+          },
+          "info": {
+            "precision": 0.5841,
+            "recall": 0.9167,
+            "f1": 0.7135,
+            "support": 72
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5,
+            "support": 45
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              72,
+              0,
+              0,
+              0,
+              30,
+              0
+            ],
+            [
+              21,
+              3,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              9,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              66,
+              0
+            ],
+            [
+              16,
+              0,
+              0,
+              9,
+              5,
+              15
+            ]
+          ]
+        }
+      },
+      "easy": {
+        "n": 738,
+        "n_threads": 246,
+        "accuracy": 0.7683,
+        "accuracy_ci95": [
+          0.7154,
+          0.8184
+        ],
+        "macro_f1": 0.6095,
+        "macro_f1_ci95": [
+          0.5524,
+          0.6611
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.6215,
+            "recall": 0.904,
+            "f1": 0.7366,
+            "support": 198
+          },
+          "already_replied": {
+            "precision": 0.8125,
+            "recall": 0.1806,
+            "f1": 0.2955,
+            "support": 72
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 60
+          },
+          "promotions": {
+            "precision": 0.9286,
+            "recall": 0.975,
+            "f1": 0.9512,
+            "support": 120
+          },
+          "info": {
+            "precision": 0.8031,
+            "recall": 1.0,
+            "f1": 0.8908,
+            "support": 204
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.6429,
+            "f1": 0.7826,
+            "support": 84
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              179,
+              3,
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              43,
+              13,
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              60,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              117,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              204,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              9,
+              15,
+              54
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_draft": {
+        "n": 72,
+        "n_threads": 24,
+        "accuracy": 0.0,
+        "accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "macro_f1": 0.0,
+        "macro_f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "macro_f1_labels": [
+          "draft_in_progress"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 72
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              69,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_noreply": {
+        "n": 120,
+        "n_threads": 40,
+        "accuracy": 0.95,
+        "accuracy_ci95": [
+          0.875,
+          1.0
+        ],
+        "macro_f1": 0.9074,
+        "macro_f1_ci95": [
+          0.663,
+          1.0
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 12
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "info": {
+            "precision": 0.9286,
+            "recall": 1.0,
+            "f1": 0.963,
+            "support": 78
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              6,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              21,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              78,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      "expected_path=heuristic_replied": {
+        "n": 90,
+        "n_threads": 30,
+        "accuracy": 0.1778,
+        "accuracy_ci95": [
+          0.0556,
+          0.3111
+        ],
+        "macro_f1": 0.3019,
+        "macro_f1_ci95": [
+          0.1053,
+          0.4746
+        ],
+        "macro_f1_labels": [
+          "already_replied"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "already_replied": {
+            "precision": 1.0,
+            "recall": 0.1778,
+            "f1": 0.3019,
+            "support": 90
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "junk": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              46,
+              16,
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_path=llm": {
+        "n": 798,
+        "n_threads": 266,
+        "accuracy": 0.8371,
+        "accuracy_ci95": [
+          0.7932,
+          0.8785
+        ],
+        "macro_f1": 0.6606,
+        "macro_f1_ci95": [
+          0.6168,
+          0.698
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.8419,
+            "recall": 0.8507,
+            "f1": 0.8463,
+            "support": 288
+          },
+          "already_replied": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 18
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "promotions": {
+            "precision": 0.9048,
+            "recall": 0.9828,
+            "f1": 0.9421,
+            "support": 174
+          },
+          "info": {
+            "precision": 0.7529,
+            "recall": 0.9697,
+            "f1": 0.8477,
+            "support": 198
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 120
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              245,
+              3,
+              0,
+              0,
+              40,
+              0
+            ],
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              171,
+              3,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              192,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              18,
+              20,
+              60
+            ]
+          ]
+        }
+      },
+      "overall_valid_only": {
+        "n": 1080,
+        "n_threads": 360,
+        "accuracy": 0.7389,
+        "accuracy_ci95": [
+          0.6935,
+          0.7806
+        ],
+        "macro_f1": 0.5727,
+        "macro_f1_ci95": [
+          0.5286,
+          0.6127
+        ],
+        "macro_f1_labels": [
+          "reply_needed",
+          "already_replied",
+          "draft_in_progress",
+          "promotions",
+          "info",
+          "junk"
+        ],
+        "per_class": {
+          "reply_needed": {
+            "precision": 0.6092,
+            "recall": 0.8367,
+            "f1": 0.7051,
+            "support": 300
+          },
+          "already_replied": {
+            "precision": 0.7273,
+            "recall": 0.1481,
+            "f1": 0.2462,
+            "support": 108
+          },
+          "draft_in_progress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 72
+          },
+          "promotions": {
+            "precision": 0.9143,
+            "recall": 0.9846,
+            "f1": 0.9481,
+            "support": 195
+          },
+          "info": {
+            "precision": 0.7357,
+            "recall": 0.9783,
+            "f1": 0.8398,
+            "support": 276
+          },
+          "junk": {
+            "precision": 1.0,
+            "recall": 0.5349,
+            "f1": 0.697,
+            "support": 129
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "reply_needed",
+            "already_replied",
+            "draft_in_progress",
+            "promotions",
+            "info",
+            "junk"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              251,
+              3,
+              0,
+              0,
+              46,
+              0
+            ],
+            [
+              64,
+              16,
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              69,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              192,
+              3,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              270,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              18,
+              20,
+              69
+            ]
+          ]
+        }
+      },
+      "per_repeat_accuracy": {
+        "0": 0.7389,
+        "1": 0.7389,
+        "2": 0.7389
+      }
+    },
+    "routing": {
+      "observed_path_counts": {
+        "llm": 1080
+      },
+      "expected_path_counts": {
+        "llm": 798,
+        "heuristic_noreply": 120,
+        "heuristic_replied": 90,
+        "heuristic_draft": 72
+      },
+      "path_agreement": 0.7389,
+      "heuristic_resolution_pct": 0.0,
+      "expected_heuristic_pct": 26.11,
+      "path_mismatches": [
+        {
+          "id": "s1-068",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-069",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-070",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-071",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-072",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-073",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-074",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-075",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-076",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-077",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-078",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-079",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-080",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-081",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-082",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-083",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-084",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-085",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-086",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-087",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-088",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-089",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s1-090",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-068",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-069",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-070",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-071",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-072",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-073",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-074",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-075",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-076",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-077",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-078",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-079",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-080",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-081",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-082",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-083",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-084",
+          "repeat": 0,
+          "expected": "heuristic_replied",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-085",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-086",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-087",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-088",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-089",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s2-090",
+          "repeat": 0,
+          "expected": "heuristic_draft",
+          "observed": "llm"
+        },
+        {
+          "id": "s3-067",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s3-068",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s3-069",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        },
+        {
+          "id": "s3-070",
+          "repeat": 0,
+          "expected": "heuristic_noreply",
+          "observed": "llm"
+        }
+      ]
+    },
+    "validity": {
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "omitted": 0,
+      "omission_rate_of_llm_routed": 0.0,
+      "reasons": {}
+    },
+    "cost_efficiency": {
+      "provider_attempts": 1080,
+      "calls_primary": 1080,
+      "calls_fallback": 0,
+      "calls_ok": 1080,
+      "calls_failed": 0,
+      "calls_retried_429": 0,
+      "ok_by_role": {
+        "primary": 1080
+      },
+      "answering_models": {
+        "openai/google/gemini-2.5-flash": 1080
+      },
+      "mock_events": 0,
+      "input_tokens": 341601,
+      "output_tokens": 50728,
+      "recorded_cost_usd": 0.2293,
+      "computed_cost_usd": 0.2293,
+      "unpriced_calls_by_model": {},
+      "price_used_per_1M": {
+        "openai/google/gemini-2.5-flash": {
+          "input": 0.3,
+          "output": 2.5,
+          "verified": false,
+          "source": "https://openrouter.ai/google/gemini-2.5-flash",
+          "pricing_entry": "gemini-2.5-flash"
+        }
+      },
+      "per_100_thread_runs": {
+        "calls": 100.0,
+        "tokens": 36326.8,
+        "computed_cost_usd": 0.021232,
+        "wall_s_unit_sum": 112.99
+      },
+      "call_latency_ms": {
+        "mean": 972.9,
+        "p50": 954.2,
+        "p95": 1132.7
+      },
+      "wall_s_unit_sum": 1220.26,
+      "note": "wall_s_unit_sum is the sum of per-unit wall times (== elapsed when --concurrency 1)."
+    },
+    "raw_calls_total_incl_preflight_and_orphans": 1082,
+    "preflight_calls_excluded": 2,
+    "orphan_calls_ignored": 0
+  }
+}
