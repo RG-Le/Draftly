@@ -1,0 +1,53 @@
+{
+  "_note": "All personas are fictional. Domains use made-up names under the reserved .example TLD. Counterparties in generated threads should also use made-up .example domains, except well-known public brands in promotional/notification mail.",
+  "personas": [
+    {
+      "id": "pers_founder",
+      "name": "Priya Raman",
+      "email": "priya@lumenforge.example",
+      "role": "Founder and CEO",
+      "company_type": "Seed-stage B2B SaaS startup (12 people, workflow automation for logistics firms)",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "id": "pers_engmgr",
+      "name": "Daniel Okonkwo",
+      "email": "daniel.okonkwo@brightgrid.example",
+      "role": "Engineering Manager",
+      "company_type": "Mid-size fintech company (payments platform, ~400 employees)",
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "pers_designer",
+      "name": "Lena Hoffmann",
+      "email": "lena@lenahoffmann.example",
+      "role": "Freelance product and brand designer",
+      "company_type": "Solo freelancer with 4-6 active clients (startups and small agencies)",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "id": "pers_gradstudent",
+      "name": "Marcus Tan",
+      "email": "marcus.tan@cs.northfield.example",
+      "role": "PhD student (3rd year, machine learning) and teaching assistant",
+      "company_type": "Research university, computer science department",
+      "timezone": "Asia/Singapore"
+    },
+    {
+      "id": "pers_sales",
+      "name": "Sofia Alvarez",
+      "email": "sofia.alvarez@cloudharbor.example",
+      "role": "Sales Lead (enterprise account executives team)",
+      "company_type": "B2B cloud software vendor (~1,500 employees)",
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "pers_recruiter",
+      "name": "Amara Nwosu",
+      "email": "amara.nwosu@talentbridge.example",
+      "role": "HR Recruiter / Talent Acquisition Partner",
+      "company_type": "In-house talent team at a growing consumer-tech company (~800 employees)",
+      "timezone": "Europe/London"
+    }
+  ]
+}

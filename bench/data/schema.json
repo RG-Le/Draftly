@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "draftly-bench-thread-record",
+  "title": "Draftly triage benchmark: one synthetic thread record (one JSON object per line)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "persona_id", "messages", "gold_label", "expected_path", "difficulty", "notes"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*-[0-9]{2,4}$",
+      "description": "Shard prefix + zero-padded counter, e.g. s1-001. Fixture ids use fx-NN."
+    },
+    "persona_id": {
+      "type": "string",
+      "pattern": "^pers_[a-z]+$",
+      "description": "Must match an id in personas.json (checked by validate.py)."
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Chronological order (strictly increasing received_at). At most one message has is_draft=true and it must be the last one.",
+      "items": { "$ref": "#/definitions/message" }
+    },
+    "gold_label": {
+      "type": "string",
+      "enum": ["reply_needed", "already_replied", "draft_in_progress", "promotions", "info", "junk"],
+      "description": "The correct triage from the persona's point of view, based on the FULL thread (including bodies)."
+    },
+    "expected_path": {
+      "type": "string",
+      "enum": ["llm", "heuristic_noreply", "heuristic_replied", "heuristic_draft"],
+      "description": "Which stage of the triage pipeline resolves this thread, derived from thread STRUCTURE only. validate.py recomputes it."
+    },
+    "difficulty": { "type": "string", "enum": ["easy", "hard"] },
+    "notes": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 400,
+      "description": "One or two sentences on why the gold label is correct. Must start with 'ADV: ' for adversarial structures (see SHARD_SPEC)."
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)+$",
+      "description": "Bare email address. to[] and cc[] MUST be bare (no display name) because the pipeline compares them to the user's email."
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "cc", "subject", "body_text", "received_at", "is_sent_by_user", "is_draft"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^(\"?[^<>@\"]{1,80}\"? <[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)+>|[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)+)$",
+          "description": "Either 'Display Name <addr@domain>' or a bare address. The whole string is what the pipeline sees."
+        },
+        "to": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/definitions/address" } },
+        "cc": { "type": "array", "maxItems": 12, "items": { "$ref": "#/definitions/address" } },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "body_text": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "received_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "ISO 8601 with explicit UTC offset, e.g. 2026-02-03T09:41:00+05:30."
+        },
+        "is_sent_by_user": {
+          "type": "boolean",
+          "description": "true iff the message was sent (not a draft) from the persona's own email address."
+        },
+        "is_draft": {
+          "type": "boolean",
+          "description": "true for an unsent draft written by the persona (from = persona email, is_sent_by_user = false)."
+        }
+      }
+    }
+  }
+}

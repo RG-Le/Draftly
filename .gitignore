@@ -43,3 +43,7 @@ htmlcov/
 # Misc
 *.bak
 *.tmp
+
+# Benchmark local artifacts
+bench/.venv/
+bench/.keys/
