@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-11-27T16:33:46+00:00",
+  "git_commit": "4c22ac1",
+  "environment": {
+    "python": "3.12.6",
+    "node": "v22.18.0",
+    "os": "Windows-11-10.0.26320-SP0",
+    "draftly_test_db": "ready"
+  },
+  "reproduce": "source bench/scripts/env.sh && \"$BENCH_PY\" bench/scripts/collect_tests.py",
+  "offline_guarantee": "LLM (litellm.acompletion) and DB session factories are patched in unit tests; integration tests use only localhost Postgres database draftly_test with the LLM patched.",
+  "totals": {
+    "tests": 157,
+    "passed": 154,
+    "failed": 0,
+    "xfail_or_todo": 3,
+    "skipped": 0
+  },
+  "ai_engine": {
+    "exit_code": 0,
+    "duration_s": 24.48,
+    "tests": 105,
+    "passed": 103,
+    "failed": 0,
+    "errors": 0,
+    "xfailed": 2,
+    "skipped": 0,
+    "integration": {
+      "tests": 5,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0
+    },
+    "xfail_details": [
+      {
+        "test": "tests.test_triage_helpers::test_is_noreply_detects_donotreply_without_hyphens",
+        "reason": "Heuristic misses the very common 'donotreply@' spelling (only 'do-not-reply' is matched), so those emails go to the LLM instead of the free no-reply shortcut (triage_pipeline.py:61-63)."
+      },
+      {
+        "test": "tests.test_triage_stages::test_batch_survives_when_user_email_not_found",
+        "reason": "BatchLLMTriageStage assigns `thread_messages` only inside `if user_email_lower:` but reads it afterwards (triage_pipeline.py:408 vs :433); a user row that cannot be found crashes the whole batch."
+      }
+    ],
+    "failures": [],
+    "coverage": {
+      "tool": "pytest-cov (coverage.py, statement/line coverage)",
+      "scope": "all files under ai-engine/src (unexecuted files count as 0%)",
+      "total": {
+        "statements": 1129,
+        "covered": 748,
+        "line_pct": 66.25
+      },
+      "target_modules": {
+        "statements": 598,
+        "covered": 576,
+        "line_pct": 96.32,
+        "files": [
+          "src/pipelines/base.py",
+          "src/pipelines/triage_pipeline.py",
+          "src/pipelines/draft_pipeline.py",
+          "src/infrastructure/llm/llm_service.py",
+          "src/infrastructure/llm/prompt_manager.py"
+        ]
+      },
+      "modules": {
+        "src/__init__.py": {
+          "statements": 0,
+          "covered": 0,
+          "line_pct": 100.0
+        },
+        "src/celery_app.py": {
+          "statements": 5,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/config/__init__.py": {
+          "statements": 0,
+          "covered": 0,
+          "line_pct": 100.0
+        },
+        "src/config/database.py": {
+          "statements": 37,
+          "covered": 26,
+          "line_pct": 70.27
+        },
+        "src/config/settings.py": {
+          "statements": 37,
+          "covered": 34,
+          "line_pct": 91.89
+        },
+        "src/infrastructure/database/models.py": {
+          "statements": 106,
+          "covered": 106,
+          "line_pct": 100.0
+        },
+        "src/infrastructure/llm/llm_service.py": {
+          "statements": 75,
+          "covered": 67,
+          "line_pct": 89.33
+        },
+        "src/infrastructure/llm/prompt_manager.py": {
+          "statements": 44,
+          "covered": 41,
+          "line_pct": 93.18
+        },
+        "src/infrastructure/redis/connection.py": {
+          "statements": 14,
+          "covered": 6,
+          "line_pct": 42.86
+        },
+        "src/main.py": {
+          "statements": 61,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/pipelines/__init__.py": {
+          "statements": 0,
+          "covered": 0,
+          "line_pct": 100.0
+        },
+        "src/pipelines/base.py": {
+          "statements": 56,
+          "covered": 56,
+          "line_pct": 100.0
+        },
+        "src/pipelines/draft_pipeline.py": {
+          "statements": 118,
+          "covered": 108,
+          "line_pct": 91.53
+        },
+        "src/pipelines/profile_pipeline.py": {
+          "statements": 86,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/pipelines/triage_pipeline.py": {
+          "statements": 305,
+          "covered": 304,
+          "line_pct": 99.67
+        },
+        "src/tasks/__init__.py": {
+          "statements": 0,
+          "covered": 0,
+          "line_pct": 100.0
+        },
+        "src/tasks/draft_tasks.py": {
+          "statements": 37,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/tasks/profile_tasks.py": {
+          "statements": 36,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/tasks/triage_tasks.py": {
+          "statements": 81,
+          "covered": 0,
+          "line_pct": 0.0
+        },
+        "src/test_llm.py": {
+          "statements": 31,
+          "covered": 0,
+          "line_pct": 0.0
+        }
+      }
+    }
+  },
+  "gateway": {
+    "exit_code": 0,
+    "duration_s": 2.3,
+    "tests": 52,
+    "passed": 51,
+    "failed": 0,
+    "todo": 1,
+    "skipped": 0,
+    "todo_details": [
+      {
+        "test": "an invalid or expired refresh token should surface as AuthenticationError (HTTP 401)",
+        "reason": "BUG token.service.ts:81 - consumeRefreshToken calls jwt.verify unguarded, so a malformed/expired token throws a raw JsonWebTokenError; the error handler maps non-AppError to HTTP 500 instead of 401 (verifyToken wraps it, consumeRefreshToken does not)."
+      }
+    ],
+    "coverage": {
+      "tool": "node --experimental-test-coverage (V8) -> lcov",
+      "scope_loaded_files": "src files imported by at least one test",
+      "loaded_files_total": {
+        "statements": 718,
+        "covered": 682,
+        "line_pct": 94.99
+      },
+      "approx_all_src": {
+        "note": "loaded-file lines + non-blank/non-comment lines of never-loaded src files (excl. migrations) as 0%; approximate",
+        "statements": 4116,
+        "covered": 682,
+        "line_pct": 16.57,
+        "unloaded_files": {
+          "src/config/index.ts": 69,
+          "src/domain/connectors/connection.repository.ts": 97,
+          "src/domain/connectors/email.repository.ts": 200,
+          "src/domain/connectors/gmail.adapter.ts": 362,
+          "src/domain/entities/index.ts": 122,
+          "src/domain/users/repository.ts": 39,
+          "src/index.ts": 72,
+          "src/infrastructure/auth/google-strategy.ts": 52,
+          "src/infrastructure/database/connection.ts": 47,
+          "src/infrastructure/database/knexfile.ts": 26,
+          "src/infrastructure/http/app.ts": 41,
+          "src/infrastructure/http/middleware/auth.ts": 24,
+          "src/infrastructure/http/middleware/index.ts": 3,
+          "src/infrastructure/http/middleware/rate-limiter.ts": 52,
+          "src/infrastructure/http/middleware/request-logger.ts": 29,
+          "src/infrastructure/http/routes/auth.ts": 181,
+          "src/infrastructure/http/routes/connections.ts": 739,
+          "src/infrastructure/http/routes/health.ts": 33,
+          "src/infrastructure/http/routes/history.ts": 42,
+          "src/infrastructure/http/routes/inbox.ts": 61,
+          "src/infrastructure/http/routes/preferences.ts": 118,
+          "src/infrastructure/http/routes/profile.ts": 153,
+          "src/infrastructure/http/routes/usage.ts": 116,
+          "src/infrastructure/redis/events.ts": 41,
+          "src/infrastructure/socket/websocket.ts": 72,
+          "src/infrastructure/workers/auto-sync.service.ts": 46,
+          "src/infrastructure/workers/draft-sync.worker.ts": 172,
+          "src/infrastructure/workers/gmail-sync.worker.ts": 227,
+          "src/infrastructure/workers/send-reply.worker.ts": 162
+        }
+      },
+      "line_numbers_note": "lcov lines refer to tsx-transpiled output (types/blank lines stripped), so percentages are valid but line numbers do not match source",
+      "modules": {
+        "src/domain/auth/token.service.ts": {
+          "statements": 117,
+          "covered": 117,
+          "line_pct": 100.0
+        },
+        "src/domain/connectors/registry.ts": {
+          "statements": 77,
+          "covered": 77,
+          "line_pct": 100.0
+        },
+        "src/domain/errors/index.ts": {
+          "statements": 73,
+          "covered": 73,
+          "line_pct": 100.0
+        },
+        "src/infrastructure/encryption/index.ts": {
+          "statements": 52,
+          "covered": 52,
+          "line_pct": 100.0
+        },
+        "src/infrastructure/http/middleware/correlation.ts": {
+          "statements": 27,
+          "covered": 27,
+          "line_pct": 100.0
+        },
+        "src/infrastructure/http/middleware/error-handler.ts": {
+          "statements": 39,
+          "covered": 39,
+          "line_pct": 100.0
+        },
+        "src/infrastructure/redis/connection.ts": {
+          "statements": 42,
+          "covered": 32,
+          "line_pct": 76.19
+        },
+        "src/infrastructure/workers/celery-bridge.ts": {
+          "statements": 249,
+          "covered": 228,
+          "line_pct": 91.57
+        },
+        "src/shared/logger.ts": {
+          "statements": 42,
+          "covered": 37,
+          "line_pct": 88.1
+        }
+      }
+    }
+  }
+}
