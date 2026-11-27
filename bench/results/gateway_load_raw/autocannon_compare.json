@@ -1,0 +1,6 @@
+{
+  "purpose": "Docker-networking overhead check: identical closed-loop test (GET /inbox?limit=50, one user token, 50 concurrent connections/VUs, no think time, 15 s) against the same gateway (RATE_LIMIT_USER_PER_MIN=100000).",
+  "autocannon_on_host": { "tool": "npx autocannon (host, localhost:3000)", "rps": 294.87, "latency_p50_ms": 167, "latency_p97_5_ms": 238, "latency_p99_ms": 244, "non2xx": 0, "errors": 0 },
+  "k6_in_docker": { "tool": "grafana/k6 container -> host.docker.internal:3000", "rps": 225.4, "latency_p50_ms": 213.78, "latency_p95_ms": 282.63, "latency_p99_ms": 300.43, "failed": 0, "requests": 3419 },
+  "interpretation": "Saturated single-endpoint run: host autocannon reaches ~295 rps vs ~225 rps through k6-in-docker (~24% lower) and ~28% higher p50. Both agree the gateway saturates near 300 rps. The Docker/k6 path therefore adds measurable overhead at saturation, but it does not affect the sub-knee results (generator is idle there) - treat the knee as a conservative (k6) estimate within ~25%."
+}

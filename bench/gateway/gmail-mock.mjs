@@ -41,7 +41,8 @@ function decodeRaw(raw) {
     const txt = Buffer.from(String(raw || '').replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
     const [head] = txt.split('\r\n\r\n');
     const h = (n) => (new RegExp(`^${n}: (.*)$`, 'mi').exec(head) || [])[1] || null;
-    return { to: h('To'), subject: h('Subject'), inReplyTo: h('In-Reply-To') };
+    const bodyText = txt.split(String.fromCharCode(13,10,13,10)).slice(1).join(String.fromCharCode(13,10,13,10)).slice(0, 200);
+    return { to: h('To'), subject: h('Subject'), inReplyTo: h('In-Reply-To'), bodyText };
   } catch { return {}; }
 }
 
@@ -157,6 +158,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && rest === 'threads') {
     rec.op = 'threads.list';
     rec.q = url.searchParams.get('q');
+    rec.pageToken = url.searchParams.get('pageToken');
     const max = Math.min(Number(url.searchParams.get('maxResults') || 100), 500);
     const start = Number(url.searchParams.get('pageToken') || 0);
     const end = Math.min(start + max, THREADS_PER_USER);

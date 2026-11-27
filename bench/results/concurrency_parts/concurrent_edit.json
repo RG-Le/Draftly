@@ -1,0 +1,63 @@
+{
+  "scenario": "concurrent_edit",
+  "params": {
+    "trials": 200,
+    "concurrentPutsPerTrial": 10,
+    "totalPuts": 2000,
+    "startVersionHistogram": {
+      "1": 200
+    },
+    "expectedFinalVersionIfSerialised": 11,
+    "requestsInFlightPerBatch": 200
+  },
+  "http": {
+    "statusCounts": {
+      "200": 2000
+    },
+    "fireMs": 7358,
+    "successfulPutsPerTrialHistogram": {
+      "10": 200
+    }
+  },
+  "lostUpdates": {
+    "finalVersionHistogram": {
+      "2": 199,
+      "3": 1
+    },
+    "meanFinalVersion": 2.005,
+    "trialsWithFinalVersionBelowExpected": 200,
+    "trialsWithFinalVersionBelowExpectedRate": 1,
+    "versionIncrementsLostTotal": 1799,
+    "versionIncrementsLostRate": 0.8995,
+    "meanDistinctVersionStampsInDraftActionsPerTrial": 1.005,
+    "editRowsInDraftActionsTotal": 2000,
+    "trialsWithDuplicateVersionNumbersInDraftActions": 200,
+    "trialsWithDuplicateVersionNumbersRate": 1,
+    "duplicateVersionRowsTotal": 1799,
+    "trialsWhereClientsWereAckedTheSameVersionTwice": 200
+  },
+  "contentSurvival": {
+    "distinctPutContentsPerTrial": 10,
+    "survivingContentsPerTrial": 1,
+    "note": "Whichever PUT commits last wins current_content; the other K-1 acknowledged (HTTP 200) edits are overwritten with no 409 and no detection.",
+    "acknowledgedEditsOverwrittenTotal": 1800,
+    "acknowledgedEditsOverwrittenRate": 0.9,
+    "finalContentIsOneOfThePuts": 200,
+    "finalContentEqualsPutAckedWithHighestVersion": 200,
+    "finalContentEqualsLastEditRowSnapshot": 199
+  },
+  "draftSync": {
+    "note": "draft-sync jobId = draft-sync-<action>-<draftId>; BullMQ drops later identical ids while the job exists (completed jobs retained, last 200). So K PUTs coalesce into <=1 create (+ <=1 update) per draft.",
+    "mockDraftsCreate": 200,
+    "mockDraftsUpdate": 1,
+    "mockDraftsCreateOrUpdateTotal": 201,
+    "expectedCallsIfNoDedup": 2000,
+    "settledAfterMs": 31615,
+    "putsPerMockCall": 9.95,
+    "draftsWithExternalDraftIdSet": 200,
+    "gmailDraftsReceivingAnyWrite": 200,
+    "gmailDraftBodyEqualsFinalDbContent": 200,
+    "gmailDraftBodyStaleVsFinalDb": 0
+  },
+  "measuredAt": "2026-11-27T16:54:50.533Z"
+}

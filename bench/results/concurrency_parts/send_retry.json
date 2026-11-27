@@ -1,0 +1,141 @@
+{
+  "scenario": "send_retry",
+  "params": {
+    "drafts_per_group": 10
+  },
+  "groups": [
+    {
+      "group": "fail_once",
+      "expect": "delivered after 1 retry (10 s backoff)",
+      "injectedFailuresPerThread": 1,
+      "drafts": 10,
+      "approveRequestsPerDraft": 1,
+      "httpStatusCounts": {
+        "200": 10
+      },
+      "elapsedMs": 15303,
+      "mock": {
+        "sendCallsByStatus": {
+          "messages.send:500(inj)": 10,
+          "messages.send:200": 10
+        },
+        "successfulSendsPerDraftHistogram": {
+          "1": 10
+        },
+        "draftsWithExactlyOneSuccessfulSend": 10,
+        "draftsWithMoreThanOneSuccessfulSend": 0,
+        "draftsWithZeroSuccessfulSends": 0,
+        "duplicateSends": 0,
+        "successfulSendsTotal": 10
+      },
+      "db": {
+        "draftFinalStatus": {
+          "sent": 10
+        },
+        "sendAttemptSequencesHistogram": {
+          "failed#1,delivered#2": 10
+        }
+      }
+    },
+    {
+      "group": "fail_twice",
+      "expect": "delivered on attempt 3 (10 s + 20 s backoff)",
+      "injectedFailuresPerThread": 2,
+      "drafts": 10,
+      "approveRequestsPerDraft": 1,
+      "httpStatusCounts": {
+        "200": 10
+      },
+      "elapsedMs": 35414,
+      "mock": {
+        "sendCallsByStatus": {
+          "messages.send:500(inj)": 20,
+          "messages.send:200": 10
+        },
+        "successfulSendsPerDraftHistogram": {
+          "1": 10
+        },
+        "draftsWithExactlyOneSuccessfulSend": 10,
+        "draftsWithMoreThanOneSuccessfulSend": 0,
+        "draftsWithZeroSuccessfulSends": 0,
+        "duplicateSends": 0,
+        "successfulSendsTotal": 10
+      },
+      "db": {
+        "draftFinalStatus": {
+          "sent": 10
+        },
+        "sendAttemptSequencesHistogram": {
+          "failed#1,failed#2,delivered#3": 10
+        }
+      }
+    },
+    {
+      "group": "fail_once_5x_concurrent_approve",
+      "expect": "exactly 1 delivered",
+      "injectedFailuresPerThread": 1,
+      "drafts": 10,
+      "approveRequestsPerDraft": 5,
+      "httpStatusCounts": {
+        "200": 50
+      },
+      "elapsedMs": 16452,
+      "mock": {
+        "sendCallsByStatus": {
+          "messages.send:500(inj)": 10,
+          "messages.send:200": 10
+        },
+        "successfulSendsPerDraftHistogram": {
+          "1": 10
+        },
+        "draftsWithExactlyOneSuccessfulSend": 10,
+        "draftsWithMoreThanOneSuccessfulSend": 0,
+        "draftsWithZeroSuccessfulSends": 0,
+        "duplicateSends": 0,
+        "successfulSendsTotal": 10
+      },
+      "db": {
+        "draftFinalStatus": {
+          "sent": 10
+        },
+        "sendAttemptSequencesHistogram": {
+          "failed#1,delivered#2": 10
+        }
+      }
+    },
+    {
+      "group": "fail_all_3_attempts",
+      "expect": "retries exhausted: 0 delivered",
+      "injectedFailuresPerThread": 3,
+      "drafts": 10,
+      "approveRequestsPerDraft": 1,
+      "httpStatusCounts": {
+        "200": 10
+      },
+      "elapsedMs": 35433,
+      "mock": {
+        "sendCallsByStatus": {
+          "messages.send:500(inj)": 30
+        },
+        "successfulSendsPerDraftHistogram": {
+          "0": 10
+        },
+        "draftsWithExactlyOneSuccessfulSend": 0,
+        "draftsWithMoreThanOneSuccessfulSend": 0,
+        "draftsWithZeroSuccessfulSends": 10,
+        "duplicateSends": 0,
+        "successfulSendsTotal": 0
+      },
+      "db": {
+        "draftFinalStatus": {
+          "approved": 10
+        },
+        "sendAttemptSequencesHistogram": {
+          "failed#1,failed#2,failed#3": 10
+        }
+      }
+    }
+  ],
+  "measuredAt": "2026-11-27T16:53:16.710Z",
+  "note": "send-reply BullMQ: attempts 3, exponential backoff base 10 s. Retry re-runs the Gmail send; the only dedupe is jobId send-reply-<draftId>."
+}

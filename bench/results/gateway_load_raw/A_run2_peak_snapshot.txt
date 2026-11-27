@@ -1,0 +1,9 @@
+takenAt=2026-11-27T17:10:35.2925745Z
+logicalProcessors=12
+gateway_pid=130548 gateway_cpu_cores_avg=1.123 gateway_working_set_mb=370.2
+system_cpu_percent_avg=80.1 (over 10s)
+--- docker stats --no-stream
+NAME                     CPU %     MEM USAGE / LIMIT    NET I/O
+k6load-A-2               32.07%    189.8MiB / 7.65GiB   471MB / 58.4MB
+draftly-bench-redis      4.46%     6.52MiB / 7.65GiB    44.2MB / 14.9MB
+draftly-bench-postgres   50.40%    624.4MiB / 7.65GiB   643MB / 931MB

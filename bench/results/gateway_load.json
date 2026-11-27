@@ -1,0 +1,2257 @@
+{
+  "generatedAt": "2026-11-27T17:31:52.626Z",
+  "topology": "k6 (grafana/k6 docker container, Docker Desktop VM) -> host.docker.internal:3000 -> gateway (node/tsx, NODE_ENV=production, LOG_LEVEL=warn, HTTP + 3 BullMQ workers in ONE process, on the Windows host) -> Postgres 16 + Redis 7 (docker containers, published ports). Gmail mock on host :4010 (not hit by read endpoints). Single laptop; load generator co-located.",
+  "environment": {
+    "generated_at_utc": "2026-11-27T16:20:39.990811+00:00",
+    "git_sha": "961c5e472134c928dd6f144a5c3b940cf2b16bd9",
+    "git_branch": "bench/eval-harness",
+    "os": "Windows-11-10.0.26320-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cpu_logical_cores": 12,
+    "ram_gb": 15.8,
+    "python": "3.12.6",
+    "node": "v22.18.0",
+    "docker": "Docker version 28.3.0, build 38b7060",
+    "postgres_image": "postgres:16-alpine",
+    "redis_image": "redis:7-alpine",
+    "packages": {
+      "litellm": "1.111.0",
+      "sqlalchemy": "2.1.9",
+      "asyncpg": "0.32.0",
+      "scikit-learn": "1.9.1",
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0"
+    },
+    "note": "Single laptop; load generator, gateway, DB and Redis are co-located."
+  },
+  "mix": {
+    "inbox": 40,
+    "thread": 25,
+    "draft": 15,
+    "triage": 10,
+    "usage": 5,
+    "me": 5
+  },
+  "seed": "300 users x 50 threads (draftly_gw), distinct RS256 token per user",
+  "scenarioA": {
+    "description": "Closed model, DEFAULT rate limits (100 req/min/user), each VU = a distinct user with its own token, 1 s think time (<= 1 rps/user). 30 s warm-up (excluded) then 120 s per stage.",
+    "rateLimits": {
+      "RATE_LIMIT_USER_PER_MIN": 100,
+      "RATE_LIMIT_IP_PER_MIN": 200,
+      "note": "IP limiter is not applied to authenticated routes"
+    },
+    "runsCount": 3,
+    "medianOfRuns": {
+      "vu50": {
+        "duration_s": 120,
+        "requests": 5939,
+        "rps": 49.49,
+        "count": 5939,
+        "p50_ms": 9.48,
+        "p95_ms": 24.56,
+        "p99_ms": 138.52,
+        "avg_ms": 14,
+        "max_ms": 445.33,
+        "errorsByStatus": {},
+        "responses429": 0,
+        "nonSuccessful": 0,
+        "errorRatePct": 0,
+        "perEndpoint": {
+          "inbox": {
+            "count": 2382,
+            "p50_ms": 9.44,
+            "p95_ms": 20.72,
+            "p99_ms": 108.47,
+            "avg_ms": 12.99,
+            "max_ms": 356.64,
+            "rps": 19.85,
+            "share_pct": 40.03,
+            "target_share_pct": 40
+          },
+          "thread": {
+            "count": 1486,
+            "p50_ms": 9.57,
+            "p95_ms": 26.21,
+            "p99_ms": 139.35,
+            "avg_ms": 14.48,
+            "max_ms": 396.41,
+            "rps": 12.38,
+            "share_pct": 24.97,
+            "target_share_pct": 25
+          },
+          "draft": {
+            "count": 870,
+            "p50_ms": 9.41,
+            "p95_ms": 22.41,
+            "p99_ms": 146.56,
+            "avg_ms": 14.27,
+            "max_ms": 445.33,
+            "rps": 7.25,
+            "share_pct": 14.62,
+            "target_share_pct": 15
+          },
+          "triage": {
+            "count": 600,
+            "p50_ms": 9.29,
+            "p95_ms": 18.81,
+            "p99_ms": 129.12,
+            "avg_ms": 12.92,
+            "max_ms": 333.79,
+            "rps": 5,
+            "share_pct": 10.1,
+            "target_share_pct": 10
+          },
+          "usage": {
+            "count": 318,
+            "p50_ms": 17.77,
+            "p95_ms": 38.2,
+            "p99_ms": 131.29,
+            "avg_ms": 23.91,
+            "max_ms": 287.25,
+            "rps": 2.65,
+            "share_pct": 5.35,
+            "target_share_pct": 5
+          },
+          "me": {
+            "count": 294,
+            "p50_ms": 5.23,
+            "p95_ms": 11.74,
+            "p99_ms": 76.44,
+            "avg_ms": 8.32,
+            "max_ms": 187.32,
+            "rps": 2.45,
+            "share_pct": 4.94,
+            "target_share_pct": 5
+          }
+        }
+      },
+      "vu150": {
+        "duration_s": 120,
+        "requests": 17774,
+        "rps": 148.12,
+        "count": 17774,
+        "p50_ms": 9.65,
+        "p95_ms": 23.92,
+        "p99_ms": 189.61,
+        "avg_ms": 15.42,
+        "max_ms": 483.08,
+        "errorsByStatus": {},
+        "responses429": 0,
+        "nonSuccessful": 0,
+        "errorRatePct": 0,
+        "perEndpoint": {
+          "inbox": {
+            "count": 7051,
+            "p50_ms": 9.58,
+            "p95_ms": 20.53,
+            "p99_ms": 144.71,
+            "avg_ms": 14.3,
+            "max_ms": 370.88,
+            "rps": 58.76,
+            "share_pct": 39.63,
+            "target_share_pct": 40
+          },
+          "thread": {
+            "count": 4455,
+            "p50_ms": 9.58,
+            "p95_ms": 23.44,
+            "p99_ms": 196.58,
+            "avg_ms": 15.77,
+            "max_ms": 450.08,
+            "rps": 37.13,
+            "share_pct": 25.04,
+            "target_share_pct": 25
+          },
+          "draft": {
+            "count": 2694,
+            "p50_ms": 9.57,
+            "p95_ms": 22.34,
+            "p99_ms": 218,
+            "avg_ms": 15.87,
+            "max_ms": 446.34,
+            "rps": 22.45,
+            "share_pct": 15.16,
+            "target_share_pct": 15
+          },
+          "triage": {
+            "count": 1835,
+            "p50_ms": 9.38,
+            "p95_ms": 23.08,
+            "p99_ms": 409.28,
+            "avg_ms": 17.21,
+            "max_ms": 444.86,
+            "rps": 15.29,
+            "share_pct": 10.32,
+            "target_share_pct": 10
+          },
+          "usage": {
+            "count": 898,
+            "p50_ms": 18.67,
+            "p95_ms": 38.64,
+            "p99_ms": 134.13,
+            "avg_ms": 24.33,
+            "max_ms": 483.08,
+            "rps": 7.48,
+            "share_pct": 5.05,
+            "target_share_pct": 5
+          },
+          "me": {
+            "count": 861,
+            "p50_ms": 5.08,
+            "p95_ms": 12.2,
+            "p99_ms": 94.4,
+            "avg_ms": 8.38,
+            "max_ms": 247.06,
+            "rps": 7.18,
+            "share_pct": 4.84,
+            "target_share_pct": 5
+          }
+        }
+      },
+      "vu300": {
+        "duration_s": 120,
+        "requests": 34077,
+        "rps": 283.98,
+        "count": 34077,
+        "p50_ms": 27.73,
+        "p95_ms": 195.14,
+        "p99_ms": 474.86,
+        "avg_ms": 59.96,
+        "max_ms": 1088.16,
+        "errorsByStatus": {},
+        "responses429": 0,
+        "nonSuccessful": 0,
+        "errorRatePct": 0,
+        "perEndpoint": {
+          "inbox": {
+            "count": 13506,
+            "p50_ms": 23.79,
+            "p95_ms": 157.13,
+            "p99_ms": 380.85,
+            "avg_ms": 48.96,
+            "max_ms": 796.06,
+            "rps": 112.55,
+            "share_pct": 39.89,
+            "target_share_pct": 40
+          },
+          "thread": {
+            "count": 8539,
+            "p50_ms": 30.61,
+            "p95_ms": 216.6,
+            "p99_ms": 488.15,
+            "avg_ms": 65.12,
+            "max_ms": 972.06,
+            "rps": 71.16,
+            "share_pct": 25.34,
+            "target_share_pct": 25
+          },
+          "draft": {
+            "count": 5131,
+            "p50_ms": 31.33,
+            "p95_ms": 218.03,
+            "p99_ms": 873.61,
+            "avg_ms": 66.86,
+            "max_ms": 965.07,
+            "rps": 42.76,
+            "share_pct": 14.92,
+            "target_share_pct": 15
+          },
+          "triage": {
+            "count": 3456,
+            "p50_ms": 30.47,
+            "p95_ms": 230.04,
+            "p99_ms": 498.85,
+            "avg_ms": 65.95,
+            "max_ms": 961.81,
+            "rps": 28.8,
+            "share_pct": 10.14,
+            "target_share_pct": 10
+          },
+          "usage": {
+            "count": 1682,
+            "p50_ms": 53.76,
+            "p95_ms": 422.85,
+            "p99_ms": 801.73,
+            "avg_ms": 114.88,
+            "max_ms": 1088.16,
+            "rps": 14.02,
+            "share_pct": 4.9,
+            "target_share_pct": 5
+          },
+          "me": {
+            "count": 1653,
+            "p50_ms": 15.52,
+            "p95_ms": 97.63,
+            "p99_ms": 201.71,
+            "avg_ms": 32.85,
+            "max_ms": 484.34,
+            "rps": 13.78,
+            "share_pct": 5.06,
+            "target_share_pct": 5
+          }
+        }
+      }
+    },
+    "runs": [
+      {
+        "file": "A_run1.json",
+        "stages": {
+          "vu50": {
+            "duration_s": 120,
+            "requests": 5950,
+            "rps": 49.58,
+            "count": 5950,
+            "p50_ms": 9.48,
+            "p95_ms": 20.49,
+            "p99_ms": 71.69,
+            "avg_ms": 12.02,
+            "max_ms": 165.59,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 2382,
+                "p50_ms": 9.44,
+                "p95_ms": 17.37,
+                "p99_ms": 74.31,
+                "avg_ms": 11.69,
+                "max_ms": 140.4,
+                "rps": 19.85,
+                "share_pct": 40.03,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 1486,
+                "p50_ms": 9.57,
+                "p95_ms": 18.87,
+                "p99_ms": 55.85,
+                "avg_ms": 11.8,
+                "max_ms": 151.37,
+                "rps": 12.38,
+                "share_pct": 24.97,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 870,
+                "p50_ms": 9.41,
+                "p95_ms": 17.42,
+                "p99_ms": 70.69,
+                "avg_ms": 11.93,
+                "max_ms": 152.05,
+                "rps": 7.25,
+                "share_pct": 14.62,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 622,
+                "p50_ms": 9.29,
+                "p95_ms": 17.93,
+                "p99_ms": 129.12,
+                "avg_ms": 12.21,
+                "max_ms": 153.88,
+                "rps": 5.18,
+                "share_pct": 10.45,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 296,
+                "p50_ms": 17.77,
+                "p95_ms": 36.12,
+                "p99_ms": 74.67,
+                "avg_ms": 21.4,
+                "max_ms": 165.59,
+                "rps": 2.47,
+                "share_pct": 4.97,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 294,
+                "p50_ms": 5.23,
+                "p95_ms": 11.39,
+                "p99_ms": 34.32,
+                "avg_ms": 6.26,
+                "max_ms": 46.67,
+                "rps": 2.45,
+                "share_pct": 4.94,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu150": {
+            "duration_s": 120,
+            "requests": 17790,
+            "rps": 148.25,
+            "count": 17790,
+            "p50_ms": 9.65,
+            "p95_ms": 24.98,
+            "p99_ms": 158.74,
+            "avg_ms": 15.02,
+            "max_ms": 449.17,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 7051,
+                "p50_ms": 9.58,
+                "p95_ms": 21.36,
+                "p99_ms": 134.79,
+                "avg_ms": 14.3,
+                "max_ms": 364.94,
+                "rps": 58.76,
+                "share_pct": 39.63,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 4455,
+                "p50_ms": 9.66,
+                "p95_ms": 25,
+                "p99_ms": 165.14,
+                "avg_ms": 15.55,
+                "max_ms": 422.63,
+                "rps": 37.13,
+                "share_pct": 25.04,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2737,
+                "p50_ms": 9.71,
+                "p95_ms": 24.76,
+                "p99_ms": 173.46,
+                "avg_ms": 15.87,
+                "max_ms": 421.6,
+                "rps": 22.81,
+                "share_pct": 15.39,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1783,
+                "p50_ms": 9.38,
+                "p95_ms": 22.51,
+                "p99_ms": 91.87,
+                "avg_ms": 14.13,
+                "max_ms": 419.22,
+                "rps": 14.86,
+                "share_pct": 10.02,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 898,
+                "p50_ms": 18.67,
+                "p95_ms": 37.17,
+                "p99_ms": 113.18,
+                "avg_ms": 24.22,
+                "max_ms": 449.17,
+                "rps": 7.48,
+                "share_pct": 5.05,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 866,
+                "p50_ms": 5.08,
+                "p95_ms": 13.91,
+                "p99_ms": 61.53,
+                "avg_ms": 7.76,
+                "max_ms": 209.38,
+                "rps": 7.22,
+                "share_pct": 4.87,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu300": {
+            "duration_s": 120,
+            "requests": 34388,
+            "rps": 286.57,
+            "count": 34388,
+            "p50_ms": 20.37,
+            "p95_ms": 189.49,
+            "p99_ms": 469.64,
+            "avg_ms": 50.57,
+            "max_ms": 860.2,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 13749,
+                "p50_ms": 18.79,
+                "p95_ms": 153.56,
+                "p99_ms": 380.85,
+                "avg_ms": 42.65,
+                "max_ms": 662.23,
+                "rps": 114.58,
+                "share_pct": 39.98,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 8539,
+                "p50_ms": 21.04,
+                "p95_ms": 213.38,
+                "p99_ms": 488.15,
+                "avg_ms": 55.06,
+                "max_ms": 761.64,
+                "rps": 71.16,
+                "share_pct": 24.83,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 5131,
+                "p50_ms": 21.46,
+                "p95_ms": 218.03,
+                "p99_ms": 511.94,
+                "avg_ms": 56.48,
+                "max_ms": 762.43,
+                "rps": 42.76,
+                "share_pct": 14.92,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 3503,
+                "p50_ms": 20.71,
+                "p95_ms": 201.64,
+                "p99_ms": 498.85,
+                "avg_ms": 53.92,
+                "max_ms": 769.35,
+                "rps": 29.19,
+                "share_pct": 10.19,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 1682,
+                "p50_ms": 38.72,
+                "p95_ms": 390.93,
+                "p99_ms": 801.73,
+                "avg_ms": 94.89,
+                "max_ms": 860.2,
+                "rps": 14.02,
+                "share_pct": 4.89,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 1784,
+                "p50_ms": 10.89,
+                "p95_ms": 91.86,
+                "p99_ms": 201.47,
+                "avg_ms": 24.66,
+                "max_ms": 368.9,
+                "rps": 14.87,
+                "share_pct": 5.19,
+                "target_share_pct": 5
+              }
+            }
+          }
+        }
+      },
+      {
+        "file": "A_run2.json",
+        "stages": {
+          "vu50": {
+            "duration_s": 120,
+            "requests": 5939,
+            "rps": 49.49,
+            "count": 5939,
+            "p50_ms": 8.83,
+            "p95_ms": 24.56,
+            "p99_ms": 143.57,
+            "avg_ms": 14,
+            "max_ms": 445.33,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 2325,
+                "p50_ms": 8.88,
+                "p95_ms": 20.72,
+                "p99_ms": 108.47,
+                "avg_ms": 12.99,
+                "max_ms": 356.64,
+                "rps": 19.38,
+                "share_pct": 39.15,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 1510,
+                "p50_ms": 8.88,
+                "p95_ms": 26.21,
+                "p99_ms": 145.13,
+                "avg_ms": 14.48,
+                "max_ms": 396.41,
+                "rps": 12.58,
+                "share_pct": 25.43,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 907,
+                "p50_ms": 8.58,
+                "p95_ms": 22.73,
+                "p99_ms": 146.56,
+                "avg_ms": 14.27,
+                "max_ms": 445.33,
+                "rps": 7.56,
+                "share_pct": 15.27,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 600,
+                "p50_ms": 8.57,
+                "p95_ms": 23.56,
+                "p99_ms": 131.61,
+                "avg_ms": 12.92,
+                "max_ms": 333.79,
+                "rps": 5,
+                "share_pct": 10.1,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 318,
+                "p50_ms": 16.92,
+                "p95_ms": 44.59,
+                "p99_ms": 276.06,
+                "avg_ms": 25.39,
+                "max_ms": 343.1,
+                "rps": 2.65,
+                "share_pct": 5.35,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 279,
+                "p50_ms": 4.92,
+                "p95_ms": 11.74,
+                "p99_ms": 109.12,
+                "avg_ms": 8.32,
+                "max_ms": 187.32,
+                "rps": 2.33,
+                "share_pct": 4.7,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu150": {
+            "duration_s": 120,
+            "requests": 17774,
+            "rps": 148.12,
+            "count": 17774,
+            "p50_ms": 9.44,
+            "p95_ms": 23.92,
+            "p99_ms": 189.61,
+            "avg_ms": 15.42,
+            "max_ms": 483.08,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 7150,
+                "p50_ms": 9.42,
+                "p95_ms": 20.53,
+                "p99_ms": 144.71,
+                "avg_ms": 14.03,
+                "max_ms": 370.88,
+                "rps": 59.58,
+                "share_pct": 40.23,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 4403,
+                "p50_ms": 9.45,
+                "p95_ms": 23.44,
+                "p99_ms": 196.58,
+                "avg_ms": 16.36,
+                "max_ms": 450.08,
+                "rps": 36.69,
+                "share_pct": 24.77,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2694,
+                "p50_ms": 9.39,
+                "p95_ms": 21.8,
+                "p99_ms": 218,
+                "avg_ms": 15.8,
+                "max_ms": 446.34,
+                "rps": 22.45,
+                "share_pct": 15.16,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1835,
+                "p50_ms": 9.28,
+                "p95_ms": 24.09,
+                "p99_ms": 409.28,
+                "avg_ms": 17.21,
+                "max_ms": 444.86,
+                "rps": 15.29,
+                "share_pct": 10.32,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 831,
+                "p50_ms": 18.15,
+                "p95_ms": 40.31,
+                "p99_ms": 143.47,
+                "avg_ms": 24.33,
+                "max_ms": 483.08,
+                "rps": 6.93,
+                "share_pct": 4.68,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 861,
+                "p50_ms": 5.1,
+                "p95_ms": 12.08,
+                "p99_ms": 94.4,
+                "avg_ms": 8.6,
+                "max_ms": 247.06,
+                "rps": 7.18,
+                "share_pct": 4.84,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu300": {
+            "duration_s": 120,
+            "requests": 29145,
+            "rps": 242.88,
+            "count": 29145,
+            "p50_ms": 153.34,
+            "p95_ms": 743.65,
+            "p99_ms": 1105.7,
+            "avg_ms": 240.29,
+            "max_ms": 1996.01,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 11627,
+                "p50_ms": 126.95,
+                "p95_ms": 574.69,
+                "p99_ms": 712.33,
+                "avg_ms": 189.51,
+                "max_ms": 796.06,
+                "rps": 96.89,
+                "share_pct": 39.89,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 7408,
+                "p50_ms": 186.59,
+                "p95_ms": 784.69,
+                "p99_ms": 961.09,
+                "avg_ms": 263.67,
+                "max_ms": 1153.26,
+                "rps": 61.73,
+                "share_pct": 25.42,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 4277,
+                "p50_ms": 180.9,
+                "p95_ms": 804.06,
+                "p99_ms": 992.66,
+                "avg_ms": 267.45,
+                "max_ms": 1158.8,
+                "rps": 35.64,
+                "share_pct": 14.67,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 2930,
+                "p50_ms": 181.46,
+                "p95_ms": 798.8,
+                "p99_ms": 989.91,
+                "avg_ms": 266.98,
+                "max_ms": 1150.25,
+                "rps": 24.42,
+                "share_pct": 10.05,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 1427,
+                "p50_ms": 354.48,
+                "p95_ms": 1556.92,
+                "p99_ms": 1804.64,
+                "avg_ms": 531.47,
+                "max_ms": 1996.01,
+                "rps": 11.89,
+                "share_pct": 4.9,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 1476,
+                "p50_ms": 86.56,
+                "p95_ms": 306.39,
+                "p99_ms": 401.53,
+                "avg_ms": 109.75,
+                "max_ms": 484.34,
+                "rps": 12.3,
+                "share_pct": 5.06,
+                "target_share_pct": 5
+              }
+            }
+          }
+        }
+      },
+      {
+        "file": "A_run3.json",
+        "stages": {
+          "vu50": {
+            "duration_s": 120,
+            "requests": 5936,
+            "rps": 49.47,
+            "count": 5936,
+            "p50_ms": 9.87,
+            "p95_ms": 25.19,
+            "p99_ms": 138.52,
+            "avg_ms": 14.76,
+            "max_ms": 547.39,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 2408,
+                "p50_ms": 9.83,
+                "p95_ms": 20.88,
+                "p99_ms": 120.17,
+                "avg_ms": 14.29,
+                "max_ms": 547.39,
+                "rps": 20.07,
+                "share_pct": 40.57,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 1470,
+                "p50_ms": 9.92,
+                "p95_ms": 26.91,
+                "p99_ms": 139.35,
+                "avg_ms": 15.49,
+                "max_ms": 535.42,
+                "rps": 12.25,
+                "share_pct": 24.76,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 858,
+                "p50_ms": 9.81,
+                "p95_ms": 22.41,
+                "p99_ms": 177.59,
+                "avg_ms": 14.76,
+                "max_ms": 531.47,
+                "rps": 7.15,
+                "share_pct": 14.45,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 583,
+                "p50_ms": 9.54,
+                "p95_ms": 18.81,
+                "p99_ms": 53.24,
+                "avg_ms": 12.98,
+                "max_ms": 511.35,
+                "rps": 4.86,
+                "share_pct": 9.82,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 322,
+                "p50_ms": 19.58,
+                "p95_ms": 38.2,
+                "p99_ms": 131.29,
+                "avg_ms": 23.91,
+                "max_ms": 287.25,
+                "rps": 2.68,
+                "share_pct": 5.42,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 295,
+                "p50_ms": 5.24,
+                "p95_ms": 13.26,
+                "p99_ms": 76.44,
+                "avg_ms": 8.42,
+                "max_ms": 253.91,
+                "rps": 2.46,
+                "share_pct": 4.97,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu150": {
+            "duration_s": 120,
+            "requests": 17774,
+            "rps": 148.12,
+            "count": 17774,
+            "p50_ms": 9.65,
+            "p95_ms": 23.28,
+            "p99_ms": 270.78,
+            "avg_ms": 15.97,
+            "max_ms": 497.65,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 7023,
+                "p50_ms": 9.69,
+                "p95_ms": 20.3,
+                "p99_ms": 248.93,
+                "avg_ms": 15.06,
+                "max_ms": 404.19,
+                "rps": 58.53,
+                "share_pct": 39.51,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 4490,
+                "p50_ms": 9.58,
+                "p95_ms": 22.03,
+                "p99_ms": 325.89,
+                "avg_ms": 15.77,
+                "max_ms": 463.29,
+                "rps": 37.42,
+                "share_pct": 25.26,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2660,
+                "p50_ms": 9.57,
+                "p95_ms": 22.34,
+                "p99_ms": 330.6,
+                "avg_ms": 16.64,
+                "max_ms": 460.76,
+                "rps": 22.17,
+                "share_pct": 14.97,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1835,
+                "p50_ms": 9.4,
+                "p95_ms": 23.08,
+                "p99_ms": 447.55,
+                "avg_ms": 17.8,
+                "max_ms": 460.42,
+                "rps": 15.29,
+                "share_pct": 10.32,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 906,
+                "p50_ms": 18.92,
+                "p95_ms": 38.64,
+                "p99_ms": 134.13,
+                "avg_ms": 25.59,
+                "max_ms": 497.65,
+                "rps": 7.55,
+                "share_pct": 5.1,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 860,
+                "p50_ms": 4.99,
+                "p95_ms": 12.2,
+                "p99_ms": 153.31,
+                "avg_ms": 8.38,
+                "max_ms": 256.71,
+                "rps": 7.17,
+                "share_pct": 4.84,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "vu300": {
+            "duration_s": 120,
+            "requests": 34077,
+            "rps": 283.98,
+            "count": 34077,
+            "p50_ms": 27.73,
+            "p95_ms": 195.14,
+            "p99_ms": 474.86,
+            "avg_ms": 59.96,
+            "max_ms": 1088.16,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": null,
+            "perEndpoint": {
+              "inbox": {
+                "count": 13506,
+                "p50_ms": 23.79,
+                "p95_ms": 157.13,
+                "p99_ms": 315.16,
+                "avg_ms": 48.96,
+                "max_ms": 829.11,
+                "rps": 112.55,
+                "share_pct": 39.63,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 8635,
+                "p50_ms": 30.61,
+                "p95_ms": 216.6,
+                "p99_ms": 427.86,
+                "avg_ms": 65.12,
+                "max_ms": 972.06,
+                "rps": 71.96,
+                "share_pct": 25.34,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 5142,
+                "p50_ms": 31.33,
+                "p95_ms": 209.4,
+                "p99_ms": 873.61,
+                "avg_ms": 66.86,
+                "max_ms": 965.07,
+                "rps": 42.85,
+                "share_pct": 15.09,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 3456,
+                "p50_ms": 30.47,
+                "p95_ms": 230.04,
+                "p99_ms": 418.74,
+                "avg_ms": 65.95,
+                "max_ms": 961.81,
+                "rps": 28.8,
+                "share_pct": 10.14,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 1685,
+                "p50_ms": 53.76,
+                "p95_ms": 422.85,
+                "p99_ms": 636.98,
+                "avg_ms": 114.88,
+                "max_ms": 1088.16,
+                "rps": 14.04,
+                "share_pct": 4.94,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 1653,
+                "p50_ms": 15.52,
+                "p95_ms": 97.63,
+                "p99_ms": 201.71,
+                "avg_ms": 32.85,
+                "max_ms": 491.89,
+                "rps": 13.78,
+                "share_pct": 4.85,
+                "target_share_pct": 5
+              }
+            }
+          }
+        }
+      }
+    ],
+    "peakSnapshots": [
+      {
+        "run": "A_run1.json",
+        "text": "takenAt=2026-11-27T17:03:39.8414089Z\nlogicalProcessors=12\ngateway_pid=136540 gateway_cpu_cores_avg=1.12 gateway_working_set_mb=370.4\nsystem_cpu_percent_avg=59.6 (over 10s)\n--- docker stats --no-stream\nNAME                     CPU %     MEM USAGE / LIMIT    NET I/O\nk6load-A-1               35.65%    189.7MiB / 7.65GiB   516MB / 64MB\ndraftly-bench-redis      4.57%     6.539MiB / 7.65GiB   31MB / 10.2MB\ndraftly-bench-postgres   54.65%    624.1MiB / 7.65GiB   554MB / 470MB\n"
+      },
+      {
+        "run": "A_run2.json",
+        "text": "takenAt=2026-11-27T17:10:35.2925745Z\nlogicalProcessors=12\ngateway_pid=130548 gateway_cpu_cores_avg=1.123 gateway_working_set_mb=370.2\nsystem_cpu_percent_avg=80.1 (over 10s)\n--- docker stats --no-stream\nNAME                     CPU %     MEM USAGE / LIMIT    NET I/O\nk6load-A-2               32.07%    189.8MiB / 7.65GiB   471MB / 58.4MB\ndraftly-bench-redis      4.46%     6.52MiB / 7.65GiB    44.2MB / 14.9MB\ndraftly-bench-postgres   50.40%    624.4MiB / 7.65GiB   643MB / 931MB\n"
+      },
+      {
+        "run": "A_run3.json",
+        "text": "takenAt=2026-11-27T17:17:30.8770430Z\nlogicalProcessors=12\ngateway_pid=112452 gateway_cpu_cores_avg=1.048 gateway_working_set_mb=342.4\nsystem_cpu_percent_avg=58.9 (over 10s)\n--- docker stats --no-stream\nNAME                     CPU %     MEM USAGE / LIMIT    NET I/O\nk6load-A-3               58.09%    190.1MiB / 7.65GiB   522MB / 64.9MB\ndraftly-bench-redis      7.51%     8.02MiB / 7.65GiB    58MB / 20MB\ndraftly-bench-postgres   62.59%    627.2MiB / 7.65GiB   738MB / 1.42GB\n"
+      }
+    ]
+  },
+  "scenarioB": {
+    "description": "Open model (constant-arrival-rate steps, random user per iteration among the 300), RATE_LIMIT_USER_PER_MIN=100000 (per-user limiter effectively off; IP limiter is not applied to authenticated routes so it was left at the default 200).",
+    "stepSeconds": 45,
+    "knee_definition": "first step where p95 > 500 ms OR error rate > 1%",
+    "runs": [
+      {
+        "file": "B_run1.json",
+        "steps": {
+          "rps200": {
+            "duration_s": 45,
+            "requests": 9001,
+            "rps": 200.02,
+            "count": 9001,
+            "p50_ms": 8.55,
+            "p95_ms": 16.4,
+            "p99_ms": 23.87,
+            "avg_ms": 9.38,
+            "max_ms": 107.48,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 3530,
+                "p50_ms": 8.69,
+                "p95_ms": 12.61,
+                "p99_ms": 18.72,
+                "avg_ms": 9.25,
+                "max_ms": 93.1,
+                "rps": 78.44,
+                "share_pct": 39.22,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 2273,
+                "p50_ms": 8.5,
+                "p95_ms": 12.31,
+                "p99_ms": 17.41,
+                "avg_ms": 9.07,
+                "max_ms": 66.45,
+                "rps": 50.51,
+                "share_pct": 25.25,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 1371,
+                "p50_ms": 8.44,
+                "p95_ms": 12.46,
+                "p99_ms": 18.65,
+                "avg_ms": 8.98,
+                "max_ms": 64.68,
+                "rps": 30.47,
+                "share_pct": 15.23,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 864,
+                "p50_ms": 8.28,
+                "p95_ms": 11.86,
+                "p99_ms": 16.51,
+                "avg_ms": 8.79,
+                "max_ms": 52.54,
+                "rps": 19.2,
+                "share_pct": 9.6,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 475,
+                "p50_ms": 17.91,
+                "p95_ms": 25.23,
+                "p99_ms": 30.99,
+                "avg_ms": 18.85,
+                "max_ms": 107.48,
+                "rps": 10.56,
+                "share_pct": 5.28,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 488,
+                "p50_ms": 4.39,
+                "p95_ms": 7.05,
+                "p99_ms": 9.08,
+                "avg_ms": 4.71,
+                "max_ms": 30.39,
+                "rps": 10.84,
+                "share_pct": 5.42,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps400": {
+            "duration_s": 45,
+            "requests": 13980,
+            "rps": 310.67,
+            "count": 13980,
+            "p50_ms": 2405.7,
+            "p95_ms": 4121.15,
+            "p99_ms": 7765.79,
+            "avg_ms": 2464.7,
+            "max_ms": 11200.74,
+            "errorsByStatus": {
+              "0": 17
+            },
+            "responses429": 0,
+            "nonSuccessful": 17,
+            "errorRatePct": 0.12,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5601,
+                "p50_ms": 1863.15,
+                "p95_ms": 2061.52,
+                "p99_ms": 2530.93,
+                "avg_ms": 1778.66,
+                "max_ms": 2647,
+                "rps": 124.47,
+                "share_pct": 40.06,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3451,
+                "p50_ms": 2810.21,
+                "p95_ms": 3156.78,
+                "p99_ms": 4052.37,
+                "avg_ms": 2700.01,
+                "max_ms": 4141.66,
+                "rps": 76.69,
+                "share_pct": 24.69,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2143,
+                "p50_ms": 2806.05,
+                "p95_ms": 3085.43,
+                "p99_ms": 4058.17,
+                "avg_ms": 2689.76,
+                "max_ms": 4142.9,
+                "rps": 47.62,
+                "share_pct": 15.33,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1394,
+                "p50_ms": 2824.42,
+                "p95_ms": 3083.72,
+                "p99_ms": 4072.67,
+                "avg_ms": 2693.84,
+                "max_ms": 4143.68,
+                "rps": 30.98,
+                "share_pct": 9.97,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 694,
+                "p50_ms": 7418.23,
+                "p95_ms": 9783.29,
+                "p99_ms": 10774.42,
+                "avg_ms": 7238.71,
+                "max_ms": 11200.74,
+                "rps": 15.42,
+                "share_pct": 4.96,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 697,
+                "p50_ms": 944.59,
+                "p95_ms": 1108.7,
+                "p99_ms": 1372.59,
+                "avg_ms": 908.79,
+                "max_ms": 1419.8,
+                "rps": 15.49,
+                "share_pct": 4.99,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps600": {
+            "duration_s": 45,
+            "requests": 13784,
+            "rps": 306.31,
+            "count": 13784,
+            "p50_ms": 4015.31,
+            "p95_ms": 7042.51,
+            "p99_ms": 11728.48,
+            "avg_ms": 4006.63,
+            "max_ms": 15356.26,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5521,
+                "p50_ms": 2836.54,
+                "p95_ms": 3511.25,
+                "p99_ms": 4752.92,
+                "avg_ms": 2928.54,
+                "max_ms": 4792.63,
+                "rps": 122.69,
+                "share_pct": 40.05,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3401,
+                "p50_ms": 4223.64,
+                "p95_ms": 5922.43,
+                "p99_ms": 7036.96,
+                "avg_ms": 4434.35,
+                "max_ms": 7079.11,
+                "rps": 75.58,
+                "share_pct": 24.67,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2117,
+                "p50_ms": 4271.39,
+                "p95_ms": 5933.3,
+                "p99_ms": 7025.74,
+                "avg_ms": 4438.82,
+                "max_ms": 7080.34,
+                "rps": 47.04,
+                "share_pct": 15.36,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1420,
+                "p50_ms": 4224.26,
+                "p95_ms": 5936.87,
+                "p99_ms": 7041.67,
+                "avg_ms": 4435.1,
+                "max_ms": 7070.09,
+                "rps": 31.56,
+                "share_pct": 10.3,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 629,
+                "p50_ms": 11316.9,
+                "p95_ms": 14291.56,
+                "p99_ms": 15033.47,
+                "avg_ms": 11552.82,
+                "max_ms": 15356.26,
+                "rps": 13.98,
+                "share_pct": 4.56,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 696,
+                "p50_ms": 1429.11,
+                "p95_ms": 1730.44,
+                "p99_ms": 2454.99,
+                "avg_ms": 1459.98,
+                "max_ms": 2534.57,
+                "rps": 15.47,
+                "share_pct": 5.05,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps800": {
+            "duration_s": 45,
+            "requests": 14002,
+            "rps": 311.16,
+            "count": 14002,
+            "p50_ms": 5283.01,
+            "p95_ms": 9238.6,
+            "p99_ms": 16196.47,
+            "avg_ms": 5363.18,
+            "max_ms": 18349.45,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5680,
+                "p50_ms": 3734.08,
+                "p95_ms": 5196.81,
+                "p99_ms": 6498.86,
+                "avg_ms": 4011.35,
+                "max_ms": 6586.23,
+                "rps": 126.22,
+                "share_pct": 40.57,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3523,
+                "p50_ms": 5613.74,
+                "p95_ms": 8202.37,
+                "p99_ms": 9279.9,
+                "avg_ms": 6007.11,
+                "max_ms": 9329.35,
+                "rps": 78.29,
+                "share_pct": 25.16,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2094,
+                "p50_ms": 5612.61,
+                "p95_ms": 8236.98,
+                "p99_ms": 9274.19,
+                "avg_ms": 6000.41,
+                "max_ms": 9321.96,
+                "rps": 46.53,
+                "share_pct": 14.96,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1439,
+                "p50_ms": 5615.3,
+                "p95_ms": 8195.75,
+                "p99_ms": 9268.43,
+                "avg_ms": 6002.93,
+                "max_ms": 9320.04,
+                "rps": 31.98,
+                "share_pct": 10.28,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 558,
+                "p50_ms": 14876.78,
+                "p95_ms": 17370.8,
+                "p99_ms": 18043.2,
+                "avg_ms": 15273.09,
+                "max_ms": 18349.45,
+                "rps": 12.4,
+                "share_pct": 3.99,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 708,
+                "p50_ms": 1873.14,
+                "p95_ms": 2657.86,
+                "p99_ms": 3528.46,
+                "avg_ms": 2008.81,
+                "max_ms": 3705.01,
+                "rps": 15.73,
+                "share_pct": 5.06,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps1000": {
+            "duration_s": 45,
+            "requests": 13578,
+            "rps": 301.73,
+            "count": 13578,
+            "p50_ms": 6703.49,
+            "p95_ms": 9767.64,
+            "p99_ms": 19584.71,
+            "avg_ms": 6680.57,
+            "max_ms": 21898.35,
+            "errorsByStatus": {
+              "0": 256
+            },
+            "responses429": 0,
+            "nonSuccessful": 256,
+            "errorRatePct": 1.89,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5487,
+                "p50_ms": 4904.05,
+                "p95_ms": 6911.04,
+                "p99_ms": 7032.54,
+                "avg_ms": 5038.33,
+                "max_ms": 7103.92,
+                "rps": 121.93,
+                "share_pct": 40.41,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3451,
+                "p50_ms": 7408.64,
+                "p95_ms": 9690.47,
+                "p99_ms": 10164.87,
+                "avg_ms": 7475.63,
+                "max_ms": 10666.63,
+                "rps": 76.69,
+                "share_pct": 25.42,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2050,
+                "p50_ms": 7404.77,
+                "p95_ms": 9648.01,
+                "p99_ms": 10161.7,
+                "avg_ms": 7489.2,
+                "max_ms": 10644.19,
+                "rps": 45.56,
+                "share_pct": 15.1,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1392,
+                "p50_ms": 7420.24,
+                "p95_ms": 9642.08,
+                "p99_ms": 10232.43,
+                "avg_ms": 7501.55,
+                "max_ms": 10596.55,
+                "rps": 30.93,
+                "share_pct": 10.25,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 502,
+                "p50_ms": 19287.82,
+                "p95_ms": 20942.22,
+                "p99_ms": 21350.21,
+                "avg_ms": 19276.04,
+                "max_ms": 21898.35,
+                "rps": 11.16,
+                "share_pct": 3.7,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 696,
+                "p50_ms": 2475.42,
+                "p95_ms": 4010.15,
+                "p99_ms": 4834.26,
+                "avg_ms": 2576.82,
+                "max_ms": 4947.24,
+                "rps": 15.47,
+                "share_pct": 5.13,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps1300": {
+            "duration_s": 45,
+            "requests": 14886,
+            "rps": 330.8,
+            "count": 14886,
+            "p50_ms": 7458.66,
+            "p95_ms": 11944.4,
+            "p99_ms": 22514.05,
+            "avg_ms": 7362.32,
+            "max_ms": 27016.39,
+            "errorsByStatus": {
+              "0": 968
+            },
+            "responses429": 0,
+            "nonSuccessful": 968,
+            "errorRatePct": 6.5,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 6105,
+                "p50_ms": 5793.85,
+                "p95_ms": 8897.9,
+                "p99_ms": 9351.12,
+                "avg_ms": 5648.55,
+                "max_ms": 9439.68,
+                "rps": 135.67,
+                "share_pct": 41.01,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3697,
+                "p50_ms": 8573.86,
+                "p95_ms": 11900.27,
+                "p99_ms": 12167.81,
+                "avg_ms": 8387.76,
+                "max_ms": 12251.72,
+                "rps": 82.16,
+                "share_pct": 24.84,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2247,
+                "p50_ms": 8562.11,
+                "p95_ms": 11902.6,
+                "p99_ms": 12173.56,
+                "avg_ms": 8387.4,
+                "max_ms": 12232.9,
+                "rps": 49.93,
+                "share_pct": 15.09,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1536,
+                "p50_ms": 8589.71,
+                "p95_ms": 11859.5,
+                "p99_ms": 12133.14,
+                "avg_ms": 8473.11,
+                "max_ms": 12256.62,
+                "rps": 34.13,
+                "share_pct": 10.32,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 492,
+                "p50_ms": 21897.51,
+                "p95_ms": 26545.24,
+                "p99_ms": 26900.32,
+                "avg_ms": 20204.52,
+                "max_ms": 27016.39,
+                "rps": 10.93,
+                "share_pct": 3.31,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 809,
+                "p50_ms": 2823.87,
+                "p95_ms": 4796.7,
+                "p99_ms": 6069.22,
+                "avg_ms": 2842.61,
+                "max_ms": 6140.21,
+                "rps": 17.98,
+                "share_pct": 5.43,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps1600": {
+            "duration_s": 45,
+            "requests": 16366,
+            "rps": 363.69,
+            "count": 16366,
+            "p50_ms": 6871.94,
+            "p95_ms": 13382.51,
+            "p99_ms": 24568.55,
+            "avg_ms": 7033.07,
+            "max_ms": 27367.52,
+            "errorsByStatus": {
+              "0": 2863
+            },
+            "responses429": 0,
+            "nonSuccessful": 2863,
+            "errorRatePct": 17.49,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 6516,
+                "p50_ms": 5904.95,
+                "p95_ms": 9155.36,
+                "p99_ms": 9301.59,
+                "avg_ms": 5434.24,
+                "max_ms": 9396.53,
+                "rps": 144.8,
+                "share_pct": 39.81,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 4102,
+                "p50_ms": 8778.91,
+                "p95_ms": 13244.98,
+                "p99_ms": 13684.75,
+                "avg_ms": 7754.74,
+                "max_ms": 13765.16,
+                "rps": 91.16,
+                "share_pct": 25.06,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2481,
+                "p50_ms": 8778.5,
+                "p95_ms": 13249.88,
+                "p99_ms": 13661.63,
+                "avg_ms": 7835.11,
+                "max_ms": 13765.16,
+                "rps": 55.13,
+                "share_pct": 15.16,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1590,
+                "p50_ms": 8809.27,
+                "p95_ms": 13251.89,
+                "p99_ms": 13672.21,
+                "avg_ms": 7747.68,
+                "max_ms": 13763.8,
+                "rps": 35.33,
+                "share_pct": 9.72,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 830,
+                "p50_ms": 20911.49,
+                "p95_ms": 26804.74,
+                "p99_ms": 27300.91,
+                "avg_ms": 16556.09,
+                "max_ms": 27367.52,
+                "rps": 18.44,
+                "share_pct": 5.07,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 847,
+                "p50_ms": 3179.01,
+                "p95_ms": 5382.49,
+                "p99_ms": 5998.46,
+                "avg_ms": 2815.16,
+                "max_ms": 6033.66,
+                "rps": 18.82,
+                "share_pct": 5.18,
+                "target_share_pct": 5
+              }
+            }
+          }
+        },
+        "knee": {
+          "firstFailingStep": "rps400",
+          "targetRps": 400,
+          "achievedRps": 310.67,
+          "p95_ms": 4121.15,
+          "errorRatePct": 0.12,
+          "droppedIterations": 0,
+          "reason": "p95>500ms"
+        },
+        "lastPassingStep": "rps200",
+        "lastPassingStepStats": {
+          "targetRps": 200,
+          "achievedRps": 200.02,
+          "p95_ms": 16.4,
+          "errorRatePct": 0
+        }
+      },
+      {
+        "file": "B_run2.json",
+        "steps": {
+          "rps220": {
+            "duration_s": 45,
+            "requests": 9901,
+            "rps": 220.02,
+            "count": 9901,
+            "p50_ms": 9.6,
+            "p95_ms": 18.91,
+            "p99_ms": 26.2,
+            "avg_ms": 10.66,
+            "max_ms": 118.39,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 3941,
+                "p50_ms": 9.72,
+                "p95_ms": 15.11,
+                "p99_ms": 22.32,
+                "avg_ms": 10.45,
+                "max_ms": 104.84,
+                "rps": 87.58,
+                "share_pct": 39.8,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 2505,
+                "p50_ms": 9.64,
+                "p95_ms": 15.5,
+                "p99_ms": 23.36,
+                "avg_ms": 10.4,
+                "max_ms": 45.3,
+                "rps": 55.67,
+                "share_pct": 25.3,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 1497,
+                "p50_ms": 9.44,
+                "p95_ms": 14.76,
+                "p99_ms": 21.88,
+                "avg_ms": 10.29,
+                "max_ms": 103.03,
+                "rps": 33.27,
+                "share_pct": 15.12,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 988,
+                "p50_ms": 9.36,
+                "p95_ms": 14.26,
+                "p99_ms": 23.39,
+                "avg_ms": 10.08,
+                "max_ms": 34.05,
+                "rps": 21.96,
+                "share_pct": 9.98,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 469,
+                "p50_ms": 20.45,
+                "p95_ms": 31.68,
+                "p99_ms": 47.01,
+                "avg_ms": 21.94,
+                "max_ms": 118.39,
+                "rps": 10.42,
+                "share_pct": 4.74,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 501,
+                "p50_ms": 4.78,
+                "p95_ms": 8.71,
+                "p99_ms": 13.48,
+                "avg_ms": 5.3,
+                "max_ms": 19.19,
+                "rps": 11.13,
+                "share_pct": 5.06,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps250": {
+            "duration_s": 45,
+            "requests": 11251,
+            "rps": 250.02,
+            "count": 11251,
+            "p50_ms": 9.55,
+            "p95_ms": 21.6,
+            "p99_ms": 53.54,
+            "avg_ms": 11.58,
+            "max_ms": 135.8,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 4480,
+                "p50_ms": 9.46,
+                "p95_ms": 17.64,
+                "p99_ms": 49.68,
+                "avg_ms": 11.16,
+                "max_ms": 64.76,
+                "rps": 99.56,
+                "share_pct": 39.82,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 2828,
+                "p50_ms": 9.71,
+                "p95_ms": 17.26,
+                "p99_ms": 62.74,
+                "avg_ms": 11.44,
+                "max_ms": 95.47,
+                "rps": 62.84,
+                "share_pct": 25.14,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 1755,
+                "p50_ms": 9.57,
+                "p95_ms": 18.13,
+                "p99_ms": 58.41,
+                "avg_ms": 11.27,
+                "max_ms": 91.84,
+                "rps": 39,
+                "share_pct": 15.6,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1072,
+                "p50_ms": 9.55,
+                "p95_ms": 20.02,
+                "p99_ms": 47.31,
+                "avg_ms": 11.27,
+                "max_ms": 83.74,
+                "rps": 23.82,
+                "share_pct": 9.53,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 549,
+                "p50_ms": 20.12,
+                "p95_ms": 31.88,
+                "p99_ms": 109.92,
+                "avg_ms": 23.04,
+                "max_ms": 135.8,
+                "rps": 12.2,
+                "share_pct": 4.88,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 567,
+                "p50_ms": 4.8,
+                "p95_ms": 9.5,
+                "p99_ms": 33.31,
+                "avg_ms": 5.96,
+                "max_ms": 44.75,
+                "rps": 12.6,
+                "share_pct": 5.04,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps280": {
+            "duration_s": 45,
+            "requests": 12601,
+            "rps": 280.02,
+            "count": 12601,
+            "p50_ms": 12.59,
+            "p95_ms": 117.25,
+            "p99_ms": 194.71,
+            "avg_ms": 27.72,
+            "max_ms": 435.94,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5080,
+                "p50_ms": 12.31,
+                "p95_ms": 92.19,
+                "p99_ms": 139.03,
+                "avg_ms": 23.49,
+                "max_ms": 167.72,
+                "rps": 112.89,
+                "share_pct": 40.31,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3075,
+                "p50_ms": 12.76,
+                "p95_ms": 131.79,
+                "p99_ms": 199.34,
+                "avg_ms": 29.63,
+                "max_ms": 238.97,
+                "rps": 68.33,
+                "share_pct": 24.4,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 1876,
+                "p50_ms": 12.41,
+                "p95_ms": 135.83,
+                "p99_ms": 198.54,
+                "avg_ms": 29.32,
+                "max_ms": 232.1,
+                "rps": 41.69,
+                "share_pct": 14.89,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1313,
+                "p50_ms": 12.39,
+                "p95_ms": 135.02,
+                "p99_ms": 198.8,
+                "avg_ms": 28.2,
+                "max_ms": 227.78,
+                "rps": 29.18,
+                "share_pct": 10.42,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 621,
+                "p50_ms": 26.07,
+                "p95_ms": 304.48,
+                "p99_ms": 392.61,
+                "avg_ms": 60.77,
+                "max_ms": 435.94,
+                "rps": 13.8,
+                "share_pct": 4.93,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 636,
+                "p50_ms": 6.51,
+                "p95_ms": 60.73,
+                "p99_ms": 88,
+                "avg_ms": 14.3,
+                "max_ms": 109.79,
+                "rps": 14.13,
+                "share_pct": 5.05,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps300": {
+            "duration_s": 45,
+            "requests": 13501,
+            "rps": 300.02,
+            "count": 13501,
+            "p50_ms": 15.92,
+            "p95_ms": 171.03,
+            "p99_ms": 331.41,
+            "avg_ms": 43.55,
+            "max_ms": 1176.07,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5447,
+                "p50_ms": 14.66,
+                "p95_ms": 136.43,
+                "p99_ms": 236.28,
+                "avg_ms": 35.45,
+                "max_ms": 273.22,
+                "rps": 121.04,
+                "share_pct": 40.35,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3345,
+                "p50_ms": 16.09,
+                "p95_ms": 187.82,
+                "p99_ms": 355.37,
+                "avg_ms": 46.23,
+                "max_ms": 431.06,
+                "rps": 74.33,
+                "share_pct": 24.78,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2023,
+                "p50_ms": 16.53,
+                "p95_ms": 183.85,
+                "p99_ms": 352.24,
+                "avg_ms": 46.27,
+                "max_ms": 414.9,
+                "rps": 44.96,
+                "share_pct": 14.98,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1334,
+                "p50_ms": 15.51,
+                "p95_ms": 196.22,
+                "p99_ms": 339.03,
+                "avg_ms": 48.59,
+                "max_ms": 392.45,
+                "rps": 29.64,
+                "share_pct": 9.88,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 666,
+                "p50_ms": 31.94,
+                "p95_ms": 412.69,
+                "p99_ms": 900.19,
+                "avg_ms": 101.01,
+                "max_ms": 1176.07,
+                "rps": 14.8,
+                "share_pct": 4.93,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 686,
+                "p50_ms": 8.17,
+                "p95_ms": 80.12,
+                "p99_ms": 138.35,
+                "avg_ms": 21.09,
+                "max_ms": 171,
+                "rps": 15.24,
+                "share_pct": 5.08,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps320": {
+            "duration_s": 45,
+            "requests": 14175,
+            "rps": 315,
+            "count": 14175,
+            "p50_ms": 900.85,
+            "p95_ms": 1852.5,
+            "p99_ms": 3059.01,
+            "avg_ms": 949.53,
+            "max_ms": 3396.78,
+            "errorsByStatus": {},
+            "responses429": 0,
+            "nonSuccessful": 0,
+            "errorRatePct": 0,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5600,
+                "p50_ms": 682.67,
+                "p95_ms": 857.65,
+                "p99_ms": 901.7,
+                "avg_ms": 692.89,
+                "max_ms": 928.79,
+                "rps": 124.44,
+                "share_pct": 39.51,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3529,
+                "p50_ms": 1019.73,
+                "p95_ms": 1267.01,
+                "p99_ms": 1310.59,
+                "avg_ms": 1035.1,
+                "max_ms": 1343.26,
+                "rps": 78.42,
+                "share_pct": 24.9,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2079,
+                "p50_ms": 1017.87,
+                "p95_ms": 1263.26,
+                "p99_ms": 1303.65,
+                "avg_ms": 1036.48,
+                "max_ms": 1348.78,
+                "rps": 46.2,
+                "share_pct": 14.67,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1508,
+                "p50_ms": 1023.77,
+                "p95_ms": 1268.21,
+                "p99_ms": 1305.13,
+                "avg_ms": 1037.32,
+                "max_ms": 1347.17,
+                "rps": 33.51,
+                "share_pct": 10.64,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 721,
+                "p50_ms": 2615.41,
+                "p95_ms": 3211.01,
+                "p99_ms": 3357.54,
+                "avg_ms": 2688.26,
+                "max_ms": 3396.78,
+                "rps": 16.02,
+                "share_pct": 5.09,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 738,
+                "p50_ms": 362.94,
+                "p95_ms": 463.88,
+                "p99_ms": 498.4,
+                "avg_ms": 364.79,
+                "max_ms": 543.02,
+                "rps": 16.4,
+                "share_pct": 5.21,
+                "target_share_pct": 5
+              }
+            }
+          },
+          "rps350": {
+            "duration_s": 45,
+            "requests": 13307,
+            "rps": 295.71,
+            "count": 13307,
+            "p50_ms": 1799.69,
+            "p95_ms": 3856.85,
+            "p99_ms": 7040.24,
+            "avg_ms": 2040.73,
+            "max_ms": 8372.68,
+            "errorsByStatus": {
+              "0": 17
+            },
+            "responses429": 0,
+            "nonSuccessful": 17,
+            "errorRatePct": 0.13,
+            "droppedIterations": 0,
+            "perEndpoint": {
+              "inbox": {
+                "count": 5323,
+                "p50_ms": 1522.28,
+                "p95_ms": 2265.15,
+                "p99_ms": 2766.72,
+                "avg_ms": 1505.28,
+                "max_ms": 2908.48,
+                "rps": 118.29,
+                "share_pct": 40,
+                "target_share_pct": 40
+              },
+              "thread": {
+                "count": 3261,
+                "p50_ms": 2283.39,
+                "p95_ms": 3366.36,
+                "p99_ms": 3859.37,
+                "avg_ms": 2217.61,
+                "max_ms": 3930.78,
+                "rps": 72.47,
+                "share_pct": 24.51,
+                "target_share_pct": 25
+              },
+              "draft": {
+                "count": 2031,
+                "p50_ms": 2299.82,
+                "p95_ms": 3621.78,
+                "p99_ms": 3881.84,
+                "avg_ms": 2252.97,
+                "max_ms": 3932.58,
+                "rps": 45.13,
+                "share_pct": 15.26,
+                "target_share_pct": 15
+              },
+              "triage": {
+                "count": 1334,
+                "p50_ms": 2272.15,
+                "p95_ms": 3490.85,
+                "p99_ms": 3861.75,
+                "avg_ms": 2211.2,
+                "max_ms": 3910.36,
+                "rps": 29.64,
+                "share_pct": 10.02,
+                "target_share_pct": 10
+              },
+              "usage": {
+                "count": 686,
+                "p50_ms": 5917.95,
+                "p95_ms": 8119.2,
+                "p99_ms": 8322.91,
+                "avg_ms": 5648.19,
+                "max_ms": 8372.68,
+                "rps": 15.24,
+                "share_pct": 5.16,
+                "target_share_pct": 5
+              },
+              "me": {
+                "count": 672,
+                "p50_ms": 800.6,
+                "p95_ms": 1022.44,
+                "p99_ms": 1430.59,
+                "avg_ms": 761.25,
+                "max_ms": 1508.51,
+                "rps": 14.93,
+                "share_pct": 5.05,
+                "target_share_pct": 5
+              }
+            }
+          }
+        },
+        "knee": {
+          "firstFailingStep": "rps320",
+          "targetRps": 320,
+          "achievedRps": 315,
+          "p95_ms": 1852.5,
+          "errorRatePct": 0,
+          "droppedIterations": 0,
+          "reason": "p95>500ms"
+        },
+        "lastPassingStep": "rps300",
+        "lastPassingStepStats": {
+          "targetRps": 300,
+          "achievedRps": 300.02,
+          "p95_ms": 171.03,
+          "errorRatePct": 0
+        }
+      }
+    ]
+  },
+  "autocannon_compare": {
+    "purpose": "Docker-networking overhead check: identical closed-loop test (GET /inbox?limit=50, one user token, 50 concurrent connections/VUs, no think time, 15 s) against the same gateway (RATE_LIMIT_USER_PER_MIN=100000).",
+    "autocannon_on_host": {
+      "tool": "npx autocannon (host, localhost:3000)",
+      "rps": 294.87,
+      "latency_p50_ms": 167,
+      "latency_p97_5_ms": 238,
+      "latency_p99_ms": 244,
+      "non2xx": 0,
+      "errors": 0
+    },
+    "k6_in_docker": {
+      "tool": "grafana/k6 container -> host.docker.internal:3000",
+      "rps": 225.4,
+      "latency_p50_ms": 213.78,
+      "latency_p95_ms": 282.63,
+      "latency_p99_ms": 300.43,
+      "failed": 0,
+      "requests": 3419
+    },
+    "interpretation": "Saturated single-endpoint run: host autocannon reaches ~295 rps vs ~225 rps through k6-in-docker (~24% lower) and ~28% higher p50. Both agree the gateway saturates near 300 rps. The Docker/k6 path therefore adds measurable overhead at saturation, but it does not affect the sub-knee results (generator is idle there) - treat the knee as a conservative (k6) estimate within ~25%."
+  }
+}

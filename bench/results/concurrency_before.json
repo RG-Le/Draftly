@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "label": "BEFORE (no optimistic locking, WP9 not applied)",
+    "gateway": "real gateway, NODE_ENV=production, DB draftly_gw, Gmail mock at 127.0.0.1:4010, BullMQ workers in-process",
+    "reseededBeforeEachScenario": true,
+    "generatedAt": "2026-11-27T16:54:50.803Z"
+  },
+  "concurrent_edit": {
+    "scenario": "concurrent_edit",
+    "params": {
+      "trials": 200,
+      "concurrentPutsPerTrial": 10,
+      "totalPuts": 2000,
+      "startVersionHistogram": {
+        "1": 200
+      },
+      "expectedFinalVersionIfSerialised": 11,
+      "requestsInFlightPerBatch": 200
+    },
+    "http": {
+      "statusCounts": {
+        "200": 2000
+      },
+      "fireMs": 7358,
+      "successfulPutsPerTrialHistogram": {
+        "10": 200
+      }
+    },
+    "lostUpdates": {
+      "finalVersionHistogram": {
+        "2": 199,
+        "3": 1
+      },
+      "meanFinalVersion": 2.005,
+      "trialsWithFinalVersionBelowExpected": 200,
+      "trialsWithFinalVersionBelowExpectedRate": 1,
+      "versionIncrementsLostTotal": 1799,
+      "versionIncrementsLostRate": 0.8995,
+      "meanDistinctVersionStampsInDraftActionsPerTrial": 1.005,
+      "editRowsInDraftActionsTotal": 2000,
+      "trialsWithDuplicateVersionNumbersInDraftActions": 200,
+      "trialsWithDuplicateVersionNumbersRate": 1,
+      "duplicateVersionRowsTotal": 1799,
+      "trialsWhereClientsWereAckedTheSameVersionTwice": 200
+    },
+    "contentSurvival": {
+      "distinctPutContentsPerTrial": 10,
+      "survivingContentsPerTrial": 1,
+      "note": "Whichever PUT commits last wins current_content; the other K-1 acknowledged (HTTP 200) edits are overwritten with no 409 and no detection.",
+      "acknowledgedEditsOverwrittenTotal": 1800,
+      "acknowledgedEditsOverwrittenRate": 0.9,
+      "finalContentIsOneOfThePuts": 200,
+      "finalContentEqualsPutAckedWithHighestVersion": 200,
+      "finalContentEqualsLastEditRowSnapshot": 199
+    },
+    "draftSync": {
+      "note": "draft-sync jobId = draft-sync-<action>-<draftId>; BullMQ drops later identical ids while the job exists (completed jobs retained, last 200). So K PUTs coalesce into <=1 create (+ <=1 update) per draft.",
+      "mockDraftsCreate": 200,
+      "mockDraftsUpdate": 1,
+      "mockDraftsCreateOrUpdateTotal": 201,
+      "expectedCallsIfNoDedup": 2000,
+      "settledAfterMs": 31615,
+      "putsPerMockCall": 9.95,
+      "draftsWithExternalDraftIdSet": 200,
+      "gmailDraftsReceivingAnyWrite": 200,
+      "gmailDraftBodyEqualsFinalDbContent": 200,
+      "gmailDraftBodyStaleVsFinalDb": 0
+    },
+    "measuredAt": "2026-11-27T16:54:50.533Z"
+  },
+  "dup_send": {
+    "scenario": "dup_send",
+    "params": {
+      "drafts": 200,
+      "concurrentApprovesPerDraft": 20,
+      "totalApproveRequests": 4000,
+      "requestsInFlightPerBatch": 400
+    },
+    "http": {
+      "statusCounts": {
+        "200": 3977,
+        "409": 23
+      },
+      "fireMs": 13872
+    },
+    "mock": {
+      "totalCallsByOpStatus": {
+        "messages.send:200": 200
+      },
+      "successfulSendsTotal": 200,
+      "sendCallsAnyStatusTotal": 200,
+      "draftsWithZeroSends": 0,
+      "draftsWithExactlyOneSend": 200,
+      "draftsWithMoreThanOneSend": 0,
+      "successfulSendsPerDraftHistogram": {
+        "1": 200
+      },
+      "maxSendsOnOneThread": 1,
+      "anyStatusSendsPerThreadHistogram": {
+        "1": 200
+      }
+    },
+    "duplicateSends": 0,
+    "db": {
+      "draftFinalStatus": {
+        "sent": 200
+      },
+      "deliveredSendAttemptsPerDraftHistogram": {
+        "1": 200
+      },
+      "draftsWithMoreThanOneDelivered": 0,
+      "failedSendAttemptsTotal": 0,
+      "approveActionRowsPerDraftHistogram": {
+        "1": 1,
+        "16": 1,
+        "20": 198
+      },
+      "approveActionRowsTotal": 3977,
+      "draftsWithMoreThanOneApproveRow": 199
+    },
+    "drainMs": 44181,
+    "measuredAt": "2026-11-27T16:51:14.158Z",
+    "note": "duplicateSends = sum over drafts of max(0, successful mock sends - 1). approveActionRows >1 means several requests passed the non-transactional status check."
+  },
+  "dup_sync": {
+    "scenario": "dup_sync",
+    "params": {
+      "users": 50,
+      "concurrentSyncsPerUser": 20,
+      "totalSyncRequests": 1000
+    },
+    "http": {
+      "statusCounts": {
+        "200": 1000
+      },
+      "distinctJobIdsReturned": 50,
+      "fireMs": 3679
+    },
+    "mock": {
+      "totalCalls": 3009,
+      "callsByOp": {
+        "threads.list": 204,
+        "threads.get": 2805
+      },
+      "syncExecutionsTotal": 51,
+      "syncExecutionsPerUserHistogram": {
+        "1": 49,
+        "2": 1
+      },
+      "usersWithMoreThanOneExecution": 1,
+      "usersWithZeroExecutions": 0,
+      "maxExecutionsForOneUser": 2,
+      "sentMailListCalls": 51
+    },
+    "db": {
+      "before": {
+        "threads": 2500,
+        "messages": 5000
+      },
+      "after": {
+        "threads": 2500,
+        "messages": 5000
+      },
+      "duplicateThreadRows": 0
+    },
+    "celeryQueue": {
+      "lenBefore": {
+        "profile": 0,
+        "triage": 0,
+        "draft": 0
+      },
+      "lenAfter": {
+        "profile": 51,
+        "triage": 0,
+        "draft": 0
+      },
+      "pushedDuringRun": {
+        "profile": 51,
+        "triage": 0,
+        "draft": 0
+      },
+      "note": "Redis lists profile-queue/triage-queue/draft-queue (no consumer in bench). A profile-build task is pushed per sync execution while the user has no calibrated profile."
+    },
+    "dedupeFactor": {
+      "requests": 1000,
+      "executions": 51,
+      "requestsPerExecution": 19.61
+    },
+    "measuredAt": "2026-11-27T16:53:56.420Z",
+    "note": "A sync execution = one first-page threads.list (no pageToken, not q=in:sent) at the mock. enqueueGmailSync dedups only while the job is waiting/active/delayed; a completed job is removed and re-added."
+  },
+  "send_retry": {
+    "scenario": "send_retry",
+    "params": {
+      "drafts_per_group": 10
+    },
+    "groups": [
+      {
+        "group": "fail_once",
+        "expect": "delivered after 1 retry (10 s backoff)",
+        "injectedFailuresPerThread": 1,
+        "drafts": 10,
+        "approveRequestsPerDraft": 1,
+        "httpStatusCounts": {
+          "200": 10
+        },
+        "elapsedMs": 15303,
+        "mock": {
+          "sendCallsByStatus": {
+            "messages.send:500(inj)": 10,
+            "messages.send:200": 10
+          },
+          "successfulSendsPerDraftHistogram": {
+            "1": 10
+          },
+          "draftsWithExactlyOneSuccessfulSend": 10,
+          "draftsWithMoreThanOneSuccessfulSend": 0,
+          "draftsWithZeroSuccessfulSends": 0,
+          "duplicateSends": 0,
+          "successfulSendsTotal": 10
+        },
+        "db": {
+          "draftFinalStatus": {
+            "sent": 10
+          },
+          "sendAttemptSequencesHistogram": {
+            "failed#1,delivered#2": 10
+          }
+        }
+      },
+      {
+        "group": "fail_twice",
+        "expect": "delivered on attempt 3 (10 s + 20 s backoff)",
+        "injectedFailuresPerThread": 2,
+        "drafts": 10,
+        "approveRequestsPerDraft": 1,
+        "httpStatusCounts": {
+          "200": 10
+        },
+        "elapsedMs": 35414,
+        "mock": {
+          "sendCallsByStatus": {
+            "messages.send:500(inj)": 20,
+            "messages.send:200": 10
+          },
+          "successfulSendsPerDraftHistogram": {
+            "1": 10
+          },
+          "draftsWithExactlyOneSuccessfulSend": 10,
+          "draftsWithMoreThanOneSuccessfulSend": 0,
+          "draftsWithZeroSuccessfulSends": 0,
+          "duplicateSends": 0,
+          "successfulSendsTotal": 10
+        },
+        "db": {
+          "draftFinalStatus": {
+            "sent": 10
+          },
+          "sendAttemptSequencesHistogram": {
+            "failed#1,failed#2,delivered#3": 10
+          }
+        }
+      },
+      {
+        "group": "fail_once_5x_concurrent_approve",
+        "expect": "exactly 1 delivered",
+        "injectedFailuresPerThread": 1,
+        "drafts": 10,
+        "approveRequestsPerDraft": 5,
+        "httpStatusCounts": {
+          "200": 50
+        },
+        "elapsedMs": 16452,
+        "mock": {
+          "sendCallsByStatus": {
+            "messages.send:500(inj)": 10,
+            "messages.send:200": 10
+          },
+          "successfulSendsPerDraftHistogram": {
+            "1": 10
+          },
+          "draftsWithExactlyOneSuccessfulSend": 10,
+          "draftsWithMoreThanOneSuccessfulSend": 0,
+          "draftsWithZeroSuccessfulSends": 0,
+          "duplicateSends": 0,
+          "successfulSendsTotal": 10
+        },
+        "db": {
+          "draftFinalStatus": {
+            "sent": 10
+          },
+          "sendAttemptSequencesHistogram": {
+            "failed#1,delivered#2": 10
+          }
+        }
+      },
+      {
+        "group": "fail_all_3_attempts",
+        "expect": "retries exhausted: 0 delivered",
+        "injectedFailuresPerThread": 3,
+        "drafts": 10,
+        "approveRequestsPerDraft": 1,
+        "httpStatusCounts": {
+          "200": 10
+        },
+        "elapsedMs": 35433,
+        "mock": {
+          "sendCallsByStatus": {
+            "messages.send:500(inj)": 30
+          },
+          "successfulSendsPerDraftHistogram": {
+            "0": 10
+          },
+          "draftsWithExactlyOneSuccessfulSend": 0,
+          "draftsWithMoreThanOneSuccessfulSend": 0,
+          "draftsWithZeroSuccessfulSends": 10,
+          "duplicateSends": 0,
+          "successfulSendsTotal": 0
+        },
+        "db": {
+          "draftFinalStatus": {
+            "approved": 10
+          },
+          "sendAttemptSequencesHistogram": {
+            "failed#1,failed#2,failed#3": 10
+          }
+        }
+      }
+    ],
+    "measuredAt": "2026-11-27T16:53:16.710Z",
+    "note": "send-reply BullMQ: attempts 3, exponential backoff base 10 s. Retry re-runs the Gmail send; the only dedupe is jobId send-reply-<draftId>."
+  }
+}
