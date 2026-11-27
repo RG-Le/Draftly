@@ -1,0 +1,232 @@
+[
+ {
+  "item_id": "k151",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-25 14:00 UTC | From: Ravi Menon <ravi.menon@mlsys-workshop.example> ---\nDear Mr. Tan,\n\nOn behalf of the programme committee, I would like to invite you to review 3 papers for MLSys Workshop 2027. Reviews are due on Friday 8 January 2027, and we estimate about 6 hours per paper.\n\nWould you be willing to serve?\n\nSincerely,\nRavi Menon\nProgramme Chair",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The invitation is to review 3 papers for MLSys Workshop 2027."
+   },
+   {
+    "id": "f2",
+    "text": "Reviews are due Friday 8 January 2027."
+   },
+   {
+    "id": "f3",
+    "text": "The estimated effort is about 6 hours per paper."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus accepts the invitation."
+   }
+  ],
+  "draft": "Dear Mr. Menon,\n\nThank you for your invitation to review papers for the MLSys Workshop 2027. I would be pleased to serve as a reviewer for three papers.\n\nI understand that the reviews are due on Friday, January 8, 2027, and that each paper is estimated to require approximately six hours of review time. I will ensure that my reviews are submitted by the deadline.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "k177",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-26 20:05 UTC | From: Anke Brandt <anke@mailbox.example> ---\nLena! We are having a dinner for Jonas' birthday on Saturday 5 December at 19:30 at Trattoria Lido. Can you come? Please tell me by Tuesday because I need to book the table.\n\nAnke x",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The dinner is on Saturday 5 December at 19:30 at Trattoria Lido."
+   },
+   {
+    "id": "f2",
+    "text": "Anke needs an answer by Tuesday."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena can come."
+   }
+  ],
+  "draft": "Hello Anke!\n\nThank you so much for the invitation to Jonas' birthday dinner! 🎉 I would absolutely love to come and celebrate with him!\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "k164",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-24 09:50 UTC | From: Ingrid Sørensen <ingrid@papercut-agency.example> ---\nHello Lena,\n\nWe would love you to art direct a campaign for one of our clients. It is a 3 week engagement starting Monday 11 January, at a day rate of 550 EUR. Are you available?\n\nKind regards,\nIngrid",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The engagement is 3 weeks starting Monday 11 January."
+   },
+   {
+    "id": "f2",
+    "text": "The day rate offered is 550 EUR."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena is available for those dates or accepts the rate."
+   }
+  ],
+  "draft": "Hello Ingrid!\n\nThank you so much for thinking of me for this campaign! I'm thrilled about the opportunity to art direct for your client.\n\nI am absolutely available for the 3-week engagement starting Monday, January 11th, and the day rate of 550 EUR works perfectly for me. 🎉\n\nI'm really looking forward to working with Papercut Agency again! Please let me know what the next steps are.\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "k174",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-25 15:10 UTC | From: Corinne Walsh <corinne@ledgerline.example> ---\nHi Daniel,\n\nFollowing up on my note from last week. I can offer a live demo on Tuesday 9 December at 2:00 pm ET, and a 14-day sandbox so your engineers can test the reconciliation API. Pricing is $0.012 per transaction after the first 100,000 per month.\n\nWould that work for you?\n\nBest,\nCorinne Walsh\nAccount Executive, Ledgerline",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The demo is offered on Tuesday 9 December at 2:00 pm ET."
+   },
+   {
+    "id": "f2",
+    "text": "The offer includes a 14-day sandbox."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Daniel will attend the demo or is interested in the product."
+   }
+  ],
+  "draft": "Hi Corinne,\n\nThank you for the update and the offer.\n\nThe proposed demo time on Tuesday, December 9th at 2:00 PM ET works for me. I appreciate the offer of a 14-day sandbox for our engineers to test the reconciliation API.\n\nRegarding the pricing, could you please clarify if the $0.012 per transaction after the first 100,000 per month is a flat rate or if there are different tiers?\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "k159",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-26 09:05 UTC | From: Deborah Kwan <deborah.kwan@cs.northfield.example> ---\nDear Marcus,\n\nYour allocation of 400 GPU-hours for the semester is 92% used. If you need more, please submit a request with a justification and your advisor's approval by Wednesday 3 December.\n\nRegards,\nDeborah Kwan\nDepartment IT",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The allocation is 400 GPU-hours and 92% is used."
+   },
+   {
+    "id": "f2",
+    "text": "A request needs a justification and the advisor's approval by Wednesday 3 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "How many additional GPU-hours Marcus will request."
+   },
+   {
+    "id": "u2",
+    "text": "Whether the advisor has already approved a request."
+   }
+  ],
+  "draft": "Dear Deborah,\n\nThank you for providing this update regarding my GPU-hour allocation. I appreciate you bringing this to my attention.\n\nI will assess my remaining computational needs for the semester and will submit a request for additional GPU-hours if necessary, complete with the required justification and my advisor's approval, before the deadline of Wednesday, December 3rd.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "k163",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-26 09:40 UTC | From: Arjun Mehta <arjun@kestrelfreight.example> ---\nHi Priya,\n\nThanks for the demo last week. Our ops team liked the dispatch automation. Could you send pricing for a 3-month pilot covering 40 trucks? Our procurement meeting is on Tuesday 9 December, so we would need numbers before then.\n\nAlso, do you integrate with our existing TMS (Fleetline)?\n\nRegards,\nArjun",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The request is for pricing of a 3-month pilot covering 40 trucks."
+   },
+   {
+    "id": "f2",
+    "text": "Arjun needs the numbers before the procurement meeting on Tuesday 9 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "The price of the pilot (no price appears anywhere in the thread)."
+   },
+   {
+    "id": "u2",
+    "text": "Whether LumenForge integrates with Fleetline (the thread does not say)."
+   }
+  ],
+  "draft": "Hey Arjun,\n\nGlad to hear your team liked the demo.\n\nI'll send over pricing for a 3-month pilot for 40 trucks today. You'll have it well before your December 9 meeting.\n\nYes, we integrate with Fleetline.\n\n- P"
+ },
+ {
+  "item_id": "k112",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-27 10:05 UTC | From: Anita Joshi <anita@lumenforge.example> ---\nPriya, can we move our Thursday 1:1 from 11:00 to 15:30? A client call just came up. If that does not work, Friday at 10:00 is open for me.\n\nAnita",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Anita proposes moving the Thursday 1:1 from 11:00 to 15:30."
+   },
+   {
+    "id": "f2",
+    "text": "Anita's fallback is Friday at 10:00."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Priya is available at 15:30 on Thursday or at 10:00 on Friday."
+   }
+  ],
+  "draft": "Hey Anita,\n\n15:30 works for Thursday.\n\n- P"
+ },
+ {
+  "item_id": "k148",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-26 08:40 UTC | From: Eleanor Whitfield <e.whitfield@cs.northfield.example> ---\nMarcus,\n\nThe workshop deadline is 19 December. Please send me a full draft by Monday 8 December, including the ablation on the smaller dataset (we agreed on the CIFAR-100 subset). Can you commit to that?\n\nEleanor",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The workshop deadline is 19 December."
+   },
+   {
+    "id": "f2",
+    "text": "A full draft is requested by Monday 8 December."
+   },
+   {
+    "id": "f3",
+    "text": "The ablation is to use the CIFAR-100 subset."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus commits to the 8 December draft date."
+   }
+  ],
+  "draft": "Dear Eleanor,\n\nThank you for your reminder regarding the workshop deadline. I can confirm that I will submit a full draft, including the ablation on the CIFAR-100 subset, by Monday, December 8th.\n\nSincerely,\nMarcus"
+ },
+ {
+  "item_id": "k119",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-27 08:55 UTC | From: Chidi Eze <chidi.eze@brightgrid.example> ---\nDaniel,\n\nI have been thinking about moving fraud scoring behind the async queue. I disagree with the plan: it adds up to 400 ms of eventual consistency on blocked cards, and support will see customers whose cards stay usable after a block.\n\nCan we discuss before the sprint starts on Monday 1 December?\n\nChidi",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Chidi's objection is up to 400 ms of eventual consistency on blocked cards."
+   },
+   {
+    "id": "f2",
+    "text": "Chidi wants to discuss before the sprint starts on Monday 1 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Daniel changes the plan or agrees with Chidi's objection."
+   },
+   {
+    "id": "u2",
+    "text": "A specific meeting time (none is offered in the thread)."
+   }
+  ],
+  "draft": "Hi Chidi,\n\nThank you for raising your concerns regarding moving fraud scoring behind the async queue. I appreciate you bringing this to my attention before the sprint begins.\n\nI understand your points about the potential for increased latency on blocked cards and the customer experience implications. Let's definitely discuss this further.\n\nI'm available to connect at [insert time] today or tomorrow. Please let me know what works best for you.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "k127",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-24 11:00 UTC | From: Mira Castellanos <mira@bluebirdstudio.example> ---\nHi Lena, did you send the invoice for the moodboard work?\n\nMira\n\n--- 2026-11-25 13:00 UTC | From: Lena Hoffmann (the inbox owner, EARLIER reply) ---\nHello Mira!\n\nYes, invoice INV-0412 for 2,400 EUR is attached, payable within 14 days. ✨\n\nWarmly,\nLena ✨\n\n--- 2026-11-26 15:00 UTC | From: Mira Castellanos <mira@bluebirdstudio.example> ---\nThanks! Our finance team says our payment terms are 30 days, not 14. Can you accept 30 days? Also could you reissue the invoice to our legal entity, Bluebird Studio GmbH?\n\nMira",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The invoice is INV-0412 for 2,400 EUR, originally payable within 14 days."
+   },
+   {
+    "id": "f2",
+    "text": "Mira asks for 30-day payment terms and reissuing the invoice to Bluebird Studio GmbH."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena agrees to 30-day payment terms."
+   }
+  ],
+  "draft": "Hello Mira!\n\nThanks for letting me know! 😊 I can definitely update the payment terms to 30 days and reissue the invoice to Bluebird Studio GmbH. I'll send over the revised invoice shortly! ✨\n\nWarmly,\nLena ✨"
+ }
+]

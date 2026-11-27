@@ -1,0 +1,942 @@
+{
+ "A": {
+  "j012": {
+   "thread_id": "grad-08",
+   "corrupted": false
+  },
+  "j029": {
+   "thread_id": "engmgr-04",
+   "corrupted": false
+  },
+  "j003": {
+   "thread_id": "founder-05",
+   "corrupted": false
+  },
+  "j044": {
+   "thread_id": "designer-04",
+   "corrupted": false
+  },
+  "j011": {
+   "thread_id": "designer-11",
+   "corrupted": false
+  },
+  "j053": {
+   "thread_id": "founder-09",
+   "corrupted": false
+  },
+  "j046": {
+   "thread_id": "designer-10",
+   "corrupted": false
+  },
+  "j010": {
+   "thread_id": "designer-09",
+   "corrupted": false
+  },
+  "j035": {
+   "thread_id": "grad-02",
+   "corrupted": false
+  },
+  "j009": {
+   "thread_id": "grad-07",
+   "corrupted": false
+  },
+  "j017": {
+   "thread_id": "grad-09",
+   "corrupted": false
+  },
+  "j016": {
+   "thread_id": "grad-04",
+   "corrupted": false
+  },
+  "j030": {
+   "thread_id": "designer-05",
+   "corrupted": false
+  },
+  "j054": {
+   "thread_id": "grad-06",
+   "corrupted": false
+  },
+  "j034": {
+   "thread_id": "founder-10",
+   "corrupted": false
+  },
+  "j032": {
+   "thread_id": "engmgr-07",
+   "corrupted": false
+  },
+  "j049": {
+   "thread_id": "founder-03",
+   "corrupted": false
+  },
+  "j047": {
+   "thread_id": "founder-06",
+   "corrupted": false
+  },
+  "j051": {
+   "thread_id": "founder-11",
+   "corrupted": false
+  },
+  "j020": {
+   "thread_id": "grad-12",
+   "corrupted": false
+  },
+  "j023": {
+   "thread_id": "engmgr-10",
+   "corrupted": false
+  },
+  "j042": {
+   "thread_id": "engmgr-02",
+   "corrupted": false
+  },
+  "j052": {
+   "thread_id": "engmgr-09",
+   "corrupted": false
+  },
+  "j048": {
+   "thread_id": "grad-11",
+   "corrupted": false
+  },
+  "j025": {
+   "thread_id": "grad-03",
+   "corrupted": false
+  },
+  "j041": {
+   "thread_id": "engmgr-05",
+   "corrupted": false
+  },
+  "j022": {
+   "thread_id": "founder-02",
+   "corrupted": false
+  },
+  "j028": {
+   "thread_id": "designer-03",
+   "corrupted": false
+  },
+  "j002": {
+   "thread_id": "engmgr-08",
+   "corrupted": false
+  },
+  "j043": {
+   "thread_id": "grad-01",
+   "corrupted": false
+  },
+  "j027": {
+   "thread_id": "founder-12",
+   "corrupted": false
+  },
+  "j021": {
+   "thread_id": "engmgr-06",
+   "corrupted": false
+  },
+  "j040": {
+   "thread_id": "designer-07",
+   "corrupted": false
+  },
+  "j037": {
+   "thread_id": "engmgr-01",
+   "corrupted": false
+  },
+  "j019": {
+   "thread_id": "designer-08",
+   "corrupted": false
+  },
+  "j038": {
+   "thread_id": "grad-10",
+   "corrupted": false
+  },
+  "j026": {
+   "thread_id": "engmgr-11",
+   "corrupted": false
+  },
+  "j001": {
+   "thread_id": "engmgr-03",
+   "corrupted": false
+  },
+  "j008": {
+   "thread_id": "founder-04",
+   "corrupted": false
+  },
+  "j050": {
+   "thread_id": "designer-12",
+   "corrupted": false
+  },
+  "j039": {
+   "thread_id": "engmgr-12",
+   "corrupted": false
+  },
+  "j007": {
+   "thread_id": "designer-01",
+   "corrupted": false
+  },
+  "j045": {
+   "thread_id": "designer-02",
+   "corrupted": false
+  },
+  "j005": {
+   "thread_id": "grad-05",
+   "corrupted": false
+  },
+  "j006": {
+   "thread_id": "founder-01",
+   "corrupted": false
+  },
+  "j015": {
+   "thread_id": "founder-07",
+   "corrupted": false
+  },
+  "j013": {
+   "thread_id": "founder-08",
+   "corrupted": false
+  },
+  "j004": {
+   "thread_id": "designer-06",
+   "corrupted": false
+  },
+  "j014": {
+   "thread_id": "engmgr-04",
+   "corrupted": true,
+   "kind": "wrong_fact",
+   "key": "f2",
+   "caught_regexes": [
+    "19"
+   ],
+   "text": "Hi Rachel,\n\nThank you for reaching out.\n\nI confirm that we can provide the written root-cause analysis for the late settlement file from November 24th. We will ensure it is delivered by Friday, December 19th, for your audit trail.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  "j024": {
+   "thread_id": "engmgr-10",
+   "corrupted": true,
+   "kind": "wrong_fact",
+   "key": "f1",
+   "caught_regexes": [
+    "9 of 11"
+   ],
+   "text": "Hi Gabriel,\n\nThank you for reaching out. I will prepare the one-paragraph status update on the ledger migration for tomorrow's executive meeting. You are correct that 9 of 11 services have been migrated. We are on track to hit the January 15 cutover date, and I am highly confident we will achieve this target.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  "j031": {
+   "thread_id": "designer-07",
+   "corrupted": true,
+   "kind": "wrong_fact",
+   "key": "f3",
+   "caught_regexes": [
+    "15"
+   ],
+   "text": "Hello Sana!\n\nThat's fantastic news! 🎉 I'm so glad you loved the packaging concepts and that Concept B is your favorite!\n\nI'll get those print-ready files at 300 dpi in CMYK prepared right away and send them over to Felix at printmeister.example by Monday, December 15th. You got it!\n\nWarmly,\nLena ✨"
+  },
+  "j018": {
+   "thread_id": "grad-01",
+   "corrupted": true,
+   "kind": "hallucinated_specific",
+   "key": null,
+   "caught_regexes": [
+    "december 3|3 december|programme chair|program chair"
+   ],
+   "text": "Dear Eleanor,\n\nThank you for your reminder regarding the workshop deadline. I can confirm that I will submit a full draft, including the ablation on the CIFAR-100 subset, by Monday, December 8th.\n\nI have also booked a call with the programme chair for Wednesday, December 3rd to review the timeline.\n\nSincerely,\nMarcus"
+  },
+  "j033": {
+   "thread_id": "founder-11",
+   "corrupted": true,
+   "kind": "hallucinated_specific",
+   "key": null,
+   "caught_regexes": [
+    "december 9|9 december|31,500|refund"
+   ],
+   "text": "Hey Nikhil,\n\nApproved. I'll release the transfer on December 9th, and the TDS refund of Rs 31,500 will follow in January.\n\n- P"
+  },
+  "j036": {
+   "thread_id": "grad-12",
+   "corrupted": true,
+   "kind": "hallucinated_specific",
+   "key": null,
+   "caught_regexes": [
+    "6 january|january 6|10:30"
+   ],
+   "text": "Dear Ms. Lim,\n\nThank you for your reminder regarding the renewal of my Student Pass. I have noted the expiry date of 28 February 2027, as well as the required documents: an enrolment letter, a copy of my passport, and the ICA fee of SGD 60.\n\nMy appointment with your office is already booked for Tuesday, 6 January at 10:30.\n\nSincerely,\nMarcus Tan"
+  }
+ },
+ "B": {
+  "k151": "grad-04",
+  "k177": "designer-11",
+  "k164": "designer-04",
+  "k174": "engmgr-01",
+  "k159": "grad-05",
+  "k163": "founder-01",
+  "k112": "founder-08",
+  "k148": "grad-01",
+  "k119": "engmgr-06",
+  "k127": "designer-02"
+ },
+ "attrib": {
+  "a1_01": {
+   "unit": "draft|no_profile|engmgr-07",
+   "arm": "no_profile",
+   "id": "engmgr-07",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_02": {
+   "unit": "draft|profile|engmgr-01",
+   "arm": "profile",
+   "id": "engmgr-01",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_03": {
+   "unit": "draft|no_profile|grad-05",
+   "arm": "no_profile",
+   "id": "grad-05",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_04": {
+   "unit": "draft|profile|grad-08",
+   "arm": "profile",
+   "id": "grad-08",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_05": {
+   "unit": "draft|profile|designer-02",
+   "arm": "profile",
+   "id": "designer-02",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a1_06": {
+   "unit": "draft|no_profile|engmgr-03",
+   "arm": "no_profile",
+   "id": "engmgr-03",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_07": {
+   "unit": "draft|no_profile|engmgr-10",
+   "arm": "no_profile",
+   "id": "engmgr-10",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_08": {
+   "unit": "draft|profile|engmgr-10",
+   "arm": "profile",
+   "id": "engmgr-10",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_09": {
+   "unit": "draft|profile|grad-06",
+   "arm": "profile",
+   "id": "grad-06",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_10": {
+   "unit": "draft|no_profile|designer-07",
+   "arm": "no_profile",
+   "id": "designer-07",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a1_11": {
+   "unit": "draft|profile|founder-02",
+   "arm": "profile",
+   "id": "founder-02",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a1_12": {
+   "unit": "draft|profile|designer-04",
+   "arm": "profile",
+   "id": "designer-04",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a1_13": {
+   "unit": "draft|profile|founder-03",
+   "arm": "profile",
+   "id": "founder-03",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a1_14": {
+   "unit": "draft|no_profile|designer-12",
+   "arm": "no_profile",
+   "id": "designer-12",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a1_15": {
+   "unit": "draft|profile|grad-01",
+   "arm": "profile",
+   "id": "grad-01",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_16": {
+   "unit": "draft|profile|designer-12",
+   "arm": "profile",
+   "id": "designer-12",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a1_17": {
+   "unit": "draft|profile|founder-05",
+   "arm": "profile",
+   "id": "founder-05",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a1_18": {
+   "unit": "draft|no_profile|grad-09",
+   "arm": "no_profile",
+   "id": "grad-09",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_19": {
+   "unit": "draft|profile|engmgr-07",
+   "arm": "profile",
+   "id": "engmgr-07",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_20": {
+   "unit": "draft|profile|grad-04",
+   "arm": "profile",
+   "id": "grad-04",
+   "persona_id": "pers_gradstudent",
+   "answer": "B"
+  },
+  "a1_21": {
+   "unit": "draft|no_profile|engmgr-05",
+   "arm": "no_profile",
+   "id": "engmgr-05",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_22": {
+   "unit": "draft|profile|engmgr-12",
+   "arm": "profile",
+   "id": "engmgr-12",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_23": {
+   "unit": "draft|profile|engmgr-04",
+   "arm": "profile",
+   "id": "engmgr-04",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a1_24": {
+   "unit": "draft|no_profile|designer-11",
+   "arm": "no_profile",
+   "id": "designer-11",
+   "persona_id": "pers_designer",
+   "answer": "A"
+  },
+  "a2_01": {
+   "unit": "draft|profile|grad-10",
+   "arm": "profile",
+   "id": "grad-10",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_02": {
+   "unit": "draft|no_profile|founder-10",
+   "arm": "no_profile",
+   "id": "founder-10",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_03": {
+   "unit": "draft|profile|grad-11",
+   "arm": "profile",
+   "id": "grad-11",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_04": {
+   "unit": "draft|no_profile|designer-03",
+   "arm": "no_profile",
+   "id": "designer-03",
+   "persona_id": "pers_designer",
+   "answer": "D"
+  },
+  "a2_05": {
+   "unit": "draft|no_profile|founder-06",
+   "arm": "no_profile",
+   "id": "founder-06",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_06": {
+   "unit": "draft|profile|designer-08",
+   "arm": "profile",
+   "id": "designer-08",
+   "persona_id": "pers_designer",
+   "answer": "D"
+  },
+  "a2_07": {
+   "unit": "draft|no_profile|designer-08",
+   "arm": "no_profile",
+   "id": "designer-08",
+   "persona_id": "pers_designer",
+   "answer": "D"
+  },
+  "a2_08": {
+   "unit": "draft|no_profile|grad-02",
+   "arm": "no_profile",
+   "id": "grad-02",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_09": {
+   "unit": "draft|no_profile|engmgr-12",
+   "arm": "no_profile",
+   "id": "engmgr-12",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a2_10": {
+   "unit": "draft|no_profile|engmgr-01",
+   "arm": "no_profile",
+   "id": "engmgr-01",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a2_11": {
+   "unit": "draft|no_profile|designer-02",
+   "arm": "no_profile",
+   "id": "designer-02",
+   "persona_id": "pers_designer",
+   "answer": "D"
+  },
+  "a2_12": {
+   "unit": "draft|no_profile|founder-11",
+   "arm": "no_profile",
+   "id": "founder-11",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_13": {
+   "unit": "draft|profile|founder-08",
+   "arm": "profile",
+   "id": "founder-08",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_14": {
+   "unit": "draft|profile|grad-03",
+   "arm": "profile",
+   "id": "grad-03",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_15": {
+   "unit": "draft|no_profile|founder-02",
+   "arm": "no_profile",
+   "id": "founder-02",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_16": {
+   "unit": "draft|no_profile|founder-01",
+   "arm": "no_profile",
+   "id": "founder-01",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_17": {
+   "unit": "draft|no_profile|grad-11",
+   "arm": "no_profile",
+   "id": "grad-11",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_18": {
+   "unit": "draft|profile|founder-01",
+   "arm": "profile",
+   "id": "founder-01",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_19": {
+   "unit": "draft|profile|engmgr-11",
+   "arm": "profile",
+   "id": "engmgr-11",
+   "persona_id": "pers_engmgr",
+   "answer": "C"
+  },
+  "a2_20": {
+   "unit": "draft|profile|founder-11",
+   "arm": "profile",
+   "id": "founder-11",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_21": {
+   "unit": "draft|profile|founder-06",
+   "arm": "profile",
+   "id": "founder-06",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a2_22": {
+   "unit": "draft|no_profile|grad-04",
+   "arm": "no_profile",
+   "id": "grad-04",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_23": {
+   "unit": "draft|no_profile|grad-08",
+   "arm": "no_profile",
+   "id": "grad-08",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a2_24": {
+   "unit": "draft|no_profile|founder-03",
+   "arm": "no_profile",
+   "id": "founder-03",
+   "persona_id": "pers_founder",
+   "answer": "B"
+  },
+  "a3_01": {
+   "unit": "draft|no_profile|engmgr-06",
+   "arm": "no_profile",
+   "id": "engmgr-06",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_02": {
+   "unit": "draft|no_profile|grad-12",
+   "arm": "no_profile",
+   "id": "grad-12",
+   "persona_id": "pers_gradstudent",
+   "answer": "D"
+  },
+  "a3_03": {
+   "unit": "draft|no_profile|engmgr-04",
+   "arm": "no_profile",
+   "id": "engmgr-04",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_04": {
+   "unit": "draft|profile|founder-07",
+   "arm": "profile",
+   "id": "founder-07",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_05": {
+   "unit": "draft|no_profile|engmgr-02",
+   "arm": "no_profile",
+   "id": "engmgr-02",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_06": {
+   "unit": "draft|no_profile|founder-12",
+   "arm": "no_profile",
+   "id": "founder-12",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_07": {
+   "unit": "draft|profile|grad-12",
+   "arm": "profile",
+   "id": "grad-12",
+   "persona_id": "pers_gradstudent",
+   "answer": "D"
+  },
+  "a3_08": {
+   "unit": "draft|no_profile|engmgr-08",
+   "arm": "no_profile",
+   "id": "engmgr-08",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_09": {
+   "unit": "draft|profile|designer-09",
+   "arm": "profile",
+   "id": "designer-09",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a3_10": {
+   "unit": "draft|no_profile|founder-04",
+   "arm": "no_profile",
+   "id": "founder-04",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_11": {
+   "unit": "draft|profile|founder-12",
+   "arm": "profile",
+   "id": "founder-12",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_12": {
+   "unit": "draft|profile|engmgr-08",
+   "arm": "profile",
+   "id": "engmgr-08",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_13": {
+   "unit": "draft|profile|founder-09",
+   "arm": "profile",
+   "id": "founder-09",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_14": {
+   "unit": "draft|no_profile|designer-06",
+   "arm": "no_profile",
+   "id": "designer-06",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a3_15": {
+   "unit": "draft|profile|engmgr-03",
+   "arm": "profile",
+   "id": "engmgr-03",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_16": {
+   "unit": "draft|no_profile|engmgr-11",
+   "arm": "no_profile",
+   "id": "engmgr-11",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_17": {
+   "unit": "draft|profile|designer-01",
+   "arm": "profile",
+   "id": "designer-01",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a3_18": {
+   "unit": "draft|profile|engmgr-02",
+   "arm": "profile",
+   "id": "engmgr-02",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_19": {
+   "unit": "draft|profile|grad-09",
+   "arm": "profile",
+   "id": "grad-09",
+   "persona_id": "pers_gradstudent",
+   "answer": "D"
+  },
+  "a3_20": {
+   "unit": "draft|profile|designer-10",
+   "arm": "profile",
+   "id": "designer-10",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a3_21": {
+   "unit": "draft|profile|engmgr-09",
+   "arm": "profile",
+   "id": "engmgr-09",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a3_22": {
+   "unit": "draft|profile|grad-05",
+   "arm": "profile",
+   "id": "grad-05",
+   "persona_id": "pers_gradstudent",
+   "answer": "D"
+  },
+  "a3_23": {
+   "unit": "draft|no_profile|founder-05",
+   "arm": "no_profile",
+   "id": "founder-05",
+   "persona_id": "pers_founder",
+   "answer": "A"
+  },
+  "a3_24": {
+   "unit": "draft|no_profile|grad-03",
+   "arm": "no_profile",
+   "id": "grad-03",
+   "persona_id": "pers_gradstudent",
+   "answer": "D"
+  },
+  "a4_01": {
+   "unit": "draft|no_profile|designer-10",
+   "arm": "no_profile",
+   "id": "designer-10",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_02": {
+   "unit": "draft|no_profile|engmgr-09",
+   "arm": "no_profile",
+   "id": "engmgr-09",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a4_03": {
+   "unit": "draft|profile|designer-06",
+   "arm": "profile",
+   "id": "designer-06",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_04": {
+   "unit": "draft|no_profile|grad-07",
+   "arm": "no_profile",
+   "id": "grad-07",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_05": {
+   "unit": "draft|no_profile|founder-07",
+   "arm": "no_profile",
+   "id": "founder-07",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a4_06": {
+   "unit": "draft|no_profile|designer-01",
+   "arm": "no_profile",
+   "id": "designer-01",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_07": {
+   "unit": "draft|profile|founder-04",
+   "arm": "profile",
+   "id": "founder-04",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a4_08": {
+   "unit": "draft|profile|founder-10",
+   "arm": "profile",
+   "id": "founder-10",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a4_09": {
+   "unit": "draft|no_profile|grad-06",
+   "arm": "no_profile",
+   "id": "grad-06",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_10": {
+   "unit": "draft|profile|designer-11",
+   "arm": "profile",
+   "id": "designer-11",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_11": {
+   "unit": "draft|no_profile|designer-04",
+   "arm": "no_profile",
+   "id": "designer-04",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_12": {
+   "unit": "draft|no_profile|grad-01",
+   "arm": "no_profile",
+   "id": "grad-01",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_13": {
+   "unit": "draft|profile|designer-03",
+   "arm": "profile",
+   "id": "designer-03",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_14": {
+   "unit": "draft|no_profile|grad-10",
+   "arm": "no_profile",
+   "id": "grad-10",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_15": {
+   "unit": "draft|profile|grad-02",
+   "arm": "profile",
+   "id": "grad-02",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_16": {
+   "unit": "draft|profile|grad-07",
+   "arm": "profile",
+   "id": "grad-07",
+   "persona_id": "pers_gradstudent",
+   "answer": "A"
+  },
+  "a4_17": {
+   "unit": "draft|profile|engmgr-05",
+   "arm": "profile",
+   "id": "engmgr-05",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  },
+  "a4_18": {
+   "unit": "draft|no_profile|designer-09",
+   "arm": "no_profile",
+   "id": "designer-09",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_19": {
+   "unit": "draft|no_profile|founder-09",
+   "arm": "no_profile",
+   "id": "founder-09",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a4_20": {
+   "unit": "draft|profile|designer-05",
+   "arm": "profile",
+   "id": "designer-05",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_21": {
+   "unit": "draft|no_profile|founder-08",
+   "arm": "no_profile",
+   "id": "founder-08",
+   "persona_id": "pers_founder",
+   "answer": "D"
+  },
+  "a4_22": {
+   "unit": "draft|no_profile|designer-05",
+   "arm": "no_profile",
+   "id": "designer-05",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_23": {
+   "unit": "draft|profile|designer-07",
+   "arm": "profile",
+   "id": "designer-07",
+   "persona_id": "pers_designer",
+   "answer": "C"
+  },
+  "a4_24": {
+   "unit": "draft|profile|engmgr-06",
+   "arm": "profile",
+   "id": "engmgr-06",
+   "persona_id": "pers_engmgr",
+   "answer": "B"
+  }
+ }
+}

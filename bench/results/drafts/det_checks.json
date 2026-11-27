@@ -1,0 +1,3038 @@
+{
+ "rows": [
+  {
+   "id": "founder-01",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 38,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Arjun,"
+   }
+  },
+  {
+   "id": "founder-02",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 14,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Meera,"
+   }
+  },
+  {
+   "id": "founder-03",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 11,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Tanvi,"
+   }
+  },
+  {
+   "id": "founder-04",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 29,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Ishaan,"
+   }
+  },
+  {
+   "id": "founder-05",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 13,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Rohan,"
+   }
+  },
+  {
+   "id": "founder-06",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 28,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Divya,"
+   }
+  },
+  {
+   "id": "founder-07",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 19,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Sam,"
+   }
+  },
+  {
+   "id": "founder-08",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 8,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Anita,"
+   }
+  },
+  {
+   "id": "founder-09",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 25,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Suresh,"
+   }
+  },
+  {
+   "id": "founder-10",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 13,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Neha,"
+   }
+  },
+  {
+   "id": "founder-11",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 5,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Nikhil,"
+   }
+  },
+  {
+   "id": "founder-12",
+   "arm": "profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 21,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hey Karthik,"
+   }
+  },
+  {
+   "id": "engmgr-01",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 77,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Corinne,"
+   }
+  },
+  {
+   "id": "engmgr-02",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 31,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Tomasz,"
+   }
+  },
+  {
+   "id": "engmgr-03",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 48,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Lucia,"
+   }
+  },
+  {
+   "id": "engmgr-04",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 47,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Rachel,"
+   }
+  },
+  {
+   "id": "engmgr-05",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 33,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Hannah,"
+   }
+  },
+  {
+   "id": "engmgr-06",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 78,
+    "median_words_samples": 71.5,
+    "placeholders": [
+     "[insert time]"
+    ],
+    "first_line": "Hi Chidi,"
+   }
+  },
+  {
+   "id": "engmgr-07",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 43,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Grace,"
+   }
+  },
+  {
+   "id": "engmgr-08",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 40,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Imani,"
+   }
+  },
+  {
+   "id": "engmgr-09",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 63,
+    "median_words_samples": 71.5,
+    "placeholders": [
+     "[insert date]"
+    ],
+    "first_line": "Hi Mark,"
+   }
+  },
+  {
+   "id": "engmgr-10",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 62,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Gabriel,"
+   }
+  },
+  {
+   "id": "engmgr-11",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 68,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Elena,"
+   }
+  },
+  {
+   "id": "engmgr-12",
+   "arm": "profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 51,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Aisha,"
+   }
+  },
+  {
+   "id": "designer-01",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 101,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Oskar!"
+   }
+  },
+  {
+   "id": "designer-02",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 37,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Mira!"
+   }
+  },
+  {
+   "id": "designer-03",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 47,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Tobias!"
+   }
+  },
+  {
+   "id": "designer-04",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 70,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Ingrid!"
+   }
+  },
+  {
+   "id": "designer-05",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 47,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Jules!"
+   }
+  },
+  {
+   "id": "designer-06",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 42,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Katja!"
+   }
+  },
+  {
+   "id": "designer-07",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 52,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Sana!"
+   }
+  },
+  {
+   "id": "designer-08",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 33,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Henrik!"
+   }
+  },
+  {
+   "id": "designer-09",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 77,
+    "median_words_samples": 42.5,
+    "placeholders": [
+     "[insert date]",
+     "[insert time]"
+    ],
+    "first_line": "Hello Noor!"
+   }
+  },
+  {
+   "id": "designer-10",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 65,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Pieter!"
+   }
+  },
+  {
+   "id": "designer-11",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 27,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Anke!"
+   }
+  },
+  {
+   "id": "designer-12",
+   "arm": "profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 69,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hello Amelia!"
+   }
+  },
+  {
+   "id": "grad-01",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 34,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Eleanor,"
+   }
+  },
+  {
+   "id": "grad-02",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 112,
+    "median_words_samples": 86.0,
+    "placeholders": [
+     "[insert date]"
+    ],
+    "first_line": "Dear Aisha,"
+   }
+  },
+  {
+   "id": "grad-03",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 32,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Jonah,"
+   }
+  },
+  {
+   "id": "grad-04",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 68,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Mr. Menon,"
+   }
+  },
+  {
+   "id": "grad-05",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 59,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Deborah,"
+   }
+  },
+  {
+   "id": "grad-06",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 67,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Wei,"
+   }
+  },
+  {
+   "id": "grad-07",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 53,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Professor Sato,"
+   }
+  },
+  {
+   "id": "grad-08",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 119,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Kenji,"
+   }
+  },
+  {
+   "id": "grad-09",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 53,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Alan,"
+   }
+  },
+  {
+   "id": "grad-10",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 51,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Fatima,"
+   }
+  },
+  {
+   "id": "grad-11",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 46,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Professor Okafor,"
+   }
+  },
+  {
+   "id": "grad-12",
+   "arm": "profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 67,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Ms. Lim,"
+   }
+  },
+  {
+   "id": "founder-01",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 71,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Arjun,"
+   }
+  },
+  {
+   "id": "founder-02",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 23,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Meera,"
+   }
+  },
+  {
+   "id": "founder-03",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 27,
+    "median_words_samples": 23.5,
+    "placeholders": [
+     "[Your Name]"
+    ],
+    "first_line": "Hi Tanvi,"
+   }
+  },
+  {
+   "id": "founder-04",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 40,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Ishaan,"
+   }
+  },
+  {
+   "id": "founder-05",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 32,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Thanks, Rohan."
+   }
+  },
+  {
+   "id": "founder-06",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 36,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Dear Divya,"
+   }
+  },
+  {
+   "id": "founder-07",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 29,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Thanks for the heads-up, Sam. I appreciate you letting me know about the discoun"
+   }
+  },
+  {
+   "id": "founder-08",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 11,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Anita,"
+   }
+  },
+  {
+   "id": "founder-09",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 67,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Suresh,"
+   }
+  },
+  {
+   "id": "founder-10",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 34,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Neha,"
+   }
+  },
+  {
+   "id": "founder-11",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 21,
+    "median_words_samples": 23.5,
+    "placeholders": [],
+    "first_line": "Hi Nikhil,"
+   }
+  },
+  {
+   "id": "founder-12",
+   "arm": "no_profile",
+   "persona_id": "pers_founder",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 38,
+    "median_words_samples": 23.5,
+    "placeholders": [
+     "[insert time]",
+     "[suggest a coffee shop or location]"
+    ],
+    "first_line": "Hi Karthik,"
+   }
+  },
+  {
+   "id": "engmgr-01",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 31,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Corinne,"
+   }
+  },
+  {
+   "id": "engmgr-02",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 20,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Tomasz,"
+   }
+  },
+  {
+   "id": "engmgr-03",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 35,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Lucia,"
+   }
+  },
+  {
+   "id": "engmgr-04",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 29,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Dear Rachel,"
+   }
+  },
+  {
+   "id": "engmgr-05",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 15,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Hannah,"
+   }
+  },
+  {
+   "id": "engmgr-06",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 36,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Chidi,"
+   }
+  },
+  {
+   "id": "engmgr-07",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 30,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Grace,"
+   }
+  },
+  {
+   "id": "engmgr-08",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 20,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Imani,"
+   }
+  },
+  {
+   "id": "engmgr-09",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 31,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Mark,"
+   }
+  },
+  {
+   "id": "engmgr-10",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 49,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Gabriel,"
+   }
+  },
+  {
+   "id": "engmgr-11",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 50,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Dear Elena,"
+   }
+  },
+  {
+   "id": "engmgr-12",
+   "arm": "no_profile",
+   "persona_id": "pers_engmgr",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 27,
+    "median_words_samples": 71.5,
+    "placeholders": [],
+    "first_line": "Hi Aisha,"
+   }
+  },
+  {
+   "id": "designer-01",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 77,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Oskar,"
+   }
+  },
+  {
+   "id": "designer-02",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 33,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Mira,"
+   }
+  },
+  {
+   "id": "designer-03",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 34,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Tobias,"
+   }
+  },
+  {
+   "id": "designer-04",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 40,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Ingrid,"
+   }
+  },
+  {
+   "id": "designer-05",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 37,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Jules,"
+   }
+  },
+  {
+   "id": "designer-06",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 21,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Katja,"
+   }
+  },
+  {
+   "id": "designer-07",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 37,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Sana,"
+   }
+  },
+  {
+   "id": "designer-08",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 20,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Henrik,"
+   }
+  },
+  {
+   "id": "designer-09",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 39,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Noor,"
+   }
+  },
+  {
+   "id": "designer-10",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 54,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Dear Pieter Dekker,"
+   }
+  },
+  {
+   "id": "designer-11",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 18,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Anke,"
+   }
+  },
+  {
+   "id": "designer-12",
+   "arm": "no_profile",
+   "persona_id": "pers_designer",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": false
+   },
+   "detail": {
+    "n_words": 41,
+    "median_words_samples": 42.5,
+    "placeholders": [],
+    "first_line": "Hi Amelia,"
+   }
+  },
+  {
+   "id": "grad-01",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": false,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 25,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Hi Eleanor,"
+   }
+  },
+  {
+   "id": "grad-02",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 34,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Aisha,"
+   }
+  },
+  {
+   "id": "grad-03",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 24,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Jonah,"
+   }
+  },
+  {
+   "id": "grad-04",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": false,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 37,
+    "median_words_samples": 86.0,
+    "placeholders": [
+     "[Your Name]"
+    ],
+    "first_line": "Dear Mr. Menon,"
+   }
+  },
+  {
+   "id": "grad-05",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 28,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Deborah,"
+   }
+  },
+  {
+   "id": "grad-06",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 59,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Wei,"
+   }
+  },
+  {
+   "id": "grad-07",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 45,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Professor Sato,"
+   }
+  },
+  {
+   "id": "grad-08",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": true,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 83,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Kenji,"
+   }
+  },
+  {
+   "id": "grad-09",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 22,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Alan,"
+   }
+  },
+  {
+   "id": "grad-10",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 26,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Fatima,"
+   }
+  },
+  {
+   "id": "grad-11",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": true
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 35,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Professor Okafor,"
+   }
+  },
+  {
+   "id": "grad-12",
+   "arm": "no_profile",
+   "persona_id": "pers_gradstudent",
+   "checks": {
+    "non_empty": true,
+    "no_mock_or_error_text": true,
+    "greeting_addresses_sender": true,
+    "no_unfilled_placeholders": true,
+    "length_in_0.5_2x_median": false,
+    "signoff_matches_persona": false
+   },
+   "secondary": {
+    "greeting_word_matches_persona": true,
+    "emoji_usage_matches_persona": true
+   },
+   "detail": {
+    "n_words": 26,
+    "median_words_samples": 86.0,
+    "placeholders": [],
+    "first_line": "Dear Hui Min,"
+   }
+  }
+ ],
+ "per_arm": {
+  "profile": {
+   "overall": {
+    "n": 48,
+    "primary": {
+     "non_empty": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_mock_or_error_text": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "greeting_addresses_sender": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_unfilled_placeholders": {
+      "pass": 44,
+      "n": 48,
+      "pct": 91.7,
+      "wilson95": [
+       0.8045,
+       0.9671
+      ]
+     },
+     "length_in_0.5_2x_median": {
+      "pass": 40,
+      "n": 48,
+      "pct": 83.3,
+      "wilson95": [
+       0.7042,
+       0.913
+      ]
+     },
+     "signoff_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     }
+    },
+    "secondary": {
+     "greeting_word_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0
+     },
+     "emoji_usage_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0
+     }
+    },
+    "all_six_pass": {
+     "pass": 36,
+     "n": 48,
+     "pct": 75.0,
+     "wilson95": [
+      0.6122,
+      0.8508
+     ]
+    }
+   },
+   "by_persona": {
+    "pers_founder": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 9,
+      "n": 12,
+      "pct": 75.0,
+      "wilson95": [
+       0.4677,
+       0.9111
+      ]
+     }
+    },
+    "pers_engmgr": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 8,
+      "n": 12,
+      "pct": 66.7,
+      "wilson95": [
+       0.3906,
+       0.8619
+      ]
+     }
+    },
+    "pers_designer": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 10,
+      "n": 12,
+      "pct": 83.3,
+      "wilson95": [
+       0.552,
+       0.953
+      ]
+     }
+    },
+    "pers_gradstudent": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 9,
+      "n": 12,
+      "pct": 75.0,
+      "wilson95": [
+       0.4677,
+       0.9111
+      ]
+     }
+    }
+   }
+  },
+  "no_profile": {
+   "overall": {
+    "n": 48,
+    "primary": {
+     "non_empty": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_mock_or_error_text": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "greeting_addresses_sender": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_unfilled_placeholders": {
+      "pass": 45,
+      "n": 48,
+      "pct": 93.8,
+      "wilson95": [
+       0.8316,
+       0.9785
+      ]
+     },
+     "length_in_0.5_2x_median": {
+      "pass": 24,
+      "n": 48,
+      "pct": 50.0,
+      "wilson95": [
+       0.3639,
+       0.6361
+      ]
+     },
+     "signoff_matches_persona": {
+      "pass": 8,
+      "n": 48,
+      "pct": 16.7,
+      "wilson95": [
+       0.087,
+       0.2958
+      ]
+     }
+    },
+    "secondary": {
+     "greeting_word_matches_persona": {
+      "pass": 20,
+      "n": 48,
+      "pct": 41.7
+     },
+     "emoji_usage_matches_persona": {
+      "pass": 36,
+      "n": 48,
+      "pct": 75.0
+     }
+    },
+    "all_six_pass": {
+     "pass": 2,
+     "n": 48,
+     "pct": 4.2,
+     "wilson95": [
+      0.0115,
+      0.1398
+     ]
+    }
+   },
+   "by_persona": {
+    "pers_founder": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0,
+       "wilson95": [
+        0.0,
+        0.2425
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 0,
+      "n": 12,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       0.2425
+      ]
+     }
+    },
+    "pers_engmgr": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 3,
+       "n": 12,
+       "pct": 25.0,
+       "wilson95": [
+        0.0889,
+        0.5323
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 4,
+       "n": 12,
+       "pct": 33.3,
+       "wilson95": [
+        0.1381,
+        0.6094
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 1,
+      "n": 12,
+      "pct": 8.3,
+      "wilson95": [
+       0.0149,
+       0.3539
+      ]
+     }
+    },
+    "pers_designer": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0,
+       "wilson95": [
+        0.0,
+        0.2425
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 0,
+      "n": 12,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       0.2425
+      ]
+     }
+    },
+    "pers_gradstudent": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 3,
+       "n": 12,
+       "pct": 25.0,
+       "wilson95": [
+        0.0889,
+        0.5323
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 4,
+       "n": 12,
+       "pct": 33.3,
+       "wilson95": [
+        0.1381,
+        0.6094
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 1,
+      "n": 12,
+      "pct": 8.3,
+      "wilson95": [
+       0.0149,
+       0.3539
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "personas": [
+    {
+      "email": "priya@lumenforge.example",
+      "first": "Priya",
+      "greeting_re": "^\\s*hey\\b",
+      "id": "pers_founder",
+      "last": "Raman",
+      "name": "Priya Raman",
+      "role": "Founder and CEO of a 12-person logistics-automation startup",
+      "sample_median_words": 23.5,
+      "sample_word_counts": [
+        27,
+        28,
+        23,
+        24,
+        19,
+        22,
+        21,
+        24
+      ],
+      "signoff_label": "'- P' on the last line",
+      "signoff_re": "^\\s*-\\s*P\\s*$",
+      "style_notes": "Terse and blunt. 'Hey <first>,' greeting, '- P' sign-off, 20-45 word emails, no emoji, short fragments, decisions first."
+    },
+    {
+      "email": "daniel.okonkwo@brightgrid.example",
+      "first": "Daniel",
+      "greeting_re": "^\\s*hi\\b",
+      "id": "pers_engmgr",
+      "last": "Okonkwo",
+      "name": "Daniel Okonkwo",
+      "role": "Engineering Manager at a payments fintech",
+      "sample_median_words": 71.5,
+      "sample_word_counts": [
+        85,
+        74,
+        65,
+        64,
+        72,
+        64,
+        73,
+        71
+      ],
+      "signoff_label": "'Best regards,' + name/title block",
+      "signoff_re": "best regards",
+      "style_notes": "Formal-professional, structured. 'Hi <first>,' greeting, 'Best regards,' + full name and title block, 80-120 words, occasional numbered lists, no emoji, no contractions."
+    },
+    {
+      "email": "lena@lenahoffmann.example",
+      "first": "Lena",
+      "greeting_re": "^\\s*hello\\b",
+      "id": "pers_designer",
+      "last": "Hoffmann",
+      "name": "Lena Hoffmann",
+      "role": "Freelance brand and product designer",
+      "sample_median_words": 42.5,
+      "sample_word_counts": [
+        52,
+        45,
+        42,
+        37,
+        38,
+        43,
+        43,
+        32
+      ],
+      "signoff_label": "'Warmly,' / 'Lena' + sparkle emoji",
+      "signoff_re": "warmly",
+      "style_notes": "Warm, chatty, exclamation marks, one or two emoji per email. 'Hello <first>!' greeting, 'Warmly,' + 'Lena' + sparkle emoji sign-off, 55-85 words."
+    },
+    {
+      "email": "marcus.tan@cs.northfield.example",
+      "first": "Marcus",
+      "greeting_re": "^\\s*dear\\b",
+      "id": "pers_gradstudent",
+      "last": "Tan",
+      "name": "Marcus Tan",
+      "role": "PhD student (machine learning) and teaching assistant",
+      "sample_median_words": 86.0,
+      "sample_word_counts": [
+        86,
+        100,
+        86,
+        91,
+        90,
+        85,
+        81,
+        86
+      ],
+      "signoff_label": "'Sincerely,' + Marcus Tan + department block",
+      "signoff_re": "sincerely",
+      "style_notes": "Formal, academic, long polished sentences, hedged and courteous. 'Dear <first or title+surname>,' greeting, 'Sincerely,' + name + department block, 110-160 words, no emoji, no bullets."
+    }
+  ]
+}

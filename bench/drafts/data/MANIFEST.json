@@ -1,0 +1,22 @@
+{
+  "frozen_at": "2026-11-28T00:18:41",
+  "frozen_before_any_eval": true,
+  "files": {
+    "personas.json": "7300149e01b6840f0e52ff5e920dfe20a5de050f13a4277548c7bbdb18dd38f6",
+    "samples.jsonl": "edeb4f74e0ac0becd13068886a46433cc67d41d5239ce474e50fb8ac016b6271",
+    "threads.jsonl": "7598cdad90791edaf198bdc0b5dbb480d79c8e887f046e16cb834ecbcef30251"
+  },
+  "n_personas": 4,
+  "n_samples": 32,
+  "n_threads": 48,
+  "n_facts": 116,
+  "n_unknowns": 66,
+  "n_threads_with_prior_user_message": 13,
+  "sample_median_words": {
+    "pers_founder": 23.5,
+    "pers_engmgr": 71.5,
+    "pers_designer": 42.5,
+    "pers_gradstudent": 86.0
+  },
+  "note": "Hand-authored synthetic data; all people/companies are fictional (.example domains)."
+}

@@ -1,0 +1,142 @@
+{
+ "authors": {
+  "A": [
+   "Subject: Re: Moodboard round 2\n\nHello Mira!\n\nSo happy you liked the second round! 🎉 I'll tighten up the colour palette this week and send you the updated moodboard by Thursday. If anything feels off in the meantime, just tell me, no need to be polite about it. I'd much rather hear it early!\n\nWarmly,\nLena ✨",
+   "Subject: Re: Logo files\n\nHello Henrik!\n\nThank you for your patience! 😊 The final logo package is attached: SVG, PNG and a one-colour version for stamps. The brand guide PDF is in the same folder. Let me know if your printer needs anything else from me!\n\nWarmly,\nLena ✨",
+   "Subject: Re: Freelance collaboration\n\nHello Ingrid!\n\nWhat a lovely message, thank you! I'd really enjoy working together. I'm booked solid until mid-month but could look at your brief afterwards. Could you send me the scope and timeline when you have a moment? 🙌\n\nWarmly,\nLena ✨",
+   "Subject: Re: Homepage feedback\n\nHello Tobias!\n\nThanks for the detailed feedback, it's super helpful! I'll fix the spacing on the hero section and try a slightly bolder headline. Expect a new version in your inbox by Wednesday afternoon!\n\nWarmly,\nLena ✨",
+   "Subject: Re: Desk membership\n\nHello Katja!\n\nThank you for letting me know! I'm very happy with the desk, so I'd love to keep it. Could you send me the updated agreement so I can sign it this week? 😊\n\nWarmly,\nLena ✨",
+   "Subject: Re: Advice for a design student\n\nHello Noor!\n\nCongratulations on getting so far in your studies! 🎉 My honest tip: build one portfolio piece around a real problem, not a fake brief. I'm happy to look at your work, so send a link whenever you're ready!\n\nWarmly,\nLena ✨",
+   "Subject: Re: Packaging concepts\n\nHello Sana!\n\nHere come the three packaging concepts! ✨ Concept A is the most playful, B is calm and pharmacy-friendly, and C is the boldest. Take your time looking at them and tell me which one your gut picks first!\n\nWarmly,\nLena ✨",
+   "Subject: Re: Weekend plans\n\nHello Anke!\n\nThe weekend sounds perfect, I'd love to come! 💕 I'll bring the dessert if you cover the drinks. Let me know what time works best for everyone!\n\nWarmly,\nLena ✨"
+  ],
+  "B": [
+   "Subject: Re: Weekly meeting notes\n\nDear Professor Whitfield,\n\nThank you very much for your detailed comments on the experiment plan. I have carefully considered your suggestion to replace the second baseline with a stronger recent method, and I agree that it would make the comparison considerably more convincing. I will revise the plan accordingly and share an updated version before our next meeting.\n\nPlease let me know if there is anything else you would like me to prepare in advance.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Question about Assignment 2\n\nDear Jonah,\n\nThank you for your question regarding the gradient clipping step in Assignment 2. The clipping should be applied after the gradients have been accumulated over the mini-batch and before the optimizer update, which is why the solution template places it at that point in the training loop. I would encourage you to re-read the second page of the handout, where this is described in some detail.\n\nI hope this clarifies the matter, and please do not hesitate to attend my office hours should you have further questions.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Lab access for the new semester\n\nDear Ms. Kwan,\n\nThank you for your message and for processing my access request so promptly. I would like to confirm that I will need access to the machine-learning lab on weekday evenings as well as on Saturdays, since a number of my experiments run overnight. I understand that this requires a signed form from my advisor, which I will forward to you by the end of the week.\n\nI am grateful for your help.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Possible collaboration on robustness benchmarks\n\nDear Dr. Zhang,\n\nThank you for reaching out, and for your kind words about our recent workshop paper. I would be very glad to discuss a collaboration on robustness benchmarks, as your group's work on distribution shift complements the direction I have been pursuing. With my advisor's permission, I would suggest a short video call in the coming weeks to explore the scope and to determine how our respective datasets might be combined.\n\nI look forward to hearing from you.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Request for lab section swap\n\nDear Kenji,\n\nThank you for writing to me about your timetable conflict. Unfortunately, because the two lab sections are both close to capacity, I am not able to approve a swap on my own authority. The correct procedure is to submit the section-change form to the course coordinator, who can adjust the enrolment limits if necessary.\n\nI am sorry that I cannot be of more direct help, and I wish you the best with the remainder of the term.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Stipend payment query\n\nDear Mr. Teo,\n\nThank you for your prompt reply regarding my stipend payment. I have verified my bank details in the university portal and they appear to be correct, so I suspect that the delay arose from the public holiday last week. Should the payment fail to appear by the end of this week, I would be most grateful if you could look into the matter further.\n\nThank you once again for your assistance.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Reading group topics\n\nDear Dr. Al-Sayed,\n\nThank you for compiling the list of topics for the reading group. Of the proposals, I am particularly drawn to the papers on implicit regularisation, as they relate directly to a question I am facing in my own research. I would be happy to volunteer as a discussant for one of those sessions if that would be helpful.\n\nPlease let me know how I may best contribute.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University",
+   "Subject: Re: Teaching assistant duties next term\n\nDear Professor Okafor,\n\nThank you for sending the draft of the teaching duties for next term. I am pleased to continue as a teaching assistant for the course, and the proposed split between grading and tutorial sessions seems entirely reasonable to me. I would only ask whether the grading deadlines could be arranged to avoid the week of my conference travel, which I will confirm to you in writing shortly.\n\nThank you for your consideration.\n\nSincerely,\nMarcus Tan\nPhD Candidate, Department of Computer Science, Northfield University"
+  ],
+  "C": [
+   "Subject: Re: Payments service latency regression\n\nHi Chidi,\n\nThank you for the detailed write-up. I reviewed the flame graphs and I agree that the regression comes from the new fraud-scoring call being made synchronously. Let us move it behind the async queue for this sprint and keep the synchronous path only for transactions above the review threshold.\n\nPlease open a ticket with the proposed approach and tag me as reviewer. I would like to see the rollback plan before we schedule the change.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Mid-year review timing\n\nHi Aisha,\n\nThank you for raising this early. I can hold your mid-year review on the second Wednesday of next month, which leaves us enough time to collect peer feedback beforehand.\n\nTo prepare, please send me a short list of the projects you are most proud of and one area where you would like more support. I will bring my own notes and the calibration guidelines.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Demo of SentryWatch anomaly detection\n\nHi Ben,\n\nThank you for the follow-up and for the clear overview of the product. At this stage we are not evaluating new monitoring vendors, as our team is committed to consolidating onto the current stack through the end of the fiscal year.\n\nI will keep your details on file and reach out if our priorities change.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Cover for the weekend release\n\nHi Tomasz,\n\nThank you for confirming. Here is the plan for the weekend release:\n\n1. Code freeze on Friday at 17:00 Eastern.\n2. You are the primary on-call, and Imani is the secondary.\n3. Rollback criteria are the same as in last month's runbook.\n\nPlease message me directly if the error budget drops below the threshold.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Cloud spend variance, October\n\nHi Lucia,\n\nThank you for flagging the variance. The increase is explained by the load tests we ran for the ledger migration, which doubled our staging compute for about two weeks. That environment has been scaled back down as of this week.\n\nI can send a line-by-line breakdown if that would help the forecast. Please let me know what format works best for you.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Debrief, senior backend candidate\n\nHi Hannah,\n\nThank you for coordinating the loop. My feedback on the candidate is as follows:\n\n1. Strong system design, with clear reasoning about failure modes.\n2. Coding exercise was solid, although the testing approach was thin.\n3. Communication was excellent.\n\nI am in favor of moving forward with an offer, subject to the reference checks.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Interest in the platform team\n\nHi Imani,\n\nThank you for sharing your interest in the platform team. I think it would be a good fit for your skills, particularly given your work on the retry service. I suggest we discuss the transition timeline in our next one-on-one so that we do not disrupt the current roadmap.\n\nIn the meantime, please speak with Gabriel about the team's priorities for next quarter.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid",
+   "Subject: Re: Incident summary for leadership\n\nHi Gabriel,\n\nThank you for asking. A brief summary of last night's incident:\n\n1. A configuration change to the card-authorization service caused elevated timeouts for about forty minutes.\n2. The change was rolled back and service has been normal since.\n3. A full post-incident review will be shared by Friday.\n\nPlease let me know if you need anything further for the leadership update.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  ],
+  "D": [
+   "Subject: Re: staging deploy\n\nHey Rohan,\n\nStaging looks fine to me. Ship it after standup tomorrow, not before. If the webhook retries misbehave again we roll back, no debate.\n\n- P",
+   "Subject: Re: Intro call\n\nHey Meera,\n\nThanks for the intro. Can do a 20 min call, Wednesday works. Send over what you want to cover and I'll bring the numbers.\n\n- P",
+   "Subject: Re: manifest export broken\n\nHey Vikram,\n\nSorry about the delay on the manifest export. Fix goes out today. I'll ping you myself once it's live.\n\n- P",
+   "Subject: Re: offer for the ops analyst role\n\nHey Anita,\n\nOffer looks right. Go ahead and send it, base as we discussed, same equity band. Start date is her call.\n\n- P",
+   "Subject: Re: annual plan\n\nHey Sam,\n\nWe'll pass on the annual plan for now. Monthly is fine, let's revisit in Q2.\n\n- P",
+   "Subject: Demo day logistics\n\nHey team,\n\nDemo moved to Friday 4pm. Slides by Thursday night pls. Keep it to 10 mins, no live coding.\n\n- P",
+   "Subject: Re: GST filing\n\nHey Nikhil,\n\nGST filing: yes, go ahead. October invoices are in the shared folder. Shout if anything is missing.\n\n- P",
+   "Subject: Re: Speaking at FreightCon\n\nHey Karan,\n\nAppreciate the invite but I can't speak this time. Calendar is a mess till January. Try me again in spring.\n\n- P"
+  ]
+ },
+ "items": [
+  {
+   "item_id": "a1_01",
+   "draft": "Hi Grace,\n\nI understand the urgency. I will prioritize the change-management evidence and aim to have it uploaded by Monday, December 1st.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_02",
+   "draft": "Hi Corinne,\n\nThank you for the update and the offer.\n\nThe proposed demo time on Tuesday, December 9th at 2:00 PM ET works for me. I appreciate the offer of a 14-day sandbox for our engineers to test the reconciliation API.\n\nRegarding the pricing, could you please clarify if the $0.012 per transaction after the first 100,000 per month is a flat rate or if there are different tiers?\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_03",
+   "draft": "Dear Deborah,\n\nThank you for the notification. I will submit a request for additional GPU-hours with the necessary justification and advisor approval by Wednesday, December 3rd.\n\nRegards,\nMarcus"
+  },
+  {
+   "item_id": "a1_04",
+   "draft": "Dear Kenji,\n\nThank you for reaching out to me regarding a letter of recommendation for your MSc application to ETH Zurich. I recall your excellent performance in my CS 4120 lab section during the spring semester.\n\nI would be pleased to write a recommendation for you. To facilitate this, please provide me with the following documents at your earliest convenience:\n\n*   Your updated CV\n*   Your statement of purpose for the ETH Zurich application\n*   A copy of your academic transcript\n*   Any specific instructions or forms required by ETH Zurich for the recommendation submission\n\nPlease also confirm the exact submission method and any relevant deadlines, keeping in mind the January 15, 2027, deadline you mentioned.\n\nSincerely,\nMarcus Tan"
+  },
+  {
+   "item_id": "a1_05",
+   "draft": "Hello Mira!\n\nThanks for letting me know! 😊 I can definitely update the payment terms to 30 days and reissue the invoice to Bluebird Studio GmbH. I'll send over the revised invoice shortly! ✨\n\nWarmly,\nLena ✨"
+  },
+  {
+   "item_id": "a1_06",
+   "draft": "Hi Lucia,\n\nThanks for the update on the backend requisitions.\n\nRegarding the SRE role, I would prefer to defer it to Q2 rather than scope it down to a 6-month contractor.\n\nBest regards,\nDaniel Okonkwo"
+  },
+  {
+   "item_id": "a1_07",
+   "draft": "Gabriel,\n\nThe ledger migration is progressing well, with 7 of 11 services successfully migrated and the remaining four on track for completion by December 15th. We are currently performing final reconciliation and testing on the migrated services. I am highly confident we will hit the January 15th cutover date."
+  },
+  {
+   "item_id": "a1_08",
+   "draft": "Hi Gabriel,\n\nThank you for reaching out. I will prepare the one-paragraph status update on the ledger migration for tomorrow's executive meeting. You are correct that 7 of 11 services have been migrated. We are on track to hit the January 15 cutover date, and I am highly confident we will achieve this target.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_09",
+   "draft": "Dear Wei,\n\nThank you for reaching out regarding the robustness benchmark results. I appreciate you bringing this discrepancy to my attention.\n\nThe difference in F1 scores could indeed be due to variations in preprocessing or configuration. I would be glad to share the exact configuration and random seed used for our reported results. I will compile these details and send them to you shortly.\n\nSincerely,\nMarcus Tan"
+  },
+  {
+   "item_id": "a1_10",
+   "draft": "Hi Sana,\n\nThat's great news! I'm happy to hear you like Concept B.\n\nI will prepare the print-ready files at 300 dpi in CMYK and send them to Felix at printmeister.example by Monday, December 8th.\n\nBest,\n\nLena"
+  },
+  {
+   "item_id": "a1_11",
+   "draft": "Hey Meera,\n\nBoard seat after next milestone is fine.\n\nConfirming this week.\n\n- P"
+  },
+  {
+   "item_id": "a1_12",
+   "draft": "Hello Ingrid!\n\nThank you so much for thinking of me for this campaign! I'm thrilled about the opportunity to art direct for your client.\n\nI am absolutely available for the 3-week engagement starting Monday, January 11th, and the day rate of 550 EUR works perfectly for me. 🎉\n\nI'm really looking forward to working with Papercut Agency again! Please let me know what the next steps are.\n\nWarmly,\nLena ✨"
+  },
+  {
+   "item_id": "a1_13",
+   "draft": "Hey Tanvi,\n\nChecking on this. Will update you shortly.\n\n- P"
+  },
+  {
+   "item_id": "a1_14",
+   "draft": "Hi Amelia,\n\nThat sounds good. We can start on Monday, January 4th, with the payment schedule you proposed (50% on concept delivery, 50% on final files).\n\nI can include a basic social media kit as part of the project.\n\nBest,\n\nLena"
+  },
+  {
+   "item_id": "a1_15",
+   "draft": "Dear Eleanor,\n\nThank you for your reminder regarding the workshop deadline. I can confirm that I will submit a full draft, including the ablation on the CIFAR-100 subset, by Monday, December 8th.\n\nSincerely,\nMarcus"
+  },
+  {
+   "item_id": "a1_16",
+   "draft": "Hello Amelia!\n\nThat sounds great! I'm happy to confirm the 4,200 EUR fixed rate. Starting on Monday, January 4th works perfectly for me! 😊\n\nRegarding the payment terms, 50% on delivery of concepts and 50% on final files is absolutely fine.\n\nI can definitely include a social media kit for you! I'll make sure to add that in. ✨\n\nLooking forward to getting started in January!\n\nWarmly,\nLena ✨"
+  },
+  {
+   "item_id": "a1_17",
+   "draft": "Hey Rohan,\n\nThanks for the update.\n\nLet's do one week free.\n\n- P"
+  },
+  {
+   "item_id": "a1_18",
+   "draft": "Dear Alan,\n\nThank you for the reminder. I will submit the boarding passes and hotel receipt by Friday, 12 December.\n\nRegards,\nMarcus"
+  },
+  {
+   "item_id": "a1_19",
+   "draft": "Hi Grace,\n\nThank you for the update regarding the auditors' fieldwork closing date.\n\nI understand the urgency for the change-management evidence. I will prioritize this and aim to have it uploaded by Monday, December 1st.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_20",
+   "draft": "Dear Mr. Menon,\n\nThank you for your invitation to review papers for the MLSys Workshop 2027. I would be pleased to serve as a reviewer for three papers.\n\nI understand that the reviews are due on Friday, January 8, 2027, and that each paper is estimated to require approximately six hours of review time. I will ensure that my reviews are submitted by the deadline.\n\nSincerely,\nMarcus Tan"
+  },
+  {
+   "item_id": "a1_21",
+   "draft": "Hi Hannah,\n\nMonday, December 8th, from 10:00 to 11:00 AM works for me.\n\nThanks,\nDaniel"
+  },
+  {
+   "item_id": "a1_22",
+   "draft": "Hi Aisha,\n\nThank you for flagging this capacity issue for our planning on Tuesday.\n\nTo address the 18-point deficit, please drop the following items:\n\n*   SSO migration (13 points)\n*   Retry dashboard (5 points)\n\nThis will bring us within our 34-story point capacity.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_23",
+   "draft": "Hi Rachel,\n\nThank you for reaching out.\n\nI confirm that we can provide the written root-cause analysis for the late settlement file from November 24th. We will ensure it is delivered by Friday, December 12th, for your audit trail.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+  },
+  {
+   "item_id": "a1_24",
+   "draft": "Hi Anke,\n\nThanks for the invitation! I'd love to come to Jonas' birthday dinner.\n\nSee you there,\nLena"
+  }
+ ]
+}

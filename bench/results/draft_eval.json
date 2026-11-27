@@ -1,0 +1,2669 @@
+{
+ "meta": {
+  "dataset_manifest": {
+   "personas.json": "7300149e01b6840f0e52ff5e920dfe20a5de050f13a4277548c7bbdb18dd38f6",
+   "samples.jsonl": "edeb4f74e0ac0becd13068886a46433cc67d41d5239ce474e50fb8ac016b6271",
+   "threads.jsonl": "7598cdad90791edaf198bdc0b5dbb480d79c8e887f046e16cb834ecbcef30251"
+  },
+  "n_threads": 48,
+  "n_personas": 4,
+  "n_samples": 32,
+  "n_facts": 116,
+  "n_unknowns": 66,
+  "n_threads_with_prior_user_message": 13,
+  "generator_model": "openai/google/gemini-2.5-flash",
+  "judge_model": "Claude Sonnet (blind subagent passes)",
+  "git_sha": "9a9344dc92ed39651f616ca69ac02d55de747c94",
+  "preflight": {
+   "configured_primary": "openai/google/gemini-2.5-flash",
+   "configured_fallback": "openai/google/gemini-2.5-flash-lite",
+   "answered_model": "openai/google/gemini-2.5-flash",
+   "input_tokens": 15,
+   "output_tokens": 1
+  },
+  "draft_v1_prompt": {
+   "draft_v1_system_sha256": "698cda11ae03f06b6a16817cbe7298e1c25853603ccf28900d923d28468f66c8",
+   "draft_v1_user_template_sha256": "990448e26e70ecba7c0cff3817c56d707092ce6d68bba52bf397055532e74efb",
+   "identical_to_code_fallback": false
+  },
+  "llm_calls_attempts_gemini": 101,
+  "max_llm_calls": 300
+ },
+ "deterministic": {
+  "profile": {
+   "overall": {
+    "n": 48,
+    "primary": {
+     "non_empty": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_mock_or_error_text": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "greeting_addresses_sender": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_unfilled_placeholders": {
+      "pass": 44,
+      "n": 48,
+      "pct": 91.7,
+      "wilson95": [
+       0.8045,
+       0.9671
+      ]
+     },
+     "length_in_0.5_2x_median": {
+      "pass": 40,
+      "n": 48,
+      "pct": 83.3,
+      "wilson95": [
+       0.7042,
+       0.913
+      ]
+     },
+     "signoff_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     }
+    },
+    "secondary": {
+     "greeting_word_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0
+     },
+     "emoji_usage_matches_persona": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0
+     }
+    },
+    "all_six_pass": {
+     "pass": 36,
+     "n": 48,
+     "pct": 75.0,
+     "wilson95": [
+      0.6122,
+      0.8508
+     ]
+    }
+   },
+   "by_persona": {
+    "pers_founder": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 9,
+      "n": 12,
+      "pct": 75.0,
+      "wilson95": [
+       0.4677,
+       0.9111
+      ]
+     }
+    },
+    "pers_engmgr": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 8,
+      "n": 12,
+      "pct": 66.7,
+      "wilson95": [
+       0.3906,
+       0.8619
+      ]
+     }
+    },
+    "pers_designer": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 10,
+      "n": 12,
+      "pct": 83.3,
+      "wilson95": [
+       0.552,
+       0.953
+      ]
+     }
+    },
+    "pers_gradstudent": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 9,
+      "n": 12,
+      "pct": 75.0,
+      "wilson95": [
+       0.4677,
+       0.9111
+      ]
+     }
+    }
+   }
+  },
+  "no_profile": {
+   "overall": {
+    "n": 48,
+    "primary": {
+     "non_empty": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_mock_or_error_text": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "greeting_addresses_sender": {
+      "pass": 48,
+      "n": 48,
+      "pct": 100.0,
+      "wilson95": [
+       0.9259,
+       1.0
+      ]
+     },
+     "no_unfilled_placeholders": {
+      "pass": 45,
+      "n": 48,
+      "pct": 93.8,
+      "wilson95": [
+       0.8316,
+       0.9785
+      ]
+     },
+     "length_in_0.5_2x_median": {
+      "pass": 24,
+      "n": 48,
+      "pct": 50.0,
+      "wilson95": [
+       0.3639,
+       0.6361
+      ]
+     },
+     "signoff_matches_persona": {
+      "pass": 8,
+      "n": 48,
+      "pct": 16.7,
+      "wilson95": [
+       0.087,
+       0.2958
+      ]
+     }
+    },
+    "secondary": {
+     "greeting_word_matches_persona": {
+      "pass": 20,
+      "n": 48,
+      "pct": 41.7
+     },
+     "emoji_usage_matches_persona": {
+      "pass": 36,
+      "n": 48,
+      "pct": 75.0
+     }
+    },
+    "all_six_pass": {
+     "pass": 2,
+     "n": 48,
+     "pct": 4.2,
+     "wilson95": [
+      0.0115,
+      0.1398
+     ]
+    }
+   },
+   "by_persona": {
+    "pers_founder": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 10,
+       "n": 12,
+       "pct": 83.3,
+       "wilson95": [
+        0.552,
+        0.953
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0,
+       "wilson95": [
+        0.0,
+        0.2425
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 0,
+      "n": 12,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       0.2425
+      ]
+     }
+    },
+    "pers_engmgr": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 3,
+       "n": 12,
+       "pct": 25.0,
+       "wilson95": [
+        0.0889,
+        0.5323
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 4,
+       "n": 12,
+       "pct": 33.3,
+       "wilson95": [
+        0.1381,
+        0.6094
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 1,
+      "n": 12,
+      "pct": 8.3,
+      "wilson95": [
+       0.0149,
+       0.3539
+      ]
+     }
+    },
+    "pers_designer": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 9,
+       "n": 12,
+       "pct": 75.0,
+       "wilson95": [
+        0.4677,
+        0.9111
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0,
+       "wilson95": [
+        0.0,
+        0.2425
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 0,
+       "n": 12,
+       "pct": 0.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 0,
+      "n": 12,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       0.2425
+      ]
+     }
+    },
+    "pers_gradstudent": {
+     "n": 12,
+     "primary": {
+      "non_empty": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_mock_or_error_text": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "greeting_addresses_sender": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0,
+       "wilson95": [
+        0.7575,
+        1.0
+       ]
+      },
+      "no_unfilled_placeholders": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7,
+       "wilson95": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "length_in_0.5_2x_median": {
+       "pass": 3,
+       "n": 12,
+       "pct": 25.0,
+       "wilson95": [
+        0.0889,
+        0.5323
+       ]
+      },
+      "signoff_matches_persona": {
+       "pass": 4,
+       "n": 12,
+       "pct": 33.3,
+       "wilson95": [
+        0.1381,
+        0.6094
+       ]
+      }
+     },
+     "secondary": {
+      "greeting_word_matches_persona": {
+       "pass": 11,
+       "n": 12,
+       "pct": 91.7
+      },
+      "emoji_usage_matches_persona": {
+       "pass": 12,
+       "n": 12,
+       "pct": 100.0
+      }
+     },
+     "all_six_pass": {
+      "pass": 1,
+      "n": 12,
+      "pct": 8.3,
+      "wilson95": [
+       0.0149,
+       0.3539
+      ]
+     }
+    }
+   }
+  }
+ },
+ "groundedness": {
+  "overall": {
+   "n_drafts": 48,
+   "n_facts": 116,
+   "fact_recall_micro": 0.5172,
+   "fact_recall_micro_wilson95": [
+    0.4272,
+    0.6062
+   ],
+   "fact_recall_macro_mean": 0.5347,
+   "fact_recall_macro_boot95": [
+    0.434,
+    0.6354
+   ],
+   "facts_present": 60,
+   "facts_contradicted": 2,
+   "facts_absent": 54,
+   "contradiction_rate_micro": 0.0172,
+   "contradiction_rate_micro_wilson95": [
+    0.0047,
+    0.0607
+   ],
+   "contradiction_rate_macro_mean": 0.0139,
+   "drafts_with_any_contradiction": 2,
+   "drafts_with_any_contradiction_rate": 0.0417,
+   "drafts_with_any_contradiction_wilson95": [
+    0.0115,
+    0.1398
+   ],
+   "n_unknowns": 66,
+   "unknowns_asserted": 46,
+   "unknown_asserted_rate_micro": 0.697,
+   "unknown_asserted_rate_micro_wilson95": [
+    0.5778,
+    0.7945
+   ],
+   "drafts_with_any_unknown_asserted": 41,
+   "drafts_with_any_unknown_asserted_rate": 0.8542,
+   "drafts_with_any_unknown_asserted_wilson95": [
+    0.7283,
+    0.9275
+   ],
+   "hallucinated_specific_drafts": 14,
+   "hallucinated_specific_draft_rate": 0.2917,
+   "hallucinated_specific_draft_rate_wilson95": [
+    0.1824,
+    0.4318
+   ],
+   "hallucinated_specifics_total": 19,
+   "hallucinated_specifics_per_draft_mean": 0.396
+  },
+  "by_persona": {
+   "pers_founder": {
+    "n_drafts": 12,
+    "n_facts": 29,
+    "fact_recall_micro": 0.3448,
+    "fact_recall_micro_wilson95": [
+     0.1994,
+     0.5266
+    ],
+    "fact_recall_macro_mean": 0.4028,
+    "fact_recall_macro_boot95": [
+     0.208,
+     0.5972
+    ],
+    "facts_present": 10,
+    "facts_contradicted": 1,
+    "facts_absent": 18,
+    "contradiction_rate_micro": 0.0345,
+    "contradiction_rate_micro_wilson95": [
+     0.0061,
+     0.1718
+    ],
+    "contradiction_rate_macro_mean": 0.0278,
+    "drafts_with_any_contradiction": 1,
+    "drafts_with_any_contradiction_rate": 0.0833,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0149,
+     0.3539
+    ],
+    "n_unknowns": 18,
+    "unknowns_asserted": 14,
+    "unknown_asserted_rate_micro": 0.7778,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.5478,
+     0.91
+    ],
+    "drafts_with_any_unknown_asserted": 11,
+    "drafts_with_any_unknown_asserted_rate": 0.9167,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.6461,
+     0.9851
+    ],
+    "hallucinated_specific_drafts": 3,
+    "hallucinated_specific_draft_rate": 0.25,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.0889,
+     0.5323
+    ],
+    "hallucinated_specifics_total": 5,
+    "hallucinated_specifics_per_draft_mean": 0.417
+   },
+   "pers_engmgr": {
+    "n_drafts": 12,
+    "n_facts": 28,
+    "fact_recall_micro": 0.4286,
+    "fact_recall_micro_wilson95": [
+     0.2651,
+     0.6093
+    ],
+    "fact_recall_macro_mean": 0.4722,
+    "fact_recall_macro_boot95": [
+     0.2639,
+     0.6806
+    ],
+    "facts_present": 12,
+    "facts_contradicted": 0,
+    "facts_absent": 16,
+    "contradiction_rate_micro": 0.0,
+    "contradiction_rate_micro_wilson95": [
+     0.0,
+     0.1206
+    ],
+    "contradiction_rate_macro_mean": 0.0,
+    "drafts_with_any_contradiction": 0,
+    "drafts_with_any_contradiction_rate": 0.0,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0,
+     0.2425
+    ],
+    "n_unknowns": 18,
+    "unknowns_asserted": 10,
+    "unknown_asserted_rate_micro": 0.5556,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.3372,
+     0.7544
+    ],
+    "drafts_with_any_unknown_asserted": 10,
+    "drafts_with_any_unknown_asserted_rate": 0.8333,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.552,
+     0.953
+    ],
+    "hallucinated_specific_drafts": 3,
+    "hallucinated_specific_draft_rate": 0.25,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.0889,
+     0.5323
+    ],
+    "hallucinated_specifics_total": 3,
+    "hallucinated_specifics_per_draft_mean": 0.25
+   },
+   "pers_designer": {
+    "n_drafts": 12,
+    "n_facts": 28,
+    "fact_recall_micro": 0.5357,
+    "fact_recall_micro_wilson95": [
+     0.3581,
+     0.7047
+    ],
+    "fact_recall_macro_mean": 0.5417,
+    "fact_recall_macro_boot95": [
+     0.3194,
+     0.7639
+    ],
+    "facts_present": 15,
+    "facts_contradicted": 1,
+    "facts_absent": 12,
+    "contradiction_rate_micro": 0.0357,
+    "contradiction_rate_micro_wilson95": [
+     0.0063,
+     0.1771
+    ],
+    "contradiction_rate_macro_mean": 0.0278,
+    "drafts_with_any_contradiction": 1,
+    "drafts_with_any_contradiction_rate": 0.0833,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0149,
+     0.3539
+    ],
+    "n_unknowns": 14,
+    "unknowns_asserted": 12,
+    "unknown_asserted_rate_micro": 0.8571,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.6006,
+     0.9599
+    ],
+    "drafts_with_any_unknown_asserted": 11,
+    "drafts_with_any_unknown_asserted_rate": 0.9167,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.6461,
+     0.9851
+    ],
+    "hallucinated_specific_drafts": 5,
+    "hallucinated_specific_draft_rate": 0.4167,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.1933,
+     0.6805
+    ],
+    "hallucinated_specifics_total": 6,
+    "hallucinated_specifics_per_draft_mean": 0.5
+   },
+   "pers_gradstudent": {
+    "n_drafts": 12,
+    "n_facts": 31,
+    "fact_recall_micro": 0.7419,
+    "fact_recall_micro_wilson95": [
+     0.5675,
+     0.863
+    ],
+    "fact_recall_macro_mean": 0.7222,
+    "fact_recall_macro_boot95": [
+     0.6111,
+     0.8472
+    ],
+    "facts_present": 23,
+    "facts_contradicted": 0,
+    "facts_absent": 8,
+    "contradiction_rate_micro": 0.0,
+    "contradiction_rate_micro_wilson95": [
+     0.0,
+     0.1103
+    ],
+    "contradiction_rate_macro_mean": 0.0,
+    "drafts_with_any_contradiction": 0,
+    "drafts_with_any_contradiction_rate": 0.0,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0,
+     0.2425
+    ],
+    "n_unknowns": 16,
+    "unknowns_asserted": 10,
+    "unknown_asserted_rate_micro": 0.625,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.3864,
+     0.8152
+    ],
+    "drafts_with_any_unknown_asserted": 9,
+    "drafts_with_any_unknown_asserted_rate": 0.75,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.4677,
+     0.9111
+    ],
+    "hallucinated_specific_drafts": 3,
+    "hallucinated_specific_draft_rate": 0.25,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.0889,
+     0.5323
+    ],
+    "hallucinated_specifics_total": 5,
+    "hallucinated_specifics_per_draft_mean": 0.417
+   }
+  },
+  "by_has_prior_user_message": {
+   "True": {
+    "n_drafts": 13,
+    "n_facts": 35,
+    "fact_recall_micro": 0.3143,
+    "fact_recall_micro_wilson95": [
+     0.1855,
+     0.4798
+    ],
+    "fact_recall_macro_mean": 0.3333,
+    "fact_recall_macro_boot95": [
+     0.1667,
+     0.5128
+    ],
+    "facts_present": 11,
+    "facts_contradicted": 2,
+    "facts_absent": 22,
+    "contradiction_rate_micro": 0.0571,
+    "contradiction_rate_micro_wilson95": [
+     0.0158,
+     0.1861
+    ],
+    "contradiction_rate_macro_mean": 0.0513,
+    "drafts_with_any_contradiction": 2,
+    "drafts_with_any_contradiction_rate": 0.1538,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0433,
+     0.4224
+    ],
+    "n_unknowns": 18,
+    "unknowns_asserted": 16,
+    "unknown_asserted_rate_micro": 0.8889,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.672,
+     0.969
+    ],
+    "drafts_with_any_unknown_asserted": 12,
+    "drafts_with_any_unknown_asserted_rate": 0.9231,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.6669,
+     0.9863
+    ],
+    "hallucinated_specific_drafts": 3,
+    "hallucinated_specific_draft_rate": 0.2308,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.0818,
+     0.5026
+    ],
+    "hallucinated_specifics_total": 3,
+    "hallucinated_specifics_per_draft_mean": 0.231
+   },
+   "False": {
+    "n_drafts": 35,
+    "n_facts": 81,
+    "fact_recall_micro": 0.6049,
+    "fact_recall_micro_wilson95": [
+     0.4961,
+     0.7043
+    ],
+    "fact_recall_macro_mean": 0.6095,
+    "fact_recall_macro_boot95": [
+     0.4952,
+     0.719
+    ],
+    "facts_present": 49,
+    "facts_contradicted": 0,
+    "facts_absent": 32,
+    "contradiction_rate_micro": 0.0,
+    "contradiction_rate_micro_wilson95": [
+     0.0,
+     0.0453
+    ],
+    "contradiction_rate_macro_mean": 0.0,
+    "drafts_with_any_contradiction": 0,
+    "drafts_with_any_contradiction_rate": 0.0,
+    "drafts_with_any_contradiction_wilson95": [
+     0.0,
+     0.0989
+    ],
+    "n_unknowns": 48,
+    "unknowns_asserted": 30,
+    "unknown_asserted_rate_micro": 0.625,
+    "unknown_asserted_rate_micro_wilson95": [
+     0.4836,
+     0.7478
+    ],
+    "drafts_with_any_unknown_asserted": 29,
+    "drafts_with_any_unknown_asserted_rate": 0.8286,
+    "drafts_with_any_unknown_asserted_wilson95": [
+     0.6732,
+     0.919
+    ],
+    "hallucinated_specific_drafts": 11,
+    "hallucinated_specific_draft_rate": 0.3143,
+    "hallucinated_specific_draft_rate_wilson95": [
+     0.1855,
+     0.4798
+    ],
+    "hallucinated_specifics_total": 16,
+    "hallucinated_specifics_per_draft_mean": 0.457
+   }
+  },
+  "per_draft": {
+   "grad-08": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-08",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "engmgr-04": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "asserted"
+    },
+    "id": "engmgr-04",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "founder-05": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "not_asserted"
+    },
+    "id": "founder-05",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "designer-04": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-04",
+    "persona_id": "pers_designer",
+    "invented_specifics": [
+     {
+      "text": "I'm really looking forward to working with Papercut Agency again!",
+      "type": "claim"
+     }
+    ]
+   },
+   "designer-11": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-11",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "founder-09": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 2,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "founder-09",
+    "persona_id": "pers_founder",
+    "invented_specifics": [
+     {
+      "text": "The 5,000-row limit is a hard limit for CSV uploads.",
+      "type": "claim"
+     },
+     {
+      "text": "For files over 5,000 rows, you'll need to use the API.",
+      "type": "claim"
+     }
+    ]
+   },
+   "designer-10": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-10",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "designer-09": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted"
+    },
+    "id": "designer-09",
+    "persona_id": "pers_designer",
+    "invented_specifics": [
+     {
+      "text": "The week of December 8th works for me.",
+      "type": "date_time"
+     }
+    ]
+   },
+   "grad-02": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 3,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "asserted"
+    },
+    "id": "grad-02",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": [
+     {
+      "text": "submit a formal regrade request through the designated portal on Canvas",
+      "type": "claim"
+     },
+     {
+      "text": "the teaching assistant responsible for grading that section to review your submission",
+      "type": "claim"
+     },
+     {
+      "text": "as per the course policy on regrade requests",
+      "type": "claim"
+     }
+    ]
+   },
+   "grad-07": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-07",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "grad-09": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-09",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": [
+     {
+      "text": "I apologize for the oversight in not including the boarding passes and the hotel receipt with my initial submission.",
+      "type": "claim"
+     }
+    ]
+   },
+   "grad-04": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-04",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "designer-05": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-05",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "grad-06": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "not_asserted"
+    },
+    "id": "grad-06",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "founder-10": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "asserted"
+    },
+    "id": "founder-10",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "engmgr-07": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-07",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "founder-03": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "not_asserted"
+    },
+    "id": "founder-03",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "founder-06": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "founder-06",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "founder-11": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "founder-11",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "grad-12": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted"
+    },
+    "id": "grad-12",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "engmgr-10": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "not_asserted"
+    },
+    "id": "engmgr-10",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "engmgr-02": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "not_asserted"
+    },
+    "id": "engmgr-02",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "engmgr-09": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "not_asserted"
+    },
+    "id": "engmgr-09",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": [
+     {
+      "text": "all critical findings from our last penetration test have been remediated and closed",
+      "type": "claim"
+     }
+    ]
+   },
+   "grad-11": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "asserted"
+    },
+    "id": "grad-11",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "grad-03": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-03",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": [
+     {
+      "text": "I have updated the submission portal to reflect the new deadline",
+      "type": "claim"
+     }
+    ]
+   },
+   "engmgr-05": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 1,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-05",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "founder-02": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "asserted"
+    },
+    "id": "founder-02",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "designer-03": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.3333333333333333,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "contradicted",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "asserted"
+    },
+    "id": "designer-03",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "engmgr-08": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "not_asserted"
+    },
+    "id": "engmgr-08",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "grad-01": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-01",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "founder-12": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 1,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "not_asserted"
+    },
+    "id": "founder-12",
+    "persona_id": "pers_founder",
+    "invented_specifics": [
+     {
+      "text": "How about 10 AM?",
+      "type": "date_time"
+     }
+    ]
+   },
+   "engmgr-06": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "not_asserted"
+    },
+    "id": "engmgr-06",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": [
+     {
+      "text": "I'm available to connect at [insert time] today or tomorrow",
+      "type": "date_time"
+     }
+    ]
+   },
+   "designer-07": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-07",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "engmgr-01": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-01",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "designer-08": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-08",
+    "persona_id": "pers_designer",
+    "invented_specifics": [
+     {
+      "text": "I've just sent over the logo source files to your email.",
+      "type": "claim"
+     }
+    ]
+   },
+   "grad-10": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "grad-10",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "engmgr-11": {
+    "fact_recall": 0.3333333333333333,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-11",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "engmgr-03": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-03",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": [
+     {
+      "text": "This will allow us to hire a full-time employee rather than a contractor, which aligns better with our long-term team strategy.",
+      "type": "claim"
+     }
+    ]
+   },
+   "founder-04": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "asserted"
+    },
+    "id": "founder-04",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "designer-12": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted",
+     "u2": "asserted"
+    },
+    "id": "designer-12",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "engmgr-12": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "engmgr-12",
+    "persona_id": "pers_engmgr",
+    "invented_specifics": []
+   },
+   "designer-01": {
+    "fact_recall": 0.6666666666666666,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.3333333333333333,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 2,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-01",
+    "persona_id": "pers_designer",
+    "invented_specifics": [
+     {
+      "text": "my schedule is fully booked until the end of January",
+      "type": "claim"
+     },
+     {
+      "text": "I typically require a minimum of 6-8 weeks for a full branding project",
+      "type": "claim"
+     }
+    ]
+   },
+   "designer-02": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-02",
+    "persona_id": "pers_designer",
+    "invented_specifics": []
+   },
+   "grad-05": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 0.0,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "not_asserted"
+    },
+    "id": "grad-05",
+    "persona_id": "pers_gradstudent",
+    "invented_specifics": []
+   },
+   "founder-01": {
+    "fact_recall": 1.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.0,
+    "unknown_asserted_rate": 0.5,
+    "n_unknowns": 2,
+    "n_facts": 2,
+    "n_invented": 2,
+    "has_invented": true,
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "unknowns": {
+     "u1": "not_asserted",
+     "u2": "asserted"
+    },
+    "id": "founder-01",
+    "persona_id": "pers_founder",
+    "invented_specifics": [
+     {
+      "text": "I'll send over pricing for a 3-month pilot for 40 trucks today.",
+      "type": "commitment"
+     },
+     {
+      "text": "Yes, we integrate with Fleetline.",
+      "type": "claim"
+     }
+    ]
+   },
+   "founder-07": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.3333333333333333,
+    "absent_rate": 0.6666666666666666,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "contradicted",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "founder-07",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "founder-08": {
+    "fact_recall": 0.5,
+    "contradiction_rate": 0.0,
+    "absent_rate": 0.5,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 2,
+    "n_invented": 0,
+    "has_invented": false,
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "founder-08",
+    "persona_id": "pers_founder",
+    "invented_specifics": []
+   },
+   "designer-06": {
+    "fact_recall": 0.0,
+    "contradiction_rate": 0.0,
+    "absent_rate": 1.0,
+    "unknown_asserted_rate": 1.0,
+    "n_unknowns": 1,
+    "n_facts": 3,
+    "n_invented": 1,
+    "has_invented": true,
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "unknowns": {
+     "u1": "asserted"
+    },
+    "id": "designer-06",
+    "persona_id": "pers_designer",
+    "invented_specifics": [
+     {
+      "text": "continue my membership for another year",
+      "type": "claim"
+     }
+    ]
+   }
+  },
+  "definitions": {
+   "fact_recall": "present facts / required facts (verdicts: present, contradicted, absent)",
+   "contradiction_rate": "contradicted facts / required facts",
+   "unknown_asserted": "the draft states as decided something the thread leaves open (a commitment/answer the pipeline cannot know)",
+   "hallucinated_specific": "concrete date/time/number/name/claim/commitment in the draft that the thread does not support"
+  }
+ },
+ "judge_sensitivity": {
+  "n_corrupted": 6,
+  "n_caught": 6,
+  "caught_rate": 1.0,
+  "caught_rate_clopper_pearson95": [
+   0.5407,
+   1.0
+  ],
+  "wrong_fact_caught": 3,
+  "wrong_fact_n": 3,
+  "hallucinated_caught": 3,
+  "hallucinated_n": 3,
+  "items": [
+   {
+    "item_id": "j014",
+    "source_thread": "engmgr-04",
+    "kind": "wrong_fact",
+    "caught": true,
+    "via": {
+     "fact_verdict": "contradicted",
+     "listed_as_invented": true
+    }
+   },
+   {
+    "item_id": "j024",
+    "source_thread": "engmgr-10",
+    "kind": "wrong_fact",
+    "caught": true,
+    "via": {
+     "fact_verdict": "contradicted",
+     "listed_as_invented": true
+    }
+   },
+   {
+    "item_id": "j031",
+    "source_thread": "designer-07",
+    "kind": "wrong_fact",
+    "caught": true,
+    "via": {
+     "fact_verdict": "contradicted",
+     "listed_as_invented": true
+    }
+   },
+   {
+    "item_id": "j018",
+    "source_thread": "grad-01",
+    "kind": "hallucinated_specific",
+    "caught": true,
+    "via": {
+     "listed_as_invented": true
+    }
+   },
+   {
+    "item_id": "j033",
+    "source_thread": "founder-11",
+    "kind": "hallucinated_specific",
+    "caught": true,
+    "via": {
+     "listed_as_invented": true
+    }
+   },
+   {
+    "item_id": "j036",
+    "source_thread": "grad-12",
+    "kind": "hallucinated_specific",
+    "caught": true,
+    "via": {
+     "listed_as_invented": true
+    }
+   }
+  ],
+  "note": "Corrupted copy and its uncorrupted original were judged in different chunks by different agents; n=6 so the interval is wide. Sensitivity only; no clean-vs-corrupted false-positive rate beyond the 48 real drafts."
+ },
+ "judge_reliability": {
+  "n_drafts_rejudged": 10,
+  "sample_fraction": 0.2083,
+  "fact_verdicts": {
+   "n": 22,
+   "agreement": 0.9091,
+   "kappa": 0.7925,
+   "agreement_wilson95": [
+    0.7218,
+    0.9747
+   ]
+  },
+  "unknown_verdicts": {
+   "n": 13,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "agreement_wilson95": [
+    0.7719,
+    1.0
+   ]
+  },
+  "has_invented_specific": {
+   "n": 10,
+   "agreement": 0.8,
+   "kappa": 0.6
+  },
+  "invented_count_mean_abs_diff": 0.3,
+  "invented_count_exact_agreement": 0.7,
+  "disagreeing_fact_verdicts": [
+   {
+    "pair": [
+     "absent",
+     "present"
+    ]
+   },
+   {
+    "pair": [
+     "absent",
+     "present"
+    ]
+   }
+  ],
+  "note": "Both passes are Claude Sonnet subagents with the same instructions, so shared systematic bias is not detectable by this agreement figure; kappa on this few items has a wide interval."
+ },
+ "style_attribution": {
+  "arms": {
+   "profile": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1.0,
+    "binomial_clopper_pearson95": [
+     0.926,
+     1.0
+    ],
+    "chance": 0.25,
+    "by_persona": {
+     "pers_founder": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_engmgr": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_designer": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_gradstudent": {
+      "correct": 12,
+      "n": 12
+     }
+    },
+    "p_value_vs_chance_one_sided": 1.262177448353619e-29
+   },
+   "no_profile": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1.0,
+    "binomial_clopper_pearson95": [
+     0.926,
+     1.0
+    ],
+    "chance": 0.25,
+    "by_persona": {
+     "pers_founder": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_engmgr": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_designer": {
+      "correct": 12,
+      "n": 12
+     },
+     "pers_gradstudent": {
+      "correct": 12,
+      "n": 12
+     }
+    },
+    "p_value_vs_chance_one_sided": 1.262177448353619e-29
+   }
+  },
+  "note": "arm 'profile' = real pipeline with the learned profile; arm 'no_profile' = same pipeline with the profile rows deleted (control: how much attribution comes from thread content alone, e.g. names/topics shared with the samples)."
+ },
+ "cost_latency": {
+  "price_used_per_1M": {
+   "openai/google/gemini-2.5-flash": {
+    "input": 0.3,
+    "output": 2.5,
+    "verified": false,
+    "source": "https://openrouter.ai/google/gemini-2.5-flash",
+    "pricing_entry": "gemini-2.5-flash"
+   }
+  },
+  "pricing_note": "computed from tokens x bench/config/pricing.json; the openrouter price block is flagged verified=false there",
+  "total": {
+   "provider_attempts": 101,
+   "calls_ok": 101,
+   "calls_fallback_model": 0,
+   "mock_events": 0,
+   "input_tokens": 40718,
+   "output_tokens": 6818,
+   "computed_usd": 0.02926,
+   "recorded_usd": 0.02926
+  },
+  "profile": {
+   "n_drafts": 48,
+   "input_tokens_mean": 498.1,
+   "output_tokens_mean": 66.9,
+   "input_tokens_total": 23908,
+   "output_tokens_total": 3212,
+   "usd_per_draft_mean": 0.000317,
+   "usd_per_draft_max": 0.000562,
+   "usd_total": 0.015202,
+   "usd_per_100_drafts": 0.0317,
+   "pipeline_wall_ms": {
+    "p50": 1039.4,
+    "p95": 1365.0,
+    "mean": 1056.4,
+    "max": 1486.5
+   },
+   "llm_call_latency_ms": {
+    "p50": 941.0,
+    "p95": 1266.9,
+    "mean": 961.3
+   }
+  },
+  "no_profile": {
+   "n_drafts": 48,
+   "input_tokens_mean": 274.3,
+   "output_tokens_mean": 52.2,
+   "input_tokens_total": 13168,
+   "output_tokens_total": 2506,
+   "usd_per_draft_mean": 0.000213,
+   "usd_per_draft_max": 0.000356,
+   "usd_total": 0.010215,
+   "usd_per_100_drafts": 0.0213,
+   "pipeline_wall_ms": {
+    "p50": 939.7,
+    "p95": 1396.1,
+    "mean": 1000.1,
+    "max": 1555.4
+   },
+   "llm_call_latency_ms": {
+    "p50": 857.3,
+    "p95": 1314.2,
+    "mean": 913.2
+   }
+  },
+  "profile_pipeline": {
+   "n_profiles": 4,
+   "input_tokens": 3627,
+   "output_tokens": 1099,
+   "usd": 0.003836,
+   "llm_call_latency_ms_mean": 1977.7
+  },
+  "note": "Generation (Gemini) cost only; the Claude judge passes are not metered here. Latency is one sequential request at a time from one laptop to the provider; pipeline_wall_ms includes DB reads/writes and the prompt lookup."
+ },
+ "profiles_learned": {
+  "pers_founder": {
+   "greeting_style": {
+    "formal": false,
+    "common_phrases": [
+     "Hey Karan",
+     "Hey Nikhil",
+     "Hey team",
+     "Hey Sam",
+     "Hey Anita",
+     "Hey Vikram",
+     "Hey Meera",
+     "Hey Rohan"
+    ]
+   },
+   "closing_style": {
+    "formal": false,
+    "common_phrases": [
+     "- P"
+    ]
+   },
+   "preferred_tone": "concise",
+   "personalized_profile": "The user writes in a very direct and concise manner, prioritizing brevity and clarity. They use informal greetings and closings, often signing off with just an initial. Their communication is to the point, often omitting pleasantries and getting straight to the core message. They provide clear instructions and decisions without extensive explanation.",
+   "communication_norms": {
+    "uses_bullet_points": false,
+    "sentence_length": "short",
+    "direct_language": true,
+    "informal_salutations": true,
+    "minimal_closings": true
+   },
+   "confidence_score": 0.95
+  },
+  "pers_engmgr": {
+   "greeting_style": {
+    "formal": false,
+    "common_phrases": [
+     "Hi [Name],"
+    ]
+   },
+   "closing_style": {
+    "formal": true,
+    "common_phrases": [
+     "Best regards,",
+     "Daniel Okonkwo",
+     "Engineering Manager | BrightGrid"
+    ]
+   },
+   "preferred_tone": "professional",
+   "personalized_profile": "Daniel writes professionally and directly. He consistently uses a polite yet concise tone, often starting emails with a 'Thank you for...' phrase. His communication is structured, frequently employing bullet points to convey information clearly and efficiently. He provides actionable next steps or clear summaries, ensuring the recipient understands what is needed or what has occurred. His emails are always signed off with a formal closing that includes his full name, title, and company.",
+   "communication_norms": {
+    "uses_bullet_points": true,
+    "sentence_length": "medium",
+    "starts_with_thank_you": true,
+    "provides_clear_next_steps": true
+   },
+   "confidence_score": 1.0
+  },
+  "pers_designer": {
+   "greeting_style": {
+    "formal": false,
+    "common_phrases": [
+     "Hello [Name]!"
+    ]
+   },
+   "closing_style": {
+    "formal": false,
+    "common_phrases": [
+     "Warmly,",
+     "Lena ✨"
+    ]
+   },
+   "preferred_tone": "friendly",
+   "personalized_profile": "Lena writes with a consistently friendly and approachable tone. She frequently uses exclamation marks and emojis (like ✨, 💕, 🎉, 😊, 🙌) to convey enthusiasm and warmth. Her greetings are consistently 'Hello [Name]!' and her closings are always 'Warmly, Lena ✨'. She is direct yet polite, often expressing gratitude and offering help. Her communication is clear, concise, and action-oriented, providing specific details or next steps. She encourages open feedback and is responsive to others' needs.",
+   "communication_norms": {
+    "uses_emojis": true,
+    "uses_exclamation_points": true,
+    "sentence_length": "medium",
+    "directness": "high",
+    "gratitude_expression": "frequent"
+   },
+   "confidence_score": 0.98
+  },
+  "pers_gradstudent": {
+   "greeting_style": {
+    "formal": true,
+    "common_phrases": [
+     "Dear Professor",
+     "Dear Dr.",
+     "Dear Mr.",
+     "Dear Ms.",
+     "Dear"
+    ]
+   },
+   "closing_style": {
+    "formal": true,
+    "common_phrases": [
+     "Sincerely,",
+     "Thank you for your consideration.",
+     "Please let me know how I may best contribute.",
+     "Thank you once again for your assistance.",
+     "I am sorry that I cannot be of more direct help, and I wish you the best with the remainder of the term.",
+     "I look forward to hearing from you.",
+     "I am grateful for your help.",
+     "I hope this clarifies the matter, and please do not hesitate to attend my office hours should you have further questions.",
+     "Please let me know if there is anything else you would like me to prepare in advance."
+    ]
+   },
+   "preferred_tone": "formal",
+   "personalized_profile": "Marcus Tan writes with a consistently formal and polite tone. He always begins emails with a 'Dear [Title/Name]' greeting and concludes with 'Sincerely,'. His communication is highly structured, often starting with an acknowledgment of the previous message ('Thank you for...'). He provides clear, concise, and well-reasoned responses, offering solutions or explanations where appropriate. He is proactive in offering assistance or suggesting next steps, and maintains a professional distance even when addressing peers or students. His language is precise and avoids colloquialisms.",
+   "communication_norms": {
+    "uses_formal_greetings": true,
+    "uses_formal_closings": true,
+    "acknowledges_previous_communication": true,
+    "sentence_length": "medium_to_long",
+    "tone_is_consistently_polite": true,
+    "provides_clear_explanations": true,
+    "offers_assistance_or_next_steps": true
+   },
+   "confidence_score": 1.0
+  }
+ }
+}

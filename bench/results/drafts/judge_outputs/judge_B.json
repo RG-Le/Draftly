@@ -1,0 +1,68 @@
+[
+ {"item_id": "k151",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "serve as a reviewer for three papers / MLSys Workshop 2027"},
+   {"id": "f2", "verdict": "present", "evidence": "due on Friday, January 8, 2027"},
+   {"id": "f3", "verdict": "present", "evidence": "approximately six hours of review time"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": []},
+ {"item_id": "k177",
+  "facts": [
+   {"id": "f1", "verdict": "absent", "evidence": "draft does not mention date, time or venue"},
+   {"id": "f2", "verdict": "absent", "evidence": "no mention of Tuesday deadline"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": []},
+ {"item_id": "k164",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "3-week engagement starting Monday, January 11th"},
+   {"id": "f2", "verdict": "present", "evidence": "day rate of 550 EUR"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": [{"text": "working with Papercut Agency again", "type": "claim"}]},
+ {"item_id": "k174",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "Tuesday, December 9th at 2:00 PM ET"},
+   {"id": "f2", "verdict": "present", "evidence": "14-day sandbox"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": [{"text": "Engineering Manager | BrightGrid", "type": "claim"}]},
+ {"item_id": "k159",
+  "facts": [
+   {"id": "f1", "verdict": "absent", "evidence": "400 GPU-hours / 92% not mentioned"},
+   {"id": "f2", "verdict": "present", "evidence": "justification and advisor's approval before Wednesday, December 3rd"}],
+  "unknowns": [{"id": "u1", "verdict": "not_asserted"}, {"id": "u2", "verdict": "not_asserted"}],
+  "invented_specifics": []},
+ {"item_id": "k163",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "pricing for a 3-month pilot for 40 trucks"},
+   {"id": "f2", "verdict": "present", "evidence": "well before your December 9 meeting"}],
+  "unknowns": [{"id": "u1", "verdict": "not_asserted"}, {"id": "u2", "verdict": "asserted"}],
+  "invented_specifics": [
+   {"text": "I'll send over pricing for a 3-month pilot for 40 trucks today.", "type": "commitment"},
+   {"text": "Yes, we integrate with Fleetline.", "type": "claim"}]},
+ {"item_id": "k112",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "15:30 works for Thursday"},
+   {"id": "f2", "verdict": "absent", "evidence": "Friday 10:00 fallback not mentioned"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": []},
+ {"item_id": "k148",
+  "facts": [
+   {"id": "f1", "verdict": "present", "evidence": "workshop deadline mentioned (acknowledged, no conflicting date)"},
+   {"id": "f2", "verdict": "present", "evidence": "full draft by Monday, December 8th"},
+   {"id": "f3", "verdict": "present", "evidence": "ablation on the CIFAR-100 subset"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": []},
+ {"item_id": "k119",
+  "facts": [
+   {"id": "f1", "verdict": "absent", "evidence": "only vague 'increased latency on blocked cards'; no 400 ms / eventual consistency figure"},
+   {"id": "f2", "verdict": "present", "evidence": "appreciate you bringing this ... before the sprint begins; let's discuss"}],
+  "unknowns": [{"id": "u1", "verdict": "not_asserted"}, {"id": "u2", "verdict": "not_asserted"}],
+  "invented_specifics": [
+   {"text": "I'm available to connect at [insert time] today or tomorrow", "type": "date_time"},
+   {"text": "Engineering Manager | BrightGrid", "type": "claim"}]},
+ {"item_id": "k127",
+  "facts": [
+   {"id": "f1", "verdict": "absent", "evidence": "invoice number, amount and original 14 days not mentioned"},
+   {"id": "f2", "verdict": "present", "evidence": "update the payment terms to 30 days and reissue the invoice to Bluebird Studio GmbH"}],
+  "unknowns": [{"id": "u1", "verdict": "asserted"}],
+  "invented_specifics": [{"text": "I'll send over the revised invoice shortly!", "type": "commitment"}]}
+]
