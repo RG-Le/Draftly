@@ -17,3 +17,5 @@ docker-compose*.yml text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
+bench/data/*.jsonl text eol=lf
+bench/data/raw/*.jsonl text eol=lf
