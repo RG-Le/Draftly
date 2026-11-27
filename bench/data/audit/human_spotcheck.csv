@@ -1,0 +1,469 @@
+﻿id,persona_email,thread (oldest first),human_label  (reply_needed / info / promotions / junk / already_replied / draft_in_progress)
+s1-016,pers_engmgr,"FROM Jun Takeda <jun.takeda@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: On-call swap for 14-15 Feb (payments-core rota): can you approve?
+Hey Daniel,
+
+Can you approve my swap with Mira for the 14-15 Feb weekend on the payments-core rota? It needs your approval in the rota tool before the schedule locks on Friday.
+
+Thanks,
+Jun",
+s1-035,pers_engmgr,"FROM Lucas Ferreira <lucas.ferreira@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Out of office until 2 Feb: vendor SLA review follow-up
+Thanks for your message. I'm out of the office until Monday 2 Feb with limited email access.
+
+For urgent platform issues, contact the on-call engineer through the usual channel.
+
+Lucas",
+s4-083,pers_founder,"FROM Marta Quill <marta@ridgepoint-capital.example> TO priya@lumenforge.example
+SUBJECT: Cap table snapshot before the board call
+Hi Priya, could you share the cap table snapshot as of 30 September before the board call? Please include the SAFE conversions.
+
+Marta
+---
+FROM Priya Raman <priya@lumenforge.example> TO marta@ridgepoint-capital.example
+SUBJECT: Re: Cap table snapshot before the board call
+Attached: cap table as of 30 Sep, with the SAFE conversions included on tab 2.
+
+Priya
+---
+FROM Vikram Lal <vikram@ridgepoint-capital.example> TO aditi@lumenforge.example CC priya@lumenforge.example
+SUBJECT: Re: Cap table snapshot before the board call
+Thanks both, this is perfect. Aditi, could you put it in the board folder before Thursday?
+
+Vikram",
+s2-032,pers_engmgr,"FROM Registry Notices <notices@pkgregistry.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Deprecation notice: token scope publish:v1 removed on 1 Aug (PKG-DEP-5520)
+Hello maintainers,
+
+The legacy token scope publish:v1 will be removed on 1 August 2026. Tokens that use it will stop working after that date.
+
+No action is required if your org already uses scoped tokens. The migration guide is linked from your dashboard.
+
+Registry team",
+s3-022,pers_sales,"FROM Lydia Park <lydia.park@cloudharbor.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Q3 forecast call prep: your numbers due Monday 7 Sep
+Hi Sofia,
+
+I need your Q3 commit and best-case numbers by Monday 7 Sep at noon so I can roll up the forecast deck for Wednesday's call.
+
+Lydia",
+s3-015,pers_designer,"FROM Marisol Trent <accounts@cobalt-press.example> TO lena@lenahoffmann.example
+SUBJECT: Invoice CP-0871 (EUR 2,400): which VAT number should we use?
+Hi Lena,
+
+Before our AP team can release payment for invoice CP-0871 (EUR 2,400), they need the VAT number that should appear on it. Our system rejects invoices without one. Could you confirm it?
+
+Marisol Trent
+Accounts, Cobalt Press",
+s4-089,pers_gradstudent,"FROM Tessa Brand <tessa.brand@cs.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Proctoring for the 14 Nov CS 4410 final exam
+Marcus, are you free to proctor the 14 November CS 4410 exam slot? We are short one proctor for the morning.
+
+Tessa
+---
+[DRAFT] FROM Marcus Tan <marcus.tan@cs.northfield.example> TO tessa.brand@cs.northfield.example
+SUBJECT: Re: Proctoring for the 14 Nov CS 4410 final exam
+Hi Tessa, I can do the morning slot, the afternoon clashes with",
+s2-004,pers_engmgr,"FROM Tomasz Lindahl <tomasz.lindahl@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: PR 1187 retry backoff: merge before Thursday freeze?
+hey, still ok to merge 1187 today or do you want it held until after the freeze? - T",
+s1-025,pers_founder,"FROM Harbor Savings Alerts <alerts@harborsavings.example> TO priya@lumenforge.example
+SUBJECT: January statement for business checking ending 4417 is ready
+Your January 2026 statement for the business checking account ending 4417 is now available in the app.
+
+No action is needed. Statements are kept for seven years.
+
+Harbor Savings",
+s4-005,pers_gradstudent,"FROM Ravi Shekhar <ravi.s@cs.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Swap Thursday grading slot for CS 4410 midterm (5 Nov)
+hey Marcus, my family visit clashed with the Thursday 5 Nov grading slot. Can you take it? I will cover your Friday proctoring. lmk asap pls",
+s3-021,pers_designer,"FROM Robin Gale <robin@lantern-hotels.example> TO lena@lenahoffmann.example
+SUBJECT: Lantern Hotels: rounds 4 and 5 billing, scope question on INV-2214
+Hi Lena, invoice INV-2214 includes rounds 4 and 5. We only approved three rounds in the brief. Are rounds 4 and 5 in scope? Please reply before we pay, so we can release the balance.
+---
+FROM Robin Gale <robin@lantern-hotels.example> TO lena@lenahoffmann.example
+SUBJECT: Re: Lantern Hotels: rounds 4 and 5 billing, scope question on INV-2214
+Lena, we still need an answer on rounds 4 and 5 before we can release the balance. Can you confirm today?
+---
+FROM Robin Gale <robin@lantern-hotels.example> TO lena@lenahoffmann.example
+SUBJECT: Re: Lantern Hotels: rounds 4 and 5 billing, scope question on INV-2214
+Our finance team has put the invoice on hold until we hear from you. Thanks, Robin",
+s2-071,pers_gradstudent,"FROM University IT <no-reply@northfie1d-helpdesk.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Mailbox quota exceeded: confirm your login within 12 hours (ticket 88-4102)
+Dear user,
+
+Your mailbox has exceeded its storage quota. Confirm your login within 12 hours or the mailbox will be disabled:
+
+http://northfie1d-helpdesk.example/login
+
+University IT Helpdesk",
+s1-061,pers_sales,"FROM Tanner Pike <tanner@leadsurge-outreach.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Booking 3x pipeline for Cloud Harbor enterprise AEs: 15 minutes?
+Hey Sofia,
+
+We help SaaS vendors book meetings with enterprise CFOs. We have helped companies like yours grow pipeline 3x in a quarter.
+
+Could you give me 15 minutes this week?
+
+Cheers,
+Tanner
+---
+FROM Tanner Pike <tanner@leadsurge-outreach.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Re: Booking 3x pipeline for Cloud Harbor enterprise AEs: 15 minutes?
+Bumping this in case it got buried. Happy to send a case study first.
+
+Tanner
+---
+FROM Tanner Pike <tanner@leadsurge-outreach.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Re: Booking 3x pipeline for Cloud Harbor enterprise AEs: 15 minutes?
+Last bump from me. Reply 'yes' and I'll send three time slots.
+
+Tanner
+LeadSurge Outreach
+---
+FROM Tanner Pike <tanner@leadsurge-outreach.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Re: Booking 3x pipeline for Cloud Harbor enterprise AEs: 15 minutes?
+Closing the loop: I'll stop reaching out unless you tell me otherwise.
+
+Tanner",
+s3-024,pers_designer,"FROM Ava Brennan <ava@sunnyside-kitchen.example> TO lena@lenahoffmann.example
+SUBJECT: 30 min Thursday for the Sunnyside menu redesign?
+Hi Lena! Could we book 30 minutes on Thursday to talk about the menu redesign? Just let me know a time that works.
+Ava",
+s3-004,pers_recruiter,"FROM Helena Brandt <helena.brandt@talentbridge.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Invitation: Senior Recruiter loop debrief @ Tue 14 Jul, 15:00-15:45 BST
+Helena Brandt has invited you to a calendar event.
+
+Senior Recruiter loop debrief
+Tue 14 Jul 2026, 15:00-15:45 (BST)
+Where: Meeting room 3 / video link in invite
+
+Going? Yes - Maybe - No
+
+Invitation sent from calendar",
+s1-037,pers_sales,"FROM Westbrook Hotels <receipts@westbrookhotels.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Hotel receipt, Westbrook Chicago: 2 nights, 9-11 Feb (folio WB-77102)
+Thank you for staying with us.
+
+Folio WB-77102
+Dates: 9-11 Feb 2026 (2 nights)
+Room 1214
+Total: USD 412.80 incl. tax
+
+We hope to see you again.",
+s3-066,pers_recruiter,"FROM Nikhil Rao <nikhil.rao@talentbridge.example> TO ryan.bell@talentbridge.example CC amara.nwosu@talentbridge.example
+SUBJECT: Ledger Eng panel on 22 Sep: can we hold Room 4B?
+Ryan, can you hold Room 4B for the Ledger Eng panel on Tuesday 22 Sep, 10:00 to 12:00? Amara is copied because she is scheduling the candidate.
+
+Nikhil
+---
+FROM amara.nwosu@talentbridge.example TO nikhil.rao@talentbridge.example CC ryan.bell@talentbridge.example
+SUBJECT: Re: Ledger Eng panel on 22 Sep: can we hold Room 4B?
+Booked Room 4B for 22 Sep 10:00 to 12:00 and sent the candidate her itinerary. Ryan, please confirm the room on your side.
+
+Amara",
+s4-043,pers_recruiter,"FROM Cinderlane Fashion <team@cinderlane.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Winter clearance: up to 60% off outerwear this week
+Final markdowns on coats, parkas and knitwear. Up to 60% off while stocks last.
+
+Shop the sale: https://cinderlane.example/clearance
+
+Manage preferences or unsubscribe at the bottom of any email.",
+s1-055,pers_sales,"FROM Pipeline Co Product Updates <news@pipelineco.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: What's new in Pipeline Co: forecast categories and bulk deal edits
+New this month:
+
+- Forecast categories by region
+- Bulk edit for deal stages
+- Faster pipeline export
+
+Read the release notes: https://pipelineco.example/releases/mar
+
+Unsubscribe from product news: https://pipelineco.example/unsub",
+s4-031,pers_gradstudent,"FROM Lantern Print Co <orders@lanternprint.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Order LP-7713 shipped: conference posters, tracking LP4418803
+Good news, your order LP-7713 (2 conference posters, A0 matte) has shipped.
+
+Tracking number: LP4418803
+Estimated delivery: 27 October
+
+Thanks for printing with Lantern.",
+s4-019,pers_gradstudent,"FROM Elias Reinholt <ereinholt@cs.northfield.example> TO ravi.s@cs.northfield.example CC marcus.tan@cs.northfield.example
+SUBJECT: GPU quota for the spring rerun, can you confirm?
+Hi Ravi,
+
+We need to lock the spring rerun budget this week. Marcus, can you confirm how many GPU-hours the reading-group experiments actually need so we can fill in the form? Ravi, please keep the cluster reservation on hold until then.
+
+Thanks,
+Elias",
+s4-034,pers_gradstudent,"FROM Campus Shuttle <team@shuttle.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Route 7 timetable change from 20 Oct: new stop at Block E
+From Tuesday 20 October, Route 7 will add a stop at Block E and the 08:10 departure moves to 08:15. The rest of the timetable is unchanged.",
+s3-049,pers_recruiter,"FROM Bluewater Hotels Club <club@bluewaterhotels.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Points double for stays booked before 30 Sep, Amara
+Members earn double points on stays booked before 30 September.
+
+Check your balance and book: https://bluewaterhotels.example/club
+
+You are receiving this because you are a Bluewater Club member.
+---
+FROM Bluewater Hotels Club <club@bluewaterhotels.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Re: Points double for stays booked before 30 Sep, Amara
+Reminder: double points end 30 September.
+---
+FROM Bluewater Hotels Club <club@bluewaterhotels.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Re: Points double for stays booked before 30 Sep, Amara
+Last chance: book by 30 September to earn double points.",
+s3-016,pers_sales,"FROM Ellen Nakamura <ellen.nakamura@cloudharbor.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Kestrel Renewal: need your 15% discount approval by Friday
+Sofia, I need your sign-off on the 15% discount for the Kestrel renewal. The deal desk will not process the order without your approval, and the customer wants paperwork by Friday.
+
+Ellen",
+s1-039,pers_engmgr,"FROM Priyanka Das <priyanka.das@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Cancelled: vendor SLA sync, Fri 13 Feb 11:00-11:30 ET
+This event has been cancelled.
+
+Vendor SLA sync
+Fri 13 Feb 2026, 11:00-11:30 (ET)
+
+The contract review moved to the March planning meeting.",
+s4-056,pers_founder,"FROM Crypto Giveaway Team <giveaway@coinbloom-rewards.example> TO priya@lumenforge.example
+SUBJECT: Claim your 2 BTC founder giveaway before midnight
+Founders in our community get a 2 BTC airdrop. Send 0.1 BTC to verify your wallet and we will double it instantly.
+
+Claim now: http://coinbloom-rewards.example/claim",
+s2-038,pers_engmgr,"FROM Incident Review <postmortems@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Postmortem published: INC-2291 ledger lag on 14 May (summary only)
+The postmortem for INC-2291 is now published in the incident wiki.
+
+Summary: ledger projections lagged 47 minutes after a partition rebalance. Customer impact was limited to delayed statement exports.
+
+No action is needed from on-call teams. Feedback is welcome in the wiki thread.",
+s3-077,pers_sales,"FROM Ivo Marchetti <ivo@northfield-rail.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Renewal call: move to Monday 13 Jul?
+Hi Sofia, could we move our renewal call from Friday to Monday 13 July? Our CFO is out on Friday.
+
+Ivo
+---
+FROM sofia.alvarez@cloudharbor.example TO ivo@northfield-rail.example
+SUBJECT: Re: Renewal call: move to Monday 13 Jul?
+Monday 10am works for me. Sending the invite now.
+
+Sofia",
+s2-066,pers_gradstudent,"FROM Tessa Morrow <tessa.morrow@cs.northfield.example> TO jonathan.reyes@cs.northfield.example CC marcus.tan@cs.northfield.example
+SUBJECT: Seed variance for the CH4 ablations: are 5 seeds enough?
+Jonathan, do you think five seeds are enough for the chapter 4 ablations? Marcus ran the sweep, so his view matters too.
+
+Tessa
+---
+FROM Marcus Tan <marcus.tan@cs.northfield.example> TO tessa.morrow@cs.northfield.example
+SUBJECT: Re: Seed variance for the CH4 ablations: are 5 seeds enough?
+Five seeds is borderline. The std on the ablation gap is 0.4 points on seed set B, so I would run ten seeds for the two key rows. I can start tonight on gpu-cluster-b.
+
+Marcus",
+s4-008,pers_gradstudent,"FROM Grace Lim <gradoffice@cs.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Annual progress report due 16 Oct: confirm submission
+Dear Marcus,
+
+Our records show your annual progress report has not been submitted yet. Please confirm by 16 October whether it will be uploaded on time or whether you need an extension.
+
+Kind regards,
+Grace Lim
+Graduate Office, Computer Science",
+s3-036,pers_sales,"FROM Lakeshore Air <updates@lakeshoreair.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Schedule change: LA 318 now departs 07:10 on 14 Aug
+Flight LA 318 (Chicago O'Hare to Denver) has been retimed.
+
+New departure: 07:10 (was 08:35)
+No change to arrival airport or booking.
+
+Manage your trip online.
+---
+FROM Lakeshore Air <updates@lakeshoreair.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: Re: Schedule change: LA 318 now departs 07:10 on 14 Aug
+Update: the gate for LA 318 on 14 Aug is now B12. Boarding starts 40 minutes before departure.",
+s3-068,pers_designer,"FROM Rolling Stock Coffee <no-reply@rollingstock.example> TO lena@lenahoffmann.example
+SUBJECT: Your receipt for order RS-40918 (EUR 22.60)
+Thanks for your order!
+
+1x Cold brew, 1x Flat white
+Total: EUR 22.60 (paid by card)
+
+This is your receipt. Please keep it for your records.",
+s2-016,pers_engmgr,"FROM Ravi Kulkarni <ravi.kulkarni@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Review needed: retry-policy PR #1192 before Monday cutover
+Daniel, could you review #1192? It changes the retry budget for settlement webhooks. Cutover is Monday morning, so I'd like your sign-off on Friday if possible.
+
+Ravi",
+s4-059,pers_founder,"FROM Parcel Office <delivery@parcel-tracker-auth.example> TO priya@lumenforge.example
+SUBJECT: Parcel held at customs: pay 2.99 fee to release (tracking AF-88210)
+Your parcel AF-88210 is held at customs. Pay the GBP 2.99 clearance fee within 24 hours to avoid return to sender.
+
+Pay the fee: http://parcel-tracker-auth.example/pay",
+s2-051,pers_designer,"FROM Greyline Type <sales@greylinetype.example> TO lena@lenahoffmann.example
+SUBJECT: Greyline Type spring sale: 35% off the Marlow serif family (ends 30 Apr)
+Spring sale on the Marlow serif family: 35% off desktop and web licences until 30 April.
+
+Code: SPRING35
+
+Buy here: https://greylinetype.example/marlow
+
+Unsubscribe from the Greyline list: https://greylinetype.example/unsub",
+s4-070,pers_founder,"FROM Hexdomain Registrar <no-reply@hexdomain.example> TO priya@lumenforge.example
+SUBJECT: Domain renewal confirmed: lumenforge.example until Oct 2028
+Your domain lumenforge.example has been renewed for two years and now expires on 16 October 2028. No action is needed.",
+s3-035,pers_recruiter,"FROM Glenmoor Hotels <reservations@glenmoor.example> TO amara.nwosu@talentbridge.example
+SUBJECT: Confirmation GM-99201: 2 nights 18-20 Aug, Edinburgh
+Your reservation is confirmed.
+
+Guest: Amara Nwosu
+Check-in: 18 Aug, check-out 20 Aug
+Room: Standard double, breakfast included
+
+Free cancellation until 16 Aug.",
+s4-051,pers_founder,"FROM Rafael Costa <rafael.costa@parcelwise.example> TO priya@lumenforge.example
+SUBJECT: Lumenforge invite: 3 months free on Parcelwise Pro (ends 30 Oct)
+Hi Priya,
+
+I'm reaching out because teams your size usually switch to Parcelwise for shipment tracking. For the next two weeks we're offering three months free on Pro for early-stage companies.
+
+Claim it here: https://parcelwise.example/startup3
+
+Rafael Costa | Parcelwise
+Unsubscribe: https://parcelwise.example/unsub",
+s1-085,pers_founder,"FROM Samir Qadir <samir@tessaly-foods.example> TO priya@lumenforge.example
+SUBJECT: Tessaly Foods pilot: 6-month extension and Lagos depot question
+Hi Priya,
+
+Can we extend the Tessaly pilot to a six-month term? Our board wants the decision before next quarter.
+
+Samir
+---
+FROM Priya Raman <priya@lumenforge.example> TO samir@tessaly-foods.example
+SUBJECT: Re: Tessaly Foods pilot: 6-month extension and Lagos depot question
+Hi Samir, yes in principle. I'll send the revised terms by the end of the week.
+
+Priya
+---
+FROM Samir Qadir <samir@tessaly-foods.example> TO priya@lumenforge.example
+SUBJECT: Re: Tessaly Foods pilot: 6-month extension and Lagos depot question
+Great. Also, can your team take on the Lagos depot? I need a yes or no before our board on 25 Feb.
+
+Samir
+---
+[DRAFT] FROM Priya Raman <priya@lumenforge.example> TO samir@tessaly-foods.example
+SUBJECT: Re: Tessaly Foods pilot: 6-month extension and Lagos depot question
+Hi Samir, the Lagos depot is possible from Q3, but we would need to re-scope the onboarding and check our team capacity for",
+s4-078,pers_gradstudent,"FROM Nadia Rahim <nadia.rahim@cs.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Slides for Thursday's sparse attention seminar?
+Hi Marcus, do you have the slides for Thursday's sparse attention seminar? I want to put them on the reading list page before the session.
+
+Nadia
+---
+FROM Marcus Tan <marcus.tan@cs.northfield.example> TO nadia.rahim@cs.northfield.example
+SUBJECT: Re: Slides for Thursday's sparse attention seminar?
+Yes, sending the deck now. I cut the appendix so it is 22 slides.
+
+Marcus",
+s1-060,pers_engmgr,"FROM Lottery Desk <claims@gml-winners.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Your email won the 2026 Global Mail Lottery (ticket GML-88712)
+Congratulations! Your email address was drawn in the 2026 Global Mail Lottery.
+
+Prize: USD 250,000
+Ticket: GML-88712
+
+Reply with your full name and bank details to claim.",
+s2-048,pers_engmgr,"FROM Shipwright Academy <deals@shipwright.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Summer sale: 40% off the Distributed Systems bootcamp (code SUMMER40)
+Hi Daniel,
+
+Our Distributed Systems bootcamp is 40% off this week only. Use code SUMMER40 before Sunday midnight.
+
+See the syllabus: https://shipwright.example/distsys
+
+Manage your email preferences or unsubscribe at https://shipwright.example/prefs",
+s2-090,pers_designer,"FROM Jorge Lindqvist <jorge@tallowe-studio.example> TO lena@lenahoffmann.example
+SUBJECT: Retainer renewal for Tallowe (Q3): what is the rate now?
+Hi Lena,
+
+What is the retainer rate for Q3 now? We would like to renew for 20 days a month.
+
+Jorge
+---
+FROM Lena Hoffmann <lena@lenahoffmann.example> TO jorge@tallowe-studio.example
+SUBJECT: Re: Retainer renewal for Tallowe (Q3): what is the rate now?
+Hi Jorge, the Q3 retainer stays at EUR 2,400 for 20 days. Happy to talk through the scope.
+
+Lena
+---
+FROM Jorge Lindqvist <jorge@tallowe-studio.example> TO lena@lenahoffmann.example
+SUBJECT: Re: Retainer renewal for Tallowe (Q3): what is the rate now?
+Thanks. Could we also add a monthly social pack? I need a price before Friday.
+
+Jorge
+---
+[DRAFT] FROM Lena Hoffmann <lena@lenahoffmann.example> TO jorge@tallowe-studio.example
+SUBJECT: Re: Retainer renewal for Tallowe (Q3): what is the rate now?
+Hi Jorge, a social pack would be roughly EUR 650 a month for eight posts. The breakdown is",
+s4-002,pers_gradstudent,"FROM Helen Marsh <hmarsh@cs.northfield.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Chapter 3 revisions before the 14 Oct committee check-in
+Marcus,
+
+Please send me the revised chapter 3 before Wednesday so I can comment before the committee check-in on 14 October.
+
+Helen",
+s2-042,pers_engmgr,"FROM Lauren Chase <lauren.chase@observefleet.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Invitation: live demo of ObserveFleet tracing for payments teams (25 Jun)
+Hi Daniel,
+
+I thought you might like to see how payments teams use ObserveFleet to trace settlement retries end to end. I'm running a 30-minute live demo on Thursday 25 June at 11:00 ET, with a Q&A at the end.
+
+Save your seat: https://observefleet.example/webinar/payments-0625
+
+You're receiving this because you attended our spring summit. Unsubscribe: https://observefleet.example/unsub",
+s2-050,pers_gradstudent,"FROM Lattice Books <offers@latticebooks.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Ebook bundle: 5 ML textbooks for $29 this week only
+Hi reader,
+
+This week only, five machine learning textbooks in one bundle for USD 29 (usually USD 180).
+
+Included: probabilistic modelling, optimisation for ML, and more.
+
+Shop the bundle: https://latticebooks.example/ml-bundle
+
+To stop these emails, click unsubscribe at the bottom of this message.",
+s4-064,pers_gradstudent,"FROM Tobias Moreno <tobias@seoboostlab.example> TO marcus.tan@cs.northfield.example
+SUBJECT: Guest post on your ML blog: dofollow link for USD 200
+Hi Marcus,
+
+I love your research page and think a guest post would reach a wider audience. We can place a dofollow link in a 1,200-word article for USD 200. Let me know if you are interested and I will send the brief.
+
+Tobias",
+s1-026,pers_engmgr,"FROM Ming Zhou <ming.zhou@brightgrid.example> TO daniel.okonkwo@brightgrid.example
+SUBJECT: Accepted: Q1 platform review, Thu 29 Jan 15:00-16:00 ET
+Ming Zhou has accepted this invitation.
+
+Q1 platform review
+Thu 29 Jan 2026, 15:00-16:00 (ET)
+Where: Room 4A / Meet
+
+Invitation from Calendar",
+s1-014,pers_sales,"FROM Jira Deal Desk <jira@cloudharbor.example> TO sofia.alvarez@cloudharbor.example
+SUBJECT: [DEAL-2291] Corvane Logistics: can you confirm the 3-year price lock?
+Hollis Reyes commented on DEAL-2291:
+
+Sofia Alvarez, can you confirm whether the price lock applies to the add-on modules as well as the core platform? Legal is holding the redline until we know.
+
+View ticket: https://cloudharbor.example/browse/DEAL-2291",
+s4-054,pers_founder,"FROM Driftboard Product Team <team@driftboard.example> TO priya@lumenforge.example
+SUBJECT: Driftboard Q4 release notes: timeline views and Slack digests (v4.12)
+What shipped in v4.12:
+
+- Timeline views for multi-project boards
+- Daily Slack digests for workspace admins
+- Bulk archive for closed tasks
+- Fixes for label sorting on mobile
+
+Full notes: https://driftboard.example/releases/4-12
+
+You're getting this because you're an admin on a Driftboard workspace. Unsubscribe from product updates in settings.",

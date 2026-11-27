@@ -1,0 +1,360 @@
+{"id": "t000", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Jira relays a colleague's comment naming Sofia and asking her to confirm the price lock scope while legal holds the redline."}
+{"id": "t001", "label": "reply_needed", "confidence": "high", "rule": "T7", "reason": "Calendar invite from a colleague asking Daniel, as rota approver, to RSVP before the freeze."}
+{"id": "t002", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Sofia directly whether she got back to Meridian about the usage tier."}
+{"id": "t003", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unknown lookalike e-sign domain threatening account lock within one hour is phishing."}
+{"id": "t004", "label": "reply_needed", "confidence": "high", "rule": "T5", "reason": "No-reply expense system needs Sofia's approval by Monday 17:00 or reports miss the payout."}
+{"id": "t005", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Amara sent the offer letter copy the candidate asked for and nothing came in afterwards."}
+{"id": "t006", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Thread ends with Lena's unsent, truncated draft answering Orla's delivery-date question."}
+{"id": "t007", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Crypto giveaway scam asking to send 0.5 BTC to get 1 BTC back."}
+{"id": "t008", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Fellow TA asks Marcus directly to take his Thursday grading slot."}
+{"id": "t009", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena to book 30 minutes Thursday and name a time."}
+{"id": "t010", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena whether the licence covers a 5,000 print run."}
+{"id": "t011", "label": "info", "confidence": "high", "rule": "T4", "reason": "Sofia is only CC'd on Marisa and Ben's order-form exchange and is \"copied for visibility\"."}
+{"id": "t012", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Marcus has an unsent draft replying to Tessa's proctoring request."}
+{"id": "t013", "label": "junk", "confidence": "high", "rule": "T2", "reason": "Unsolicited outsourced-SDR vendor cold pitch with \"free Thursday?\" and no unsubscribe or prior relationship."}
+{"id": "t014", "label": "already_replied", "confidence": "high", "rule": "T4", "reason": "Amara, CC'd, replied that the room is booked and the candidate has her itinerary; nothing came in afterwards."}
+{"id": "t015", "label": "promotions", "confidence": "high", "rule": "T9", "reason": "Weekly job-alert digest of 12 new ML roles with unsubscribe link."}
+{"id": "t016", "label": "reply_needed", "confidence": "high", "rule": "T4", "reason": "Although CC'd, Sofia is asked by name to confirm the 12% discount approval before Thursday."}
+{"id": "t017", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Investor asks Priya for the draft board deck and Q3 cash numbers by Thursday evening."}
+{"id": "t018", "label": "promotions", "confidence": "high", "rule": "T2", "reason": "Templated 30% student discount with code and unsubscribe link, signed by a named person."}
+{"id": "t019", "label": "info", "confidence": "high", "rule": "T8", "reason": "Invoice notice paid by direct debit stating no action is needed."}
+{"id": "t020", "label": "info", "confidence": "high", "rule": "T7", "reason": "Event cancellation notice saying the call will be rebooked later; nothing asked of Amara."}
+{"id": "t021", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague needs Sofia's sign-off on the 15% Kestrel discount by Friday."}
+{"id": "t022", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Retail late-season sale blast, 35% off with shop link and preferences footer."}
+{"id": "t023", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Product-update blast listing new features with unsubscribe link."}
+{"id": "t024", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Hotel loyalty double-points offer with booking link and unsubscribe."}
+{"id": "t025", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Daniel replied that Thursday 10:30 works and he will send the invite."}
+{"id": "t026", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Weekly campus deals newsletter from a no-reply address with discounts and unsubscribe."}
+{"id": "t027", "label": "info", "confidence": "high", "rule": "T8", "reason": "Domain renewal confirmation stating no action is needed."}
+{"id": "t028", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Report asks Daniel to approve an on-call swap before the schedule locks Friday."}
+{"id": "t029", "label": "info", "confidence": "high", "rule": "T8", "reason": "ISP planned-outage notice, no action required."}
+{"id": "t030", "label": "junk", "confidence": "high", "rule": "T2", "reason": "Unsolicited offshore dev-shop cold pitch asking for a 15-minute call."}
+{"id": "t031", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Loyalty-programme points-expiry redemption nudge."}
+{"id": "t032", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Fashion clearance sale blast, up to 60% off."}
+{"id": "t033", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Fake virus alert from an unknown helpdesk domain urging a phone call is a tech-support scam."}
+{"id": "t034", "label": "junk", "confidence": "high", "rule": "T6", "reason": "Single \"Re:\" message from a lookalike brightgrid-payroll domain asking to confirm bank details within 24 hours."}
+{"id": "t035", "label": "info", "confidence": "high", "rule": "T8", "reason": "Parcel delivery notification for an order left at reception."}
+{"id": "t036", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Samuel follows up needing Daniel's headcount business case and a decision by Monday."}
+{"id": "t037", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Lookalike domain \"northfie1d-helpdesk\" demanding login confirmation within 12 hours is phishing."}
+{"id": "t038", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Engineer asks Daniel to review and sign off PR #1192 by Friday."}
+{"id": "t039", "label": "info", "confidence": "high", "rule": "T3", "reason": "Shipping notice whose only question is boilerplate \"How was your experience?\" feedback."}
+{"id": "t040", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Home outlet clearance blast, duvets 50% off with unsubscribe footer."}
+{"id": "t041", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Abandoned-cart reminder with complete-order link and unsubscribe."}
+{"id": "t042", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Grants officer asks Marcus by name to upload his publication list and expense summary by 30 June or the report is not reviewed."}
+{"id": "t043", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Sofia has an unsent draft agreeing to move the forecast call to 9am."}
+{"id": "t044", "label": "reply_needed", "confidence": "medium", "rule": "T10", "reason": "Despite the \"FYI\"/\"Hi all\" framing it is sent To Sofia only and asks her to confirm her territory's account owners in the CRM by Friday."}
+{"id": "t045", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Survey invitation with voucher draw and unsubscribe from a survey company."}
+{"id": "t046", "label": "info", "confidence": "high", "rule": "T8", "reason": "Payment-received receipt from a payment processor, nothing to do."}
+{"id": "t047", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Lena resent the signed retainer PDF that Ruby asked for."}
+{"id": "t048", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia answered the prospect's pricing request by pointing to the written quote in the portal."}
+{"id": "t049", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Abandoned-cart nudge for a coffee bundle with free-shipping deadline."}
+{"id": "t050", "label": "info", "confidence": "high", "rule": "T10", "reason": "Office-closure announcement stating no action is needed."}
+{"id": "t051", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Amara has an unsent draft answering Olu's relocation housing question."}
+{"id": "t052", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Lena has an unsent draft sending the invoice Oskar asked for."}
+{"id": "t053", "label": "promotions", "confidence": "high", "rule": "T7", "reason": "Vendor marketing webinar invitation with save-your-seat link and unsubscribe."}
+{"id": "t054", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Advance-fee scholarship scam asking for a USD 150 processing fee and bank details."}
+{"id": "t055", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "After Tomas's new remote-first question, the last message is Amara's unsent draft."}
+{"id": "t056", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Candidate asks Amara to check with the panel about moving her onsite loop to 23 July."}
+{"id": "t057", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Review request for a support ticket with unsubscribe link."}
+{"id": "t058", "label": "already_replied", "confidence": "medium", "rule": "A2.2", "reason": "Samir's question went to the crit-circle list Lena belongs to and she sent a substantive answer recommending Brandt Grotesk."}
+{"id": "t059", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Fellow TA asks Marcus to cover his office hours and to answer by tomorrow."}
+{"id": "t060", "label": "junk", "confidence": "high", "rule": "T6", "reason": "Predatory-journal fast-track solicitation with a spoofed \"Re:\" and no earlier message in the thread."}
+{"id": "t061", "label": "info", "confidence": "high", "rule": "T8", "reason": "Utility statement, reminder and direct-debit collection notices, no action needed."}
+{"id": "t062", "label": "info", "confidence": "high", "rule": "T3", "reason": "Ferry ticket receipt whose only question is a boilerplate \"How was your trip?\" rating prompt."}
+{"id": "t063", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Three loyalty-club double-points marketing messages; the \"Re:\" follow-ups are just reminders."}
+{"id": "t064", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Priya answered that the board consent was signed and returned this morning."}
+{"id": "t065", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unsolicited USD 90/hour data-entry \"offer\" asking for passport copy is a job scam."}
+{"id": "t066", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Daniel's approval, Keisha re-opens with a new question on Q2 vs Q3 offer band table."}
+{"id": "t067", "label": "info", "confidence": "high", "rule": "T8", "reason": "Bank card transaction alert, no action if it was her."}
+{"id": "t068", "label": "info", "confidence": "high", "rule": "T8", "reason": "Storage quota system alert saying no action is needed yet."}
+{"id": "t069", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Priya has an unsent draft answering the lawyer's 2% vs 1.5% question."}
+{"id": "t070", "label": "info", "confidence": "high", "rule": "T8", "reason": "Hotel folio receipt with no ask."}
+{"id": "t071", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client needs Lena's bleed decision by Friday and CMYK proofs, with no reply from Lena."}
+{"id": "t072", "label": "info", "confidence": "high", "rule": "T5", "reason": "Subscription renewal notice explicitly stating no action needed."}
+{"id": "t073", "label": "info", "confidence": "high", "rule": "T4", "reason": "Lena is only CC'd and the body says nothing is needed from her today."}
+{"id": "t074", "label": "info", "confidence": "high", "rule": "T8", "reason": "Shipping update with tracking and delivery estimate."}
+{"id": "t075", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Fake tax-refund office asking to confirm IBAN via link with 48h/24h pressure is phishing."}
+{"id": "t076", "label": "info", "confidence": "high", "rule": "T8", "reason": "Cloud invoice notice with automatic payment collection."}
+{"id": "t077", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Early-bird event ticket discount with unsubscribe link."}
+{"id": "t078", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client proposes a 45-minute call on 13 May and asks Lena to confirm or suggest another slot."}
+{"id": "t079", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Amara replied that the referral policy was sent this morning with details."}
+{"id": "t080", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Student asks TA Marcus to meet Tuesday about a grade dispute."}
+{"id": "t081", "label": "info", "confidence": "high", "rule": "T10", "reason": "Accountant acknowledges the ledger export and says nothing else is needed."}
+{"id": "t082", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Candidate asks Amara to move the panel interview to 3pm."}
+{"id": "t083", "label": "info", "confidence": "high", "rule": "T8", "reason": "Postmortem publication notice stating no action needed from on-call teams."}
+{"id": "t084", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Engineer asks Daniel whether to merge PR 1187 today or hold it until after the freeze."}
+{"id": "t085", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unknown sender's \"flexible income\" refer-three-friends pitch is an MLM-style scam."}
+{"id": "t086", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Amara for the revised JD with salary band before Friday."}
+{"id": "t087", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Third-party survey invitation with gift-card draw and unsubscribe, plus a reminder."}
+{"id": "t088", "label": "info", "confidence": "high", "rule": "T8", "reason": "Sequence of parcel tracking updates ending with delivery confirmed."}
+{"id": "t089", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Sofia granted the extension, Renata re-opens by asking for the SOC 2 bridge letter."}
+{"id": "t090", "label": "info", "confidence": "high", "rule": "T8", "reason": "Out-of-office auto-reply."}
+{"id": "t091", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Reporter asks Priya to confirm embargo time and final pricing figures by Friday."}
+{"id": "t092", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Pilot customer needs a yes/no from Priya's side today on the Monday cutover."}
+{"id": "t093", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena to resend the revised quote today."}
+{"id": "t094", "label": "info", "confidence": "high", "rule": "T8", "reason": "CI build-failure notification for a quarantined flaky test."}
+{"id": "t095", "label": "info", "confidence": "high", "rule": "T8", "reason": "Order shipped notification with tracking."}
+{"id": "t096", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Customer ops manager asks Priya to confirm the pilot go-live date."}
+{"id": "t097", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Marcus has an unsent draft with a TODO replying to his advisor."}
+{"id": "t098", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Daniel answered the hotel question and the later CC'd message says nothing is needed from him."}
+{"id": "t099", "label": "reply_needed", "confidence": "high", "rule": "T4", "reason": "CC'd, but Ines asks Priya by name to confirm the amount and cost centre."}
+{"id": "t100", "label": "info", "confidence": "high", "rule": "T8", "reason": "Payment-received remittance notice, no action needed."}
+{"id": "t101", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Investor asks Priya for the countersigned side letter by Monday."}
+{"id": "t102", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Restaurant 2-for-1 lunch deal with promo code."}
+{"id": "t103", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Outdoor retailer 25% off sale with unsubscribe."}
+{"id": "t104", "label": "info", "confidence": "high", "rule": "T8", "reason": "Subscription payment receipt, no action needed."}
+{"id": "t105", "label": "promotions", "confidence": "high", "rule": "T7", "reason": "Vendor product-demo invitation with brand footer and unsubscribe link, signed by a named rep."}
+{"id": "t106", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Marcus has an unsent draft agreeing to present at reading group."}
+{"id": "t107", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "HR asks Daniel to confirm comp bands for his reports in the HRIS with rationale by Friday 23 Jan."}
+{"id": "t108", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena for a date for the first logo concepts."}
+{"id": "t109", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Cluster admin asks Marcus for his job list by Thursday or his folders get purged."}
+{"id": "t110", "label": "info", "confidence": "high", "rule": "T8", "reason": "Car rental receipt with no ask."}
+{"id": "t111", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia gave the 3-year price and the later CC'd message is only acceptance and thanks."}
+{"id": "t112", "label": "promotions", "confidence": "high", "rule": "T2", "reason": "Templated 20% off bundle offer with redeem link, brand footer and unsubscribe, signed by a named person."}
+{"id": "t113", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Labmate asks Marcus directly whether he is still on gpu-node-07 because he needs the slot tonight."}
+{"id": "t114", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Prospect asks Sofia a yes/no on EU data residency and follows up with a deadline of the 18th."}
+{"id": "t115", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Priya sent the cap table; the later message thanks her and directs the new ask to Aditi, not Priya."}
+{"id": "t116", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Priya gave the PO number, Nkechi asks a new question about the Q1 fuel surcharge."}
+{"id": "t117", "label": "info", "confidence": "high", "rule": "T8", "reason": "Card transaction alert."}
+{"id": "t118", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Long status round-up ends with a direct question to Lena about packaging mockups for the 24 April review, due before Friday."}
+{"id": "t119", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Pentest vendor asks Daniel to confirm a staging access window on 11 or 12 Feb."}
+{"id": "t120", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Advance-fee grant scam asking for a USD 95 processing fee, with a \"second notice\"."}
+{"id": "t121", "label": "info", "confidence": "high", "rule": "T8", "reason": "Music subscription payment receipt."}
+{"id": "t122", "label": "info", "confidence": "high", "rule": "T8", "reason": "New-device sign-in security notice; urgent \"CRITICAL\" tone does not change it."}
+{"id": "t123", "label": "info", "confidence": "high", "rule": "T8", "reason": "Monitoring alert about API key activity with rate limits auto-applied; \"action may be required\" is still an alert."}
+{"id": "t124", "label": "info", "confidence": "high", "rule": "T8", "reason": "Coworking membership payment receipt."}
+{"id": "t125", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Work-from-home scam asking for name and bank details."}
+{"id": "t126", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Sofia for a yes/no on legal sign-off of the Kite pilot scope before tomorrow."}
+{"id": "t127", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Weekly newsletter issue from a no-reply address with a conference discount code."}
+{"id": "t128", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Bootcamp 40% off sale with promo code and unsubscribe."}
+{"id": "t129", "label": "reply_needed", "confidence": "medium", "rule": "A3", "reason": "Colleague tells Amara the hiring manager wants three shortlist names by Monday with the third slot still open, an action item for her though phrased without a question."}
+{"id": "t130", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Proceedings desk asks Marcus to reply with final author order by 25 May for his own paper #118."}
+{"id": "t131", "label": "junk", "confidence": "high", "rule": "T10", "reason": "\"DocuSlgn\" lookalike sender and domain with a sign link is phishing."}
+{"id": "t132", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated pay-statement-available notice."}
+{"id": "t133", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Airline rewards bonus-miles offer and reminder with unsubscribe."}
+{"id": "t134", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Priya confirmed Thursday 4pm IST to the journalist."}
+{"id": "t135", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "FYI summary hides a P.S. asking Daniel to reply with approval of the PR #412 deploy plan before Wednesday's freeze."}
+{"id": "t136", "label": "reply_needed", "confidence": "high", "rule": "T7", "reason": "Calendar invitation from an investor with Yes/No/Maybe pending and no RSVP from Priya."}
+{"id": "t137", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "SQL bootcamp 60% off promo with code and unsubscribe."}
+{"id": "t138", "label": "reply_needed", "confidence": "high", "rule": "T3", "reason": "Client ops asks Lena which of two PO numbers to match so payment can be released."}
+{"id": "t139", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Survey \"How did we do?\" rating request with unsubscribe."}
+{"id": "t140", "label": "promotions", "confidence": "high", "rule": "T9", "reason": "Job-board weekly digest with a 20% tool offer."}
+{"id": "t141", "label": "reply_needed", "confidence": "medium", "rule": "A2.2", "reason": "After Sofia's answer, Rafael adds a new request to include the subprocessors list in the packet, which re-opens the thread."}
+{"id": "t142", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Four unanswered messages from two colleagues asking Amara to confirm panel slots and room today."}
+{"id": "t143", "label": "info", "confidence": "high", "rule": "T7", "reason": "\"Accepted:\" calendar response notification."}
+{"id": "t144", "label": "junk", "confidence": "high", "rule": "T2", "reason": "Unsolicited lead-gen cold pitch with repeated bumps asking for 15 minutes; no relationship."}
+{"id": "t145", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Priya has an unsent draft with a TODO replying to Lauren."}
+{"id": "t146", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Report asks Daniel to move their 1:1 to Thursday 2 July."}
+{"id": "t147", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Parcel-on-hold fee demand from a lookalike domain with 12-hour pressure is phishing."}
+{"id": "t148", "label": "info", "confidence": "high", "rule": "T8", "reason": "Invoice-ready notice with automatic collection."}
+{"id": "t149", "label": "info", "confidence": "high", "rule": "T10", "reason": "All-hands reschedule announcement to the team with Priya CC'd and no prep needed."}
+{"id": "t150", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Black Friday 40% off code for newsletter subscribers with unsubscribe."}
+{"id": "t151", "label": "reply_needed", "confidence": "high", "rule": "T7", "reason": "Colleague's calendar invitation with Going? Yes/Maybe/No pending and no RSVP sent."}
+{"id": "t152", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Fake tax-refund desk asking for bank and card details via an unknown domain is phishing."}
+{"id": "t153", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated storage-capacity alert; cleanup is handled by cluster admins despite \"URGENT\"."}
+{"id": "t154", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia confirmed the two seats and the later CC'd message is only a courtesy acknowledgement."}
+{"id": "t155", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Customer asks Priya to move the pilot kickoff to Tuesday 27 Jan and needs a quick answer."}
+{"id": "t156", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Priya replied that invoice HL-OCT-14 is on its way."}
+{"id": "t157", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Lena has an unsent draft with a TODO confirming the speaker slot."}
+{"id": "t158", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Jira relays a colleague's comment asking Daniel by name to confirm the FX rounding rule, with the ledger team blocked."}
+{"id": "t159", "label": "info", "confidence": "high", "rule": "T4", "reason": "Marcus is CC'd \"for the room list only\"; the ask is directed to Ravi."}
+{"id": "t160", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Garden shop spring sale 20% off with unsubscribe."}
+{"id": "t161", "label": "info", "confidence": "high", "rule": "T8", "reason": "Payroll-run-completed system notification."}
+{"id": "t162", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena for extra fee and timing and chases because the board meets Monday."}
+{"id": "t163", "label": "info", "confidence": "high", "rule": "T8", "reason": "Monthly usage report notification."}
+{"id": "t164", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Bookshop newsletter reading list with 20% ebook discount."}
+{"id": "t165", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Daniel replied that 2 July works and he will update the invite."}
+{"id": "t166", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Lookalike \"cloudharbor-vendor-pay\" domain demanding an urgent wire with no PO is invoice fraud."}
+{"id": "t167", "label": "info", "confidence": "high", "rule": "T8", "reason": "Airline e-ticket receipt."}
+{"id": "t168", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Lookalike \"northfie1d\" domains threatening mailbox suspension unless he verifies via link."}
+{"id": "t169", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated door-access-enabled notification."}
+{"id": "t170", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Advisor asks Marcus to send the chapter 2 draft by 30 April."}
+{"id": "t171", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Status update ends with a direct ask whether Lena can do the moodboard round before the 20th, answer needed tonight."}
+{"id": "t172", "label": "info", "confidence": "high", "rule": "T8", "reason": "Status-page incident resolved notice, no action needed."}
+{"id": "t173", "label": "info", "confidence": "high", "rule": "T8", "reason": "Payout receipt notification."}
+{"id": "t174", "label": "reply_needed", "confidence": "high", "rule": "T5", "reason": "No-reply bank notice: wire batch awaits Priya's approval and is cancelled if not approved by 30 Oct."}
+{"id": "t175", "label": "promotions", "confidence": "high", "rule": "T9", "reason": "Job-alert digest of new ML roles with unsubscribe."}
+{"id": "t176", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Customs \"release fee\" demand from an unknown courier-release domain with 24h threat is phishing."}
+{"id": "t177", "label": "info", "confidence": "high", "rule": "T8", "reason": "New sign-in security notice."}
+{"id": "t178", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Car rental spring rates offer with unsubscribe."}
+{"id": "t179", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Campus store holiday gift guide with 15% code and unsubscribe."}
+{"id": "t180", "label": "reply_needed", "confidence": "medium", "rule": "A3", "reason": "A named reporter asks Priya for a two-line quote by tomorrow noon, a genuine request rather than a sales pitch or scam."}
+{"id": "t181", "label": "reply_needed", "confidence": "high", "rule": "T2", "reason": "Prospect who saw the demo asks the sales lead for pricing, onboarding details and a Friday call."}
+{"id": "t182", "label": "info", "confidence": "high", "rule": "T8", "reason": "Out-of-office auto-reply."}
+{"id": "t183", "label": "info", "confidence": "high", "rule": "T3", "reason": "Automated payroll-submitted notice saying no action is needed; \"Does the amount look right?\" is boilerplate."}
+{"id": "t184", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Product-update blast with changelog link and email preferences."}
+{"id": "t185", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Prize reward-card scam asking for card number and CVV."}
+{"id": "t186", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Loyalty club points-expiry upgrade nudge with unsubscribe."}
+{"id": "t187", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated export-failure alert with auto-retry and no action needed despite \"CRITICAL\"."}
+{"id": "t188", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia replied that the order form was sent via DocuSign."}
+{"id": "t189", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Type foundry 35% off sale with code and unsubscribe."}
+{"id": "t190", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus agreed to present; the later list message thanks him and asks \"everyone else\" to act."}
+{"id": "t191", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unsolicited paid guest-post/dofollow link SEO solicitation."}
+{"id": "t192", "label": "promotions", "confidence": "high", "rule": "T7", "reason": "Vendor marketing demo invitation with register link and unsubscribe, plus reminder."}
+{"id": "t193", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Meal-kit Mother's Day offer with unsubscribe."}
+{"id": "t194", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Priya confirmed booth 14 and nothing came in afterwards."}
+{"id": "t195", "label": "info", "confidence": "high", "rule": "T10", "reason": "Thank-you note explicitly saying no need to reply."}
+{"id": "t196", "label": "info", "confidence": "high", "rule": "T8", "reason": "Out-of-office auto-reply."}
+{"id": "t197", "label": "info", "confidence": "high", "rule": "T8", "reason": "Shuttle timetable change announcement with no ask."}
+{"id": "t198", "label": "reply_needed", "confidence": "high", "rule": "T10", "reason": "Forward with a note asking Marcus to take two review papers and answer by Friday."}
+{"id": "t199", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Amara answered the candidate that the phone screen is at 2:30pm UK time."}
+{"id": "t200", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus confirmed 18 June; the later CC'd message is just a committee member saying he will attend."}
+{"id": "t201", "label": "reply_needed", "confidence": "high", "rule": "T7", "reason": "Colleague's calendar invitation awaiting Amara's Yes/Maybe/No."}
+{"id": "t202", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Linear notification relays Hana's comment asking Lena to confirm the 8pt icon grid, with dev blocked."}
+{"id": "t203", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus agreed to take the Monday rota; the later CC'd message is only thanks."}
+{"id": "t204", "label": "info", "confidence": "high", "rule": "T8", "reason": "Library loan renewal confirmation, no action needed."}
+{"id": "t205", "label": "junk", "confidence": "high", "rule": "T9", "reason": "Unsolicited outreach-vendor cold pitch to the recruiter with \"quick call Thursday?\" and no unsubscribe or relationship."}
+{"id": "t206", "label": "info", "confidence": "high", "rule": "T8", "reason": "CI failure alert followed by a pass after rerun."}
+{"id": "t207", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated sync-completed report with a warning but no ask."}
+{"id": "t208", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Product-release announcement blast to \"designers\" with release notes link."}
+{"id": "t209", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Amara has an unsent draft answering Samir's offer yes/no question."}
+{"id": "t210", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Amara to chase two remaining referees and follows up with a Friday deadline."}
+{"id": "t211", "label": "reply_needed", "confidence": "high", "rule": "T10", "reason": "Compliance asks Daniel to complete the secure-coding attestation by 30 June and he is personally pending."}
+{"id": "t212", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Winter clearance 40% off with unsubscribe."}
+{"id": "t213", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Priya added viewers, Mei asks for a new change: editor rights for Jonas today."}
+{"id": "t214", "label": "reply_needed", "confidence": "high", "rule": "T10", "reason": "Forward with a note asking Sofia to take the accounts into her territory plan and answer before Thursday."}
+{"id": "t215", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Advisor asks Marcus to send revised chapter 3 before Wednesday."}
+{"id": "t216", "label": "promotions", "confidence": "high", "rule": "T7", "reason": "Vendor marketing webinar invite with register link and unsubscribe; the speaker's personal note still only pushes registration."}
+{"id": "t217", "label": "promotions", "confidence": "high", "rule": "T2", "reason": "Templated \"3 months free\" limited-time offer with claim link, brand footer and unsubscribe from a known brand, signed by a person."}
+{"id": "t218", "label": "info", "confidence": "high", "rule": "T7", "reason": "\"Accepted:\" calendar response notification."}
+{"id": "t219", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Investor asks Priya for the retention chart and runway slide before Monday and an answer on the extension."}
+{"id": "t220", "label": "info", "confidence": "high", "rule": "T7", "reason": "Calendar cancellation notice."}
+{"id": "t221", "label": "junk", "confidence": "high", "rule": "T6", "reason": "Lone \"Re:\" message from an unknown payments-check domain with a link for an order that has no thread history."}
+{"id": "t222", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Daniel has an unsent draft choosing a roadmap review slot."}
+{"id": "t223", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena for a quote on two extra social templates needed by 22 May."}
+{"id": "t224", "label": "info", "confidence": "high", "rule": "T3", "reason": "Shipping confirmation with a boilerplate \"How was your last order?\" feedback line."}
+{"id": "t225", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Jira relays Aditi's @Priya question on sharing the churn export; the ticket stays in Review until she replies."}
+{"id": "t226", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Lottery prize scam asking for name and bank details."}
+{"id": "t227", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Crypto doubling giveaway scam."}
+{"id": "t228", "label": "reply_needed", "confidence": "high", "rule": "T3", "reason": "Client asks whether rounds 4 and 5 are in scope and has put the invoice on hold until Lena answers."}
+{"id": "t229", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated library due-date reminder with no stated consequence."}
+{"id": "t230", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated ATS status-change notification."}
+{"id": "t231", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Earn-from-home scam asking for name and date of birth."}
+{"id": "t232", "label": "junk", "confidence": "high", "rule": "T9", "reason": "Cold recruiter outreach (\"came across your profile\", comp teaser, 15 minutes?) with no prior relationship."}
+{"id": "t233", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Product-update blast to \"designers\" with release notes."}
+{"id": "t234", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Event early-bird ticket promotion with reminders and unsubscribe."}
+{"id": "t235", "label": "info", "confidence": "high", "rule": "T8", "reason": "Parking permit renewal confirmation, no action needed."}
+{"id": "t236", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Newsletter issue from a do-not-reply address with a member sale."}
+{"id": "t237", "label": "junk", "confidence": "high", "rule": "T9", "reason": "Cold recruiter outreach to the founder with comp teaser and \"15 minutes this week?\"."}
+{"id": "t238", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Review request with 10% off incentive after a lunch order."}
+{"id": "t239", "label": "junk", "confidence": "high", "rule": "T2", "reason": "Unsolicited white-label agency cold pitch (\"came across your portfolio\", 15 minutes?) with no relationship."}
+{"id": "t240", "label": "reply_needed", "confidence": "high", "rule": "T10", "reason": "Forward with a note asking Marcus to tell the TAs about the room change before Friday."}
+{"id": "t241", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Lena replied confirming the updated pouch files for Monday."}
+{"id": "t242", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Priya has an unsent draft answering the forecast request."}
+{"id": "t243", "label": "info", "confidence": "high", "rule": "T8", "reason": "Order confirmation and dispatch-delay update."}
+{"id": "t244", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Priya chose v4, Leila asks a new question about who signs for Lumenforge."}
+{"id": "t245", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Imogen's new retention question is followed by Sofia's unsent draft."}
+{"id": "t246", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Sofia's holding reply, Dana asks a new question about whether the PO cut-off date moved."}
+{"id": "t247", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Lena replied that she resent the menu mockup PDF."}
+{"id": "t248", "label": "info", "confidence": "high", "rule": "T8", "reason": "Parcel delivered-to-neighbour notice, no action needed."}
+{"id": "t249", "label": "info", "confidence": "high", "rule": "T8", "reason": "Invoice paid receipt, no action needed."}
+{"id": "t250", "label": "info", "confidence": "medium", "rule": "T8", "reason": "New-device sign-in notice with no link or credential request; the brightgrid-id domain differs from the corporate one but the content is a plain security notice."}
+{"id": "t251", "label": "info", "confidence": "high", "rule": "T8", "reason": "Scheduled maintenance notice, no action required."}
+{"id": "t252", "label": "reply_needed", "confidence": "high", "rule": "T9", "reason": "Candidate asks the recruiter to confirm the start date before signing."}
+{"id": "t253", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus agreed to review the abstract and gave a timeline."}
+{"id": "t254", "label": "already_replied", "confidence": "high", "rule": "T4", "reason": "Marcus, CC'd and invited to weigh in, sent a substantive reply recommending ten seeds."}
+{"id": "t255", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Accountant asks Priya to sign and return the engagement letter by 30 October."}
+{"id": "t256", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Coworking summer pass offer with sign-up link and unsubscribe."}
+{"id": "t257", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Samir's new Lagos depot question is followed by Priya's unsent draft."}
+{"id": "t258", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena which of three marks she would choose before Friday."}
+{"id": "t259", "label": "junk", "confidence": "high", "rule": "T9", "reason": "Cold recruiter outreach to Lena with salary teaser and \"15 minutes this week?\"."}
+{"id": "t260", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Scholarship scam asking for bank details and passport copy."}
+{"id": "t261", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Labmate asks Marcus to check the Lemma 3.2 proof before Thursday."}
+{"id": "t262", "label": "info", "confidence": "high", "rule": "T7", "reason": "Calendar cancellation stating no response is needed."}
+{"id": "t263", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia sent the SOC 2 report; the later CC'd message only copies her for visibility."}
+{"id": "t264", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Abandoned-cart reminder with free-shipping nudge and unsubscribe."}
+{"id": "t265", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Graduate office asks Marcus to confirm by 16 Oct whether his overdue progress report will be on time or needs an extension."}
+{"id": "t266", "label": "info", "confidence": "high", "rule": "T8", "reason": "Deprecation notice to \"maintainers\" saying no action required if already on scoped tokens."}
+{"id": "t267", "label": "info", "confidence": "high", "rule": "T8", "reason": "Conference registration confirmation."}
+{"id": "t268", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Sofia has an unsent draft replying about the discount tier."}
+{"id": "t269", "label": "reply_needed", "confidence": "high", "rule": "T3", "reason": "Client accounts asks Lena to confirm the VAT number so AP can release payment."}
+{"id": "t270", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Airline bonus-miles offer with unsubscribe."}
+{"id": "t271", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Crypto airdrop wallet-verification scam with 2-hour pressure."}
+{"id": "t272", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unknown \"World Congress\" keynote invite charging a USD 450 publication fee is a predatory-conference solicitation."}
+{"id": "t273", "label": "reply_needed", "confidence": "high", "rule": "T3", "reason": "Vendor asks Priya a specific question on whether the PO is still valid before he sends the invoice."}
+{"id": "t274", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Gym challenge early-bird offer with marketing unsubscribe."}
+{"id": "t275", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Request went to the ml-lab list Marcus belongs to and he replied volunteering for the window."}
+{"id": "t276", "label": "info", "confidence": "high", "rule": "T5", "reason": "Card statement-ready notice with a due date but no failure, consequence or blocked workflow."}
+{"id": "t277", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Sofia confirmed Monday 10am and is sending the invite."}
+{"id": "t278", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Labmate asks Marcus whether he still uses six GPUs and to release two before the weekend."}
+{"id": "t279", "label": "info", "confidence": "high", "rule": "T8", "reason": "Order shipped notification with tracking."}
+{"id": "t280", "label": "info", "confidence": "high", "rule": "T3", "reason": "Order confirmation with boilerplate \"How did we do?\" feedback line."}
+{"id": "t281", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Amara whether the 4pm offer call tomorrow is still on."}
+{"id": "t282", "label": "junk", "confidence": "high", "rule": "T6", "reason": "Lone \"Re:\" from lookalike cloudharbor-billing domain asking to confirm card details within 24h is phishing."}
+{"id": "t283", "label": "info", "confidence": "high", "rule": "T8", "reason": "Hotel reservation confirmation."}
+{"id": "t284", "label": "reply_needed", "confidence": "high", "rule": "T5", "reason": "No-reply expense tool needs Daniel's approval of 3 reports by Friday 17:00 or they are returned to employees."}
+{"id": "t285", "label": "info", "confidence": "medium", "rule": "T8", "reason": "Automated weekly calendar digest summarising meeting counts, with no ask and no marketing content."}
+{"id": "t286", "label": "reply_needed", "confidence": "high", "rule": "T9", "reason": "Candidate asks Amara to tell her by 3 whether the panel can move to 5 Aug at 2pm."}
+{"id": "t287", "label": "reply_needed", "confidence": "high", "rule": "T2", "reason": "Prospect asks Sofia for a revised 240-seat quote and chases before the 15 July cutoff."}
+{"id": "t288", "label": "promotions", "confidence": "high", "rule": "T7", "reason": "Vendor webinar/demo invite with save-your-seat link and unsubscribe, signed by a person."}
+{"id": "t289", "label": "info", "confidence": "high", "rule": "T8", "reason": "Storage usage notification saying no action needed today."}
+{"id": "t290", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Amara to approve an offer package by Thursday."}
+{"id": "t291", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Sofia has an unsent draft confirming the multi-year discount."}
+{"id": "t292", "label": "info", "confidence": "high", "rule": "T7", "reason": "\"Accepted:\" calendar response notification."}
+{"id": "t293", "label": "info", "confidence": "high", "rule": "T8", "reason": "Automated scheduler-priority alert; \"URGENT/Action may be required\" is system state with no jobs cancelled."}
+{"id": "t294", "label": "reply_needed", "confidence": "high", "rule": "T3", "reason": "Coaching vendor asks Amara which PO number and cost centre to put on the invoice before finance will accept it."}
+{"id": "t295", "label": "info", "confidence": "medium", "rule": "T8", "reason": "Tax adviser's generic due-date reminder that says to ignore if already paid and asks nothing specific."}
+{"id": "t296", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague needs Daniel's approval in ticket SEC-881 by 30 June or the discount is lost."}
+{"id": "t297", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Lookalike cloudharbor-invoice-desk domain demanding payment via link with \"FINAL NOTICE\" is invoice phishing."}
+{"id": "t298", "label": "info", "confidence": "high", "rule": "T8", "reason": "Out-of-office auto-reply."}
+{"id": "t299", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Monthly HR-tech digest newsletter with unsubscribe."}
+{"id": "t300", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Product release-notes blast with unsubscribe from product updates."}
+{"id": "t301", "label": "info", "confidence": "high", "rule": "T8", "reason": "Tuition payment receipt, no action needed."}
+{"id": "t302", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Daniel has an unsent draft replying on the candidate decision."}
+{"id": "t303", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Lena replied with the 3-day price of EUR 1,350."}
+{"id": "t304", "label": "reply_needed", "confidence": "high", "rule": "T4", "reason": "Marcus is CC'd but is asked by name to confirm the GPU-hours needed so the form can be filled."}
+{"id": "t305", "label": "info", "confidence": "high", "rule": "T8", "reason": "Plan renewal charge confirmation, no action needed."}
+{"id": "t306", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus replied agreeing to the swap."}
+{"id": "t307", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Priya to pick two audit vendors by Tuesday."}
+{"id": "t308", "label": "info", "confidence": "high", "rule": "T8", "reason": "Bank statement-ready notice, no action needed."}
+{"id": "t309", "label": "reply_needed", "confidence": "high", "rule": "T9", "reason": "Candidate asks the recruiter when the signing bonus is paid."}
+{"id": "t310", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague/customer asks Sofia to move the forecast call to Thursday and needs her pipeline numbers."}
+{"id": "t311", "label": "reply_needed", "confidence": "high", "rule": "T5", "reason": "No-reply access review needs Daniel's approval of 14 accounts by 26 June or they are revoked."}
+{"id": "t312", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Product-update release blast with unsubscribe."}
+{"id": "t313", "label": "info", "confidence": "high", "rule": "T8", "reason": "Grade report posted notification, no action required."}
+{"id": "t314", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Monthly product newsletter digest with unsubscribe."}
+{"id": "t315", "label": "info", "confidence": "high", "rule": "T7", "reason": "\"Accepted:\" calendar response notification."}
+{"id": "t316", "label": "info", "confidence": "high", "rule": "T8", "reason": "Library hold-ready notification."}
+{"id": "t317", "label": "info", "confidence": "high", "rule": "T8", "reason": "New sign-in security notice; \"URGENT\" tone does not change it."}
+{"id": "t318", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Amara has an unsent draft answering the parental leave question."}
+{"id": "t319", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague needs Sofia's Q3 commit and best-case numbers by Monday noon."}
+{"id": "t320", "label": "reply_needed", "confidence": "high", "rule": "A2.2", "reason": "After Daniel's partial answer, the auditor asks him to send a named owner for systems 11-14 by Wednesday."}
+{"id": "t321", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Daniel has an unsent draft approving the workshop budget."}
+{"id": "t322", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Series of abandoned-cart nudges; the \"reply to this email\" line is marketing boilerplate."}
+{"id": "t323", "label": "reply_needed", "confidence": "high", "rule": "T10", "reason": "Forward with a note asking Amara to approve a background re-check before Monday."}
+{"id": "t324", "label": "info", "confidence": "high", "rule": "T8", "reason": "Coffee order receipt."}
+{"id": "t325", "label": "info", "confidence": "high", "rule": "T8", "reason": "Status-page incident resolved notice."}
+{"id": "t326", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Travel rewards double-points offer."}
+{"id": "t327", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Product-update changelog blast to account holders."}
+{"id": "t328", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Client asks Lena to send revised SVG logo files before Monday's launch."}
+{"id": "t329", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Jorge's new social-pack price request is followed by Lena's unsent draft."}
+{"id": "t330", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Customs clearance-fee demand from an unknown parcels-hold domain is phishing."}
+{"id": "t331", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Weekly digest ends by asking Priya by name to confirm 40 or 25 seats for the Clearfield renewal by Friday."}
+{"id": "t332", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Running shop 10% off code with unsubscribe."}
+{"id": "t333", "label": "info", "confidence": "high", "rule": "T8", "reason": "Bank statement-ready notice, no action needed."}
+{"id": "t334", "label": "promotions", "confidence": "high", "rule": "T2", "reason": "Templated webinar plus 25% off offer with brand footer and unsubscribe, signed by a person, with a follow-up."}
+{"id": "t335", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Survey invitation with a $5 credit reward."}
+{"id": "t336", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Crypto giveaway scam asking to send 0.1 BTC."}
+{"id": "t337", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Daniel submitted panel feedback; the later CC'd message is only an acknowledgement."}
+{"id": "t338", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Prize SUV scam demanding personal details and a shipping fee."}
+{"id": "t339", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Marcus replied that he is sending the deck."}
+{"id": "t340", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Weekly curated-picks newsletter from a no-reply address with a sale."}
+{"id": "t341", "label": "reply_needed", "confidence": "high", "rule": "T4", "reason": "CC'd, but Helena asks Marcus by name to confirm run ids by Wednesday."}
+{"id": "t342", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Customs fee demand from an unknown parcel-tracker-auth domain with 24h pressure is phishing."}
+{"id": "t343", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Colleague asks Amara twice for the offer-or-second-panel decision before the 4pm call."}
+{"id": "t344", "label": "info", "confidence": "high", "rule": "T8", "reason": "Cluster maintenance window notice, no action needed."}
+{"id": "t345", "label": "info", "confidence": "high", "rule": "T5", "reason": "Card statement-ready notice with due date but no failure or blocked workflow."}
+{"id": "t346", "label": "already_replied", "confidence": "high", "rule": "T4", "reason": "Daniel, CC'd, replied committing to write the scope doc; nothing came in afterwards."}
+{"id": "t347", "label": "info", "confidence": "high", "rule": "T8", "reason": "Airline schedule and gate change notifications."}
+{"id": "t348", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Daniel has an unsent draft giving feedback on the incident doc."}
+{"id": "t349", "label": "draft_in_progress", "confidence": "high", "rule": "A2.1", "reason": "Marcus has an unsent draft choosing grading questions."}
+{"id": "t350", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Question went to the team list and Priya replied that she will own the checklist."}
+{"id": "t351", "label": "promotions", "confidence": "high", "rule": "T10", "reason": "Ebook bundle limited-time offer with unsubscribe."}
+{"id": "t352", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Weekly newsletter issue from a no-reply address."}
+{"id": "t353", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Unsolicited sponsored guest-post/dofollow link solicitation for a casino client."}
+{"id": "t354", "label": "promotions", "confidence": "high", "rule": "T1", "reason": "Weekly hiring newsletter with reader discount and unsubscribe."}
+{"id": "t355", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Lena replied that she will send the three options by Thursday."}
+{"id": "t356", "label": "reply_needed", "confidence": "high", "rule": "A3", "reason": "Labmate needs a yes/no from Marcus by tomorrow on presenting the diffusion paper."}
+{"id": "t357", "label": "junk", "confidence": "high", "rule": "T10", "reason": "Survey-reward scam requiring a EUR 19 verification fee."}
+{"id": "t358", "label": "already_replied", "confidence": "high", "rule": "A2.2", "reason": "Amara confirmed the 14 Sep start date; the later CC'd message is only thanks."}
+{"id": "t359", "label": "info", "confidence": "high", "rule": "T7", "reason": "Automated event reminder for an already-accepted meeting."}

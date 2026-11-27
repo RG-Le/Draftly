@@ -1,0 +1,45 @@
+{
+  "n": 360,
+  "per_class": {
+    "already_replied": {
+      "n": 36,
+      "agree": 36
+    },
+    "draft_in_progress": {
+      "n": 24,
+      "agree": 24
+    },
+    "info": {
+      "n": 92,
+      "agree": 92
+    },
+    "junk": {
+      "n": 43,
+      "agree": 43
+    },
+    "promotions": {
+      "n": 65,
+      "agree": 65
+    },
+    "reply_needed": {
+      "n": 100,
+      "agree": 100
+    }
+  },
+  "auditor": "blind Claude Sonnet relabel (guide Part A only)",
+  "gold_generator": "Claude Haiku shards",
+  "audit1": {
+    "auditor": "Claude Sonnet, blind",
+    "raw_agreement": 1.0,
+    "cohen_kappa": 1.0
+  },
+  "audit2": {
+    "auditor": "Claude Fable, blind, isolated dir, anonymised+reshuffled ids, per-item reasons",
+    "raw_agreement": 1.0,
+    "cohen_kappa": 1.0,
+    "disagreements": [],
+    "medium_conf": []
+  },
+  "audit1_vs_audit2_kappa": 1.0,
+  "dataset_caveat": "Two independent blind auditors reproduced gold near-perfectly: labels are unambiguous to a reader of the full email. Auditor 2 judged emails templated/obvious and partly mirroring guide examples. Benchmark therefore measures how well a metadata-only (from/subject/cc) classifier recovers content-determined labels on clean synthetic mail; it does not estimate real-inbox accuracy."
+}

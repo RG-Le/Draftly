@@ -1,0 +1,8 @@
+{
+  "file": "triage_gold_v1.jsonl",
+  "sha256": "307b9bd42ef3f06751615611d4f3e6e1cbf5c0a2b9823c6405d592b2e99c7722",
+  "n": 360,
+  "frozen_at": "2026-11-27T22:11:31",
+  "frozen_before_any_full_eval": true,
+  "label_audit": "../results/label_agreement.json"
+}
