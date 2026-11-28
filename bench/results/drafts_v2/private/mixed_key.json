@@ -1,0 +1,386 @@
+{
+ "m026": {
+  "thread_id": "designer-05",
+  "version": "v2"
+ },
+ "m012": {
+  "thread_id": "engmgr-08",
+  "version": "v1"
+ },
+ "m027": {
+  "thread_id": "designer-10",
+  "version": "v1"
+ },
+ "m068": {
+  "thread_id": "designer-04",
+  "version": "v2"
+ },
+ "m060": {
+  "thread_id": "grad-12",
+  "version": "v1"
+ },
+ "m034": {
+  "thread_id": "designer-11",
+  "version": "v1"
+ },
+ "m070": {
+  "thread_id": "founder-10",
+  "version": "v1"
+ },
+ "m016": {
+  "thread_id": "designer-03",
+  "version": "v1"
+ },
+ "m010": {
+  "thread_id": "engmgr-01",
+  "version": "v2"
+ },
+ "m013": {
+  "thread_id": "engmgr-05",
+  "version": "v1"
+ },
+ "m069": {
+  "thread_id": "engmgr-01",
+  "version": "v1"
+ },
+ "m003": {
+  "thread_id": "engmgr-05",
+  "version": "v2"
+ },
+ "m007": {
+  "thread_id": "grad-01",
+  "version": "v2"
+ },
+ "m033": {
+  "thread_id": "grad-04",
+  "version": "v2"
+ },
+ "m084": {
+  "thread_id": "grad-05",
+  "version": "v1"
+ },
+ "m088": {
+  "thread_id": "engmgr-04",
+  "version": "v1"
+ },
+ "m006": {
+  "thread_id": "grad-10",
+  "version": "v2"
+ },
+ "m062": {
+  "thread_id": "grad-08",
+  "version": "v1"
+ },
+ "m083": {
+  "thread_id": "founder-10",
+  "version": "v2"
+ },
+ "m015": {
+  "thread_id": "designer-05",
+  "version": "v1"
+ },
+ "m040": {
+  "thread_id": "engmgr-12",
+  "version": "v2"
+ },
+ "m049": {
+  "thread_id": "founder-05",
+  "version": "v1"
+ },
+ "m002": {
+  "thread_id": "designer-03",
+  "version": "v2"
+ },
+ "m001": {
+  "thread_id": "founder-02",
+  "version": "v2"
+ },
+ "m089": {
+  "thread_id": "designer-06",
+  "version": "v1"
+ },
+ "m066": {
+  "thread_id": "grad-10",
+  "version": "v1"
+ },
+ "m073": {
+  "thread_id": "grad-05",
+  "version": "v2"
+ },
+ "m014": {
+  "thread_id": "founder-08",
+  "version": "v2"
+ },
+ "m064": {
+  "thread_id": "founder-11",
+  "version": "v2"
+ },
+ "m011": {
+  "thread_id": "engmgr-12",
+  "version": "v1"
+ },
+ "m032": {
+  "thread_id": "founder-09",
+  "version": "v1"
+ },
+ "m036": {
+  "thread_id": "engmgr-10",
+  "version": "v2"
+ },
+ "m093": {
+  "thread_id": "engmgr-06",
+  "version": "v1"
+ },
+ "m018": {
+  "thread_id": "designer-02",
+  "version": "v1"
+ },
+ "m085": {
+  "thread_id": "grad-07",
+  "version": "v2"
+ },
+ "m048": {
+  "thread_id": "engmgr-10",
+  "version": "v1"
+ },
+ "m057": {
+  "thread_id": "grad-09",
+  "version": "v1"
+ },
+ "m019": {
+  "thread_id": "designer-12",
+  "version": "v2"
+ },
+ "m051": {
+  "thread_id": "founder-12",
+  "version": "v2"
+ },
+ "m022": {
+  "thread_id": "founder-05",
+  "version": "v2"
+ },
+ "m054": {
+  "thread_id": "designer-07",
+  "version": "v2"
+ },
+ "m094": {
+  "thread_id": "grad-07",
+  "version": "v1"
+ },
+ "m030": {
+  "thread_id": "founder-04",
+  "version": "v2"
+ },
+ "m071": {
+  "thread_id": "engmgr-03",
+  "version": "v1"
+ },
+ "m058": {
+  "thread_id": "designer-11",
+  "version": "v2"
+ },
+ "m037": {
+  "thread_id": "designer-06",
+  "version": "v2"
+ },
+ "m056": {
+  "thread_id": "engmgr-11",
+  "version": "v1"
+ },
+ "m020": {
+  "thread_id": "grad-11",
+  "version": "v1"
+ },
+ "m061": {
+  "thread_id": "engmgr-04",
+  "version": "v2"
+ },
+ "m042": {
+  "thread_id": "grad-09",
+  "version": "v2"
+ },
+ "m077": {
+  "thread_id": "engmgr-02",
+  "version": "v1"
+ },
+ "m053": {
+  "thread_id": "grad-03",
+  "version": "v1"
+ },
+ "m075": {
+  "thread_id": "founder-02",
+  "version": "v1"
+ },
+ "m045": {
+  "thread_id": "engmgr-07",
+  "version": "v2"
+ },
+ "m080": {
+  "thread_id": "designer-10",
+  "version": "v2"
+ },
+ "m095": {
+  "thread_id": "designer-12",
+  "version": "v1"
+ },
+ "m079": {
+  "thread_id": "grad-06",
+  "version": "v1"
+ },
+ "m050": {
+  "thread_id": "designer-08",
+  "version": "v1"
+ },
+ "m009": {
+  "thread_id": "engmgr-09",
+  "version": "v2"
+ },
+ "m008": {
+  "thread_id": "designer-09",
+  "version": "v1"
+ },
+ "m086": {
+  "thread_id": "founder-06",
+  "version": "v2"
+ },
+ "m091": {
+  "thread_id": "designer-04",
+  "version": "v1"
+ },
+ "m028": {
+  "thread_id": "grad-01",
+  "version": "v1"
+ },
+ "m021": {
+  "thread_id": "grad-12",
+  "version": "v2"
+ },
+ "m076": {
+  "thread_id": "founder-08",
+  "version": "v1"
+ },
+ "m035": {
+  "thread_id": "grad-06",
+  "version": "v2"
+ },
+ "m017": {
+  "thread_id": "engmgr-03",
+  "version": "v2"
+ },
+ "m096": {
+  "thread_id": "engmgr-11",
+  "version": "v2"
+ },
+ "m039": {
+  "thread_id": "designer-02",
+  "version": "v2"
+ },
+ "m055": {
+  "thread_id": "founder-09",
+  "version": "v2"
+ },
+ "m044": {
+  "thread_id": "designer-08",
+  "version": "v2"
+ },
+ "m025": {
+  "thread_id": "grad-02",
+  "version": "v2"
+ },
+ "m092": {
+  "thread_id": "designer-01",
+  "version": "v2"
+ },
+ "m087": {
+  "thread_id": "founder-01",
+  "version": "v1"
+ },
+ "m090": {
+  "thread_id": "grad-11",
+  "version": "v2"
+ },
+ "m052": {
+  "thread_id": "founder-12",
+  "version": "v1"
+ },
+ "m067": {
+  "thread_id": "engmgr-06",
+  "version": "v2"
+ },
+ "m063": {
+  "thread_id": "engmgr-08",
+  "version": "v2"
+ },
+ "m047": {
+  "thread_id": "founder-01",
+  "version": "v2"
+ },
+ "m004": {
+  "thread_id": "designer-07",
+  "version": "v1"
+ },
+ "m038": {
+  "thread_id": "founder-07",
+  "version": "v1"
+ },
+ "m024": {
+  "thread_id": "engmgr-07",
+  "version": "v1"
+ },
+ "m043": {
+  "thread_id": "engmgr-02",
+  "version": "v2"
+ },
+ "m078": {
+  "thread_id": "founder-11",
+  "version": "v1"
+ },
+ "m074": {
+  "thread_id": "founder-04",
+  "version": "v1"
+ },
+ "m072": {
+  "thread_id": "designer-09",
+  "version": "v2"
+ },
+ "m041": {
+  "thread_id": "designer-01",
+  "version": "v1"
+ },
+ "m059": {
+  "thread_id": "grad-08",
+  "version": "v2"
+ },
+ "m005": {
+  "thread_id": "grad-04",
+  "version": "v1"
+ },
+ "m065": {
+  "thread_id": "founder-03",
+  "version": "v2"
+ },
+ "m031": {
+  "thread_id": "founder-06",
+  "version": "v1"
+ },
+ "m082": {
+  "thread_id": "engmgr-09",
+  "version": "v1"
+ },
+ "m029": {
+  "thread_id": "grad-02",
+  "version": "v1"
+ },
+ "m081": {
+  "thread_id": "grad-03",
+  "version": "v2"
+ },
+ "m046": {
+  "thread_id": "founder-07",
+  "version": "v2"
+ },
+ "m023": {
+  "thread_id": "founder-03",
+  "version": "v1"
+ }
+}

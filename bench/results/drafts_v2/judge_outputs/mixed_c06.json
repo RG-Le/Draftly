@@ -1,0 +1,201 @@
+[
+ {
+  "item_id": "m054",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m094",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m030",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m071",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": [
+   {
+    "text": "deferring the SRE role would allow hiring a full-time employee rather than a contractor"
+   },
+   {
+    "text": "this aligns with long-term team strategy"
+   }
+  ]
+ },
+ {
+  "item_id": "m058",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m037",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m056",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m020",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ }
+]

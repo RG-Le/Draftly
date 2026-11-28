@@ -1,0 +1,198 @@
+[
+ {
+  "item_id": "m006",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m062",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": [
+   {
+    "text": "I recall your excellent performance in my CS 4120 lab section"
+   }
+  ]
+ },
+ {
+  "item_id": "m083",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m015",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m040",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m049",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m002",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m001",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ }
+]

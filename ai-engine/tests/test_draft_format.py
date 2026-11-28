@@ -175,14 +175,14 @@ async def test_prompt_manager_unknown_template_without_fallback_raises(monkeypat
 # ===================== LLMDraftGenerationStage =====================
 @pytest.fixture
 def draft_stage(monkeypatch):
-    """LLMDraftGenerationStage with the prompt manager pinned to the in-code draft_v1 template."""
+    """LLMDraftGenerationStage with the prompt manager pinned to the in-code draft_v2 template."""
     acompletion = AsyncMock()
     monkeypatch.setattr(litellm, "acompletion", acompletion)
     monkeypatch.setattr(litellm.cost_calculator, "completion_cost", lambda **kw: 0.002)
     stage = dp.LLMDraftGenerationStage.__new__(dp.LLMDraftGenerationStage)
     from src.infrastructure.llm.llm_service import LLMService
     stage.llm_service = LLMService()
-    stage.prompt_manager = SimpleNamespace(get_template=AsyncMock(return_value=_FALLBACK_PROMPTS["draft_v1"]))
+    stage.prompt_manager = SimpleNamespace(get_template=AsyncMock(return_value=_FALLBACK_PROMPTS["draft_v2"]))
     return stage, acompletion
 
 
@@ -203,6 +203,26 @@ async def test_draft_prompt_is_rendered_with_sender_user_and_persona(draft_stage
     assert out.data["draft_content"] == "Hi Alice,\n\nTuesday works."
     assert out.data["llm_metadata"]["input_tokens"] == 400
     assert out.usage.llm_calls == 1 and out.should_stop is False
+
+
+async def test_draft_stage_requests_the_v2_prompt_and_it_forbids_placeholders(draft_stage):
+    stage, acompletion = draft_stage
+    acompletion.return_value = llm_response("Hi Alice,\n\nThanks.", 400, 40)
+    await stage.process(_draft_ctx())
+    stage.prompt_manager.get_template.assert_awaited_once_with("draft_v2")
+    system = acompletion.await_args.kwargs["messages"][0]["content"]
+    assert "Never use bracket placeholders" in system and "insert time" in system  # named only to forbid it
+    assert "Never commit the user to a decision" in system and "earlier replies" in system
+
+
+def test_draft_v2_code_fallback_matches_migration_020():
+    """The code fallback must stay identical to the text seeded by gateway migration 020."""
+    import re
+    from pathlib import Path
+    mig = next(Path(__file__).resolve().parents[2].glob("gateway/src/infrastructure/database/migrations/020_*.ts")).read_text(encoding="utf-8")
+    sysp = re.search(r"system_prompt: `(.*?)`,\n", mig, re.S).group(1)
+    usr = re.search(r"user_prompt_template: `(.*?)`,\n", mig, re.S).group(1)
+    assert _FALLBACK_PROMPTS["draft_v2"] == {"system_prompt": sysp, "user_prompt_template": usr}
 
 
 async def test_no_reply_needed_marker_stops_pipeline_and_discards_content(draft_stage):

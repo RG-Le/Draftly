@@ -12,6 +12,9 @@ from src.infrastructure.llm.prompt_manager import PromptManager
 
 logger = structlog.get_logger()
 
+# Prompt row used for reply drafts. v2 (migration 020) replaced draft_v1 after the draft eval (bench/RESULTS.md 8b).
+DRAFT_PROMPT_NAME = "draft_v2"
+
 class LoadThreadHistoryStage(Stage):
     """Loads the entire thread history for context."""
     async def process(self, ctx: PipelineContext) -> PipelineContext:
@@ -109,7 +112,7 @@ class LLMDraftGenerationStage(Stage):
         
     async def process(self, ctx: PipelineContext) -> PipelineContext:
         # Fetch templates
-        templates = await self.prompt_manager.get_template("draft_v1")
+        templates = await self.prompt_manager.get_template(DRAFT_PROMPT_NAME)
         
         system_prompt = templates["system_prompt"]
         user_template = Template(templates["user_prompt_template"])

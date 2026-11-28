@@ -1,0 +1,189 @@
+[
+ {
+  "item_id": "m089",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": [
+   {
+    "text": "renewal for another year"
+   }
+  ]
+ },
+ {
+  "item_id": "m066",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m073",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m014",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m064",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m011",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m032",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": [
+   {
+    "text": "the 5,000-row limit is a hard limit"
+   },
+   {
+    "text": "files over 5,000 rows need the API"
+   }
+  ]
+ },
+ {
+  "item_id": "m036",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ }
+]

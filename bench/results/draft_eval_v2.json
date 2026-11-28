@@ -1,0 +1,1874 @@
+{
+ "meta": {
+  "split_file": "bench/drafts/data/split.json",
+  "split_seed": 20261128,
+  "n_dev": 16,
+  "n_test": 32,
+  "generator_model": "openai/google/gemini-2.5-flash",
+  "judge_model": "Claude (the same agent session that wrote the v2 prompt, not separate subagents: 4 helper judges stalled); 12 chunks of 8 items, 48 v1 + 48 v2 drafts shuffled and unlabelled; verdicts in judge_outputs/mixed_c*.json",
+  "v1_source": "bench/results/drafts/drafts.jsonl (arm profile); not regenerated",
+  "v2_prompt": {
+   "prompt_name": "draft_v2",
+   "system_sha256": "45728122ba9c11487236c676b5634af2ad22d6e56f9dc409d4f68f1ceb6a6f7b",
+   "user_template_sha256": "1321842cae6b9758ee29c84521f8650ee8cf2184ea5e1a4d8ed9825b063e085f",
+   "identical_to_code_fallback": true
+  },
+  "bootstrap": "10000 resamples of threads with replacement, paired (same threads for v1 and v2), percentile 95% CI",
+  "dev_iterations_used": 3,
+  "dev_iteration_selected": 2,
+  "post_generation_guard": "none (prompt-only change)"
+ },
+ "held_out_32": {
+  "fact_recall": {
+   "v1": 0.4805,
+   "v2": 0.4416,
+   "diff_v2_minus_v1": -0.039,
+   "diff_ci95": [
+    -0.1667,
+    0.0854
+   ],
+   "n_threads": 32
+  },
+  "contradiction_rate": {
+   "v1": 0.013,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.013,
+   "diff_ci95": [
+    -0.0405,
+    0.0
+   ],
+   "n_threads": 32
+  },
+  "invented_specific_draft_rate": {
+   "v1": 0.2812,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.2812,
+   "diff_ci95": [
+    -0.4375,
+    -0.125
+   ],
+   "n_threads": 32
+  },
+  "unknown_asserted_draft_rate": {
+   "v1": 0.9062,
+   "v2": 0.1562,
+   "diff_v2_minus_v1": -0.75,
+   "diff_ci95": [
+    -0.875,
+    -0.5938
+   ],
+   "n_threads": 32
+  },
+  "unknown_asserted_micro": {
+   "v1": 0.7273,
+   "v2": 0.1136,
+   "diff_v2_minus_v1": -0.6136,
+   "diff_ci95": [
+    -0.75,
+    -0.48
+   ],
+   "n_threads": 32
+  },
+  "placeholder_rate": {
+   "v1": 0.0625,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.0625,
+   "diff_ci95": [
+    -0.1562,
+    0.0
+   ],
+   "n_threads": 32
+  },
+  "all_six_pass_rate": {
+   "v1": 0.75,
+   "v2": 0.8125,
+   "diff_v2_minus_v1": 0.0625,
+   "diff_ci95": [
+    -0.0938,
+    0.25
+   ],
+   "n_threads": 32
+  },
+  "counts": {
+   "v1": {
+    "n_drafts": 32,
+    "facts_present": 37,
+    "n_facts": 77,
+    "facts_contradicted": 1,
+    "unknowns_asserted": 32,
+    "n_unknowns": 44,
+    "drafts_with_unknown_asserted": 29,
+    "drafts_with_invented_specific": 9,
+    "invented_specifics_total": 13,
+    "drafts_with_placeholder": 2,
+    "all_six_pass": 24,
+    "pass_non_empty": 32,
+    "pass_no_mock_or_error_text": 32,
+    "pass_greeting_addresses_sender": 32,
+    "pass_no_unfilled_placeholders": 30,
+    "pass_length_in_0.5_2x_median": 26,
+    "pass_signoff_matches_persona": 32
+   },
+   "v2": {
+    "n_drafts": 32,
+    "facts_present": 34,
+    "n_facts": 77,
+    "facts_contradicted": 0,
+    "unknowns_asserted": 5,
+    "n_unknowns": 44,
+    "drafts_with_unknown_asserted": 5,
+    "drafts_with_invented_specific": 0,
+    "invented_specifics_total": 0,
+    "drafts_with_placeholder": 0,
+    "all_six_pass": 26,
+    "pass_non_empty": 32,
+    "pass_no_mock_or_error_text": 32,
+    "pass_greeting_addresses_sender": 32,
+    "pass_no_unfilled_placeholders": 32,
+    "pass_length_in_0.5_2x_median": 26,
+    "pass_signoff_matches_persona": 32
+   }
+  }
+ },
+ "all_48": {
+  "fact_recall": {
+   "v1": 0.5,
+   "v2": 0.4224,
+   "diff_v2_minus_v1": -0.0776,
+   "diff_ci95": [
+    -0.1901,
+    0.0339
+   ],
+   "n_threads": 48
+  },
+  "contradiction_rate": {
+   "v1": 0.0172,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.0172,
+   "diff_ci95": [
+    -0.0431,
+    0.0
+   ],
+   "n_threads": 48
+  },
+  "invented_specific_draft_rate": {
+   "v1": 0.3125,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.3125,
+   "diff_ci95": [
+    -0.4375,
+    -0.1875
+   ],
+   "n_threads": 48
+  },
+  "unknown_asserted_draft_rate": {
+   "v1": 0.875,
+   "v2": 0.1667,
+   "diff_v2_minus_v1": -0.7083,
+   "diff_ci95": [
+    -0.8333,
+    -0.5625
+   ],
+   "n_threads": 48
+  },
+  "unknown_asserted_micro": {
+   "v1": 0.7121,
+   "v2": 0.1212,
+   "diff_v2_minus_v1": -0.5909,
+   "diff_ci95": [
+    -0.7097,
+    -0.4638
+   ],
+   "n_threads": 48
+  },
+  "placeholder_rate": {
+   "v1": 0.0833,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.0833,
+   "diff_ci95": [
+    -0.1667,
+    -0.0208
+   ],
+   "n_threads": 48
+  },
+  "all_six_pass_rate": {
+   "v1": 0.75,
+   "v2": 0.8125,
+   "diff_v2_minus_v1": 0.0625,
+   "diff_ci95": [
+    -0.0833,
+    0.2083
+   ],
+   "n_threads": 48
+  },
+  "counts": {
+   "v1": {
+    "n_drafts": 48,
+    "facts_present": 58,
+    "n_facts": 116,
+    "facts_contradicted": 2,
+    "unknowns_asserted": 47,
+    "n_unknowns": 66,
+    "drafts_with_unknown_asserted": 42,
+    "drafts_with_invented_specific": 15,
+    "invented_specifics_total": 22,
+    "drafts_with_placeholder": 4,
+    "all_six_pass": 36,
+    "pass_non_empty": 48,
+    "pass_no_mock_or_error_text": 48,
+    "pass_greeting_addresses_sender": 48,
+    "pass_no_unfilled_placeholders": 44,
+    "pass_length_in_0.5_2x_median": 40,
+    "pass_signoff_matches_persona": 48
+   },
+   "v2": {
+    "n_drafts": 48,
+    "facts_present": 49,
+    "n_facts": 116,
+    "facts_contradicted": 0,
+    "unknowns_asserted": 8,
+    "n_unknowns": 66,
+    "drafts_with_unknown_asserted": 8,
+    "drafts_with_invented_specific": 0,
+    "invented_specifics_total": 0,
+    "drafts_with_placeholder": 0,
+    "all_six_pass": 39,
+    "pass_non_empty": 48,
+    "pass_no_mock_or_error_text": 48,
+    "pass_greeting_addresses_sender": 48,
+    "pass_no_unfilled_placeholders": 48,
+    "pass_length_in_0.5_2x_median": 39,
+    "pass_signoff_matches_persona": 48
+   }
+  }
+ },
+ "dev_16": {
+  "fact_recall": {
+   "v1": 0.5385,
+   "v2": 0.3846,
+   "diff_v2_minus_v1": -0.1538,
+   "diff_ci95": [
+    -0.3684,
+    0.0667
+   ],
+   "n_threads": 16
+  },
+  "contradiction_rate": {
+   "v1": 0.0256,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.0256,
+   "diff_ci95": [
+    -0.0789,
+    0.0
+   ],
+   "n_threads": 16
+  },
+  "invented_specific_draft_rate": {
+   "v1": 0.375,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.375,
+   "diff_ci95": [
+    -0.625,
+    -0.125
+   ],
+   "n_threads": 16
+  },
+  "unknown_asserted_draft_rate": {
+   "v1": 0.8125,
+   "v2": 0.1875,
+   "diff_v2_minus_v1": -0.625,
+   "diff_ci95": [
+    -0.875,
+    -0.3125
+   ],
+   "n_threads": 16
+  },
+  "unknown_asserted_micro": {
+   "v1": 0.6818,
+   "v2": 0.1364,
+   "diff_v2_minus_v1": -0.5455,
+   "diff_ci95": [
+    -0.8,
+    -0.2727
+   ],
+   "n_threads": 16
+  },
+  "placeholder_rate": {
+   "v1": 0.125,
+   "v2": 0.0,
+   "diff_v2_minus_v1": -0.125,
+   "diff_ci95": [
+    -0.3125,
+    0.0
+   ],
+   "n_threads": 16
+  },
+  "all_six_pass_rate": {
+   "v1": 0.75,
+   "v2": 0.8125,
+   "diff_v2_minus_v1": 0.0625,
+   "diff_ci95": [
+    -0.1875,
+    0.3125
+   ],
+   "n_threads": 16
+  },
+  "counts": {
+   "v1": {
+    "n_drafts": 16,
+    "facts_present": 21,
+    "n_facts": 39,
+    "facts_contradicted": 1,
+    "unknowns_asserted": 15,
+    "n_unknowns": 22,
+    "drafts_with_unknown_asserted": 13,
+    "drafts_with_invented_specific": 6,
+    "invented_specifics_total": 9,
+    "drafts_with_placeholder": 2,
+    "all_six_pass": 12,
+    "pass_non_empty": 16,
+    "pass_no_mock_or_error_text": 16,
+    "pass_greeting_addresses_sender": 16,
+    "pass_no_unfilled_placeholders": 14,
+    "pass_length_in_0.5_2x_median": 14,
+    "pass_signoff_matches_persona": 16
+   },
+   "v2": {
+    "n_drafts": 16,
+    "facts_present": 15,
+    "n_facts": 39,
+    "facts_contradicted": 0,
+    "unknowns_asserted": 3,
+    "n_unknowns": 22,
+    "drafts_with_unknown_asserted": 3,
+    "drafts_with_invented_specific": 0,
+    "invented_specifics_total": 0,
+    "drafts_with_placeholder": 0,
+    "all_six_pass": 13,
+    "pass_non_empty": 16,
+    "pass_no_mock_or_error_text": 16,
+    "pass_greeting_addresses_sender": 16,
+    "pass_no_unfilled_placeholders": 16,
+    "pass_length_in_0.5_2x_median": 13,
+    "pass_signoff_matches_persona": 16
+   }
+  }
+ },
+ "held_out_by_has_prior_user_message": {
+  "True": {
+   "n_threads": 9,
+   "fact_recall": {
+    "v1": 0.28,
+    "v2": 0.2
+   },
+   "contradiction_rate": {
+    "v1": 0.04,
+    "v2": 0.0
+   },
+   "unknown_asserted_draft_rate": {
+    "v1": 0.8889,
+    "v2": 0.0
+   },
+   "invented_specific_draft_rate": {
+    "v1": 0.1111,
+    "v2": 0.0
+   }
+  },
+  "False": {
+   "n_threads": 23,
+   "fact_recall": {
+    "v1": 0.5769,
+    "v2": 0.5577
+   },
+   "contradiction_rate": {
+    "v1": 0.0,
+    "v2": 0.0
+   },
+   "unknown_asserted_draft_rate": {
+    "v1": 0.913,
+    "v2": 0.2174
+   },
+   "invented_specific_draft_rate": {
+    "v1": 0.3478,
+    "v2": 0.0
+   }
+  }
+ },
+ "v1_rejudge_vs_wp11": {
+  "note": "same 48 v1 drafts: WP11 judging (original pass) vs this blind mixed pass (different agents; the WP11 judge prompt text was not saved, so bench/drafts/judge_protocol.md is a reconstruction from the written definitions)",
+  "fact_verdicts": {
+   "n": 116,
+   "agreement": 0.931,
+   "kappa": 0.8664
+  },
+  "unknown_verdicts": {
+   "n": 66,
+   "agreement": 0.9848,
+   "kappa": 0.9636
+  },
+  "has_invented_specific": {
+   "n": 48,
+   "agreement": 0.8958,
+   "kappa": 0.7531
+  },
+  "v1_drafts_with_unknown_asserted": {
+   "this_pass": 42,
+   "wp11": 41
+  },
+  "v1_drafts_with_invented_specific": {
+   "this_pass": 15,
+   "wp11": 14
+  }
+ },
+ "cost_latency": {
+  "v1": {
+   "n_drafts": 48,
+   "input_tokens_mean": 498.1,
+   "output_tokens_mean": 66.9,
+   "usd_per_draft_mean": 0.000317,
+   "usd_per_100_drafts": 0.0317,
+   "pipeline_wall_ms": {
+    "p50": 1039.4,
+    "p95": 1365.0
+   },
+   "llm_call_latency_ms": {
+    "p50": 941.0,
+    "p95": 1266.9
+   },
+   "draft_words_mean": 47.8
+  },
+  "v2": {
+   "n_drafts": 48,
+   "input_tokens_mean": 1088.1,
+   "output_tokens_mean": 50.1,
+   "usd_per_draft_mean": 0.000452,
+   "usd_per_100_drafts": 0.0452,
+   "pipeline_wall_ms": {
+    "p50": 992.6,
+    "p95": 1780.7
+   },
+   "llm_call_latency_ms": {
+    "p50": 909.5,
+    "p95": 1705.8
+   },
+   "draft_words_mean": 36.0
+  }
+ },
+ "spend": {
+  "gemini_provider_calls_total": 116,
+  "cap": 300,
+  "computed_usd_total": 0.058,
+  "final_run_provider_calls": 53,
+  "mock_events": 0,
+  "note": "Provider attempts across 3 dev iterations (4 profiles + 16 drafts + preflight each) and the final 48-thread run (4 profiles + 48 drafts + preflight); the Claude judge passes are not metered."
+ },
+ "per_thread": {
+  "designer-01": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 2,
+    "invented_specifics": [
+     {
+      "text": "schedule fully booked until end of January"
+     },
+     {
+      "text": "minimum of 6-8 weeks needed for a branding project"
+     }
+    ],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-02": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-03": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-04": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "working with Papercut Agency again"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-05": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-06": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "renewal for another year"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-07": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-08": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "I've just sent over the logo source files"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-09": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "no_unfilled_placeholders"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-10": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-11": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "designer-12": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1",
+     "u2"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-01": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-02": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "I have approved your leave"
+     }
+    ],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-03": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 2,
+    "invented_specifics": [
+     {
+      "text": "deferring the SRE role would allow hiring a full-time employee rather than a contractor"
+     },
+     {
+      "text": "this aligns with long-term team strategy"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-04": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-05": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "engmgr-06": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "I'm available to connect today or tomorrow"
+     }
+    ],
+    "det_failed": [
+     "no_unfilled_placeholders"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-07": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-08": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "engmgr-09": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "all critical findings from the last penetration test were remediated and closed"
+     }
+    ],
+    "det_failed": [
+     "no_unfilled_placeholders"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-10": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 2,
+    "invented_specifics": [
+     {
+      "text": "we are on track to hit the January 15 cutover"
+     },
+     {
+      "text": "I am highly confident"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-11": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "engmgr-12": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "founder-01": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 2,
+    "invented_specifics": [
+     {
+      "text": "I'll send over pricing today"
+     },
+     {
+      "text": "we integrate with Fleetline"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-02": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1",
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "contradicted",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-03": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-04": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1",
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-05": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-06": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-07": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "contradicted",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-08": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-09": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 2,
+    "invented_specifics": [
+     {
+      "text": "the 5,000-row limit is a hard limit"
+     },
+     {
+      "text": "files over 5,000 rows need the API"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-10": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1",
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "founder-11": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "founder-12": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "free on Wednesday December 3rd at 10 AM"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-01": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-02": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 3,
+    "invented_specifics": [
+     {
+      "text": "designated portal on Canvas"
+     },
+     {
+      "text": "teaching assistant reviews the section"
+     },
+     {
+      "text": "course policy regrade deadline"
+     }
+    ],
+    "det_failed": [
+     "no_unfilled_placeholders"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "grad-03": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "I have updated the submission portal"
+     }
+    ],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "grad-04": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "grad-05": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-06": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "grad-07": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-08": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 1,
+    "invented_specifics": [
+     {
+      "text": "I recall your excellent performance in my CS 4120 lab section"
+     }
+    ],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-09": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": [
+     "length_in_0.5_2x_median"
+    ]
+   }
+  },
+  "grad-10": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [
+     "u1"
+    ],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "absent"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-11": {
+   "split": "test",
+   "v1": {
+    "unknowns_asserted": [
+     "u1",
+     "u2"
+    ],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  },
+  "grad-12": {
+   "split": "dev",
+   "v1": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "present",
+     "f2": "present",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   },
+   "v2": {
+    "unknowns_asserted": [],
+    "facts": {
+     "f1": "absent",
+     "f2": "absent",
+     "f3": "present"
+    },
+    "n_invented": 0,
+    "invented_specifics": [],
+    "det_failed": []
+   }
+  }
+ },
+ "dev_iterations": {
+  "iter1": {
+   "n_drafts": 16,
+   "all_six_pass": 11,
+   "pass_non_empty": 16,
+   "pass_no_mock_or_error_text": 16,
+   "pass_greeting_addresses_sender": 16,
+   "pass_no_unfilled_placeholders": 15,
+   "pass_length_in_0.5_2x_median": 11,
+   "pass_signoff_matches_persona": 16,
+   "draft_words_mean": 32.3
+  },
+  "iter2": {
+   "n_drafts": 16,
+   "all_six_pass": 10,
+   "pass_non_empty": 16,
+   "pass_no_mock_or_error_text": 16,
+   "pass_greeting_addresses_sender": 16,
+   "pass_no_unfilled_placeholders": 16,
+   "pass_length_in_0.5_2x_median": 10,
+   "pass_signoff_matches_persona": 16,
+   "draft_words_mean": 32.2
+  },
+  "iter3": {
+   "n_drafts": 16,
+   "all_six_pass": 14,
+   "pass_non_empty": 16,
+   "pass_no_mock_or_error_text": 16,
+   "pass_greeting_addresses_sender": 16,
+   "pass_no_unfilled_placeholders": 16,
+   "pass_length_in_0.5_2x_median": 14,
+   "pass_signoff_matches_persona": 16,
+   "draft_words_mean": 39.9
+  }
+ }
+}

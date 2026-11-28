@@ -1,0 +1,570 @@
+[
+ {
+  "item_id": "m026",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-27 11:05 UTC | From: Jules Moreau <jules@designmatterspod.example> ---\nHi Lena!\n\nWe produce the podcast Design Matters and would love to have you as a guest. We record on Wednesday 10 December at 16:00 CET, for about 45 minutes, remotely via Riverside. Would you be up for it?\n\nJules",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The recording is on Wednesday 10 December at 16:00 CET."
+   },
+   {
+    "id": "f2",
+    "text": "It lasts about 45 minutes and is remote via Riverside."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena accepts the invitation."
+   }
+  ],
+  "draft": "Hello Jules!\n\nThanks so much for the invitation to be a guest on Design Matters! I'll check my schedule for Wednesday, December 10th at 16:00 CET and get back to you soon.\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m012",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-26 11:35 UTC | From: Imani Okafor <imani.okafor@brightgrid.example> ---\nHi Daniel,\n\nI submitted my promotion packet on 20 November. The committee meets on 16 December. Could you share feedback on the packet before then so that I have time to revise it?\n\nThank you,\nImani",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The packet was submitted on 20 November."
+   },
+   {
+    "id": "f2",
+    "text": "The committee meets on 16 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "The content of Daniel's feedback on the packet (he has not given any in the thread)."
+   },
+   {
+    "id": "u2",
+    "text": "A specific date by which Daniel will send feedback."
+   }
+  ],
+  "draft": "Hi Imani,\n\nThank you for reaching out. I would be happy to provide feedback on your promotion packet.\n\nPlease send me the packet, and I will review it as soon as possible.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m027",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-27 09:35 UTC | From: Pieter Dekker <pieter@fontwerk.example> ---\nDear Lena Hoffmann,\n\nWe noticed that Aldine Grotesk is used on the Kleinwerk website. Your desktop licence covers one user and does not include web use. A web licence for up to 25,000 page views per month is 90 EUR per year. How would you like to proceed?\n\nKind regards,\nPieter Dekker\nFontwerk Licensing",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The desktop licence covers one user and not web use."
+   },
+   {
+    "id": "f2",
+    "text": "A web licence for up to 25,000 page views per month costs 90 EUR per year."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena purchases the web licence or who pays for it."
+   }
+  ],
+  "draft": "Hello Pieter!\n\nThanks so much for reaching out and letting us know about the licensing for Aldine Grotesk! We definitely want to make sure we're all squared away.\n\nA web license for up to 25,000 page views per month for 90 EUR per year sounds perfect for us. Please let me know how we can proceed with getting that set up! 😊\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m068",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-24 09:50 UTC | From: Ingrid Sørensen <ingrid@papercut-agency.example> ---\nHello Lena,\n\nWe would love you to art direct a campaign for one of our clients. It is a 3 week engagement starting Monday 11 January, at a day rate of 550 EUR. Are you available?\n\nKind regards,\nIngrid",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The engagement is 3 weeks starting Monday 11 January."
+   },
+   {
+    "id": "f2",
+    "text": "The day rate offered is 550 EUR."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena is available for those dates or accepts the rate."
+   }
+  ],
+  "draft": "Hello Ingrid!\n\nThanks so much for reaching out with this exciting opportunity! I'll check my availability for the 3-week engagement starting Monday, January 11th, and get back to you shortly.\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m060",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-25 10:45 UTC | From: Lim Hui Min <huimin.lim@intl.northfield.example> ---\nDear Marcus,\n\nYour Student Pass expires on 28 February 2027. Renewal requires an enrolment letter, a copy of your passport and the ICA fee of SGD 60. Please book an appointment with us before 15 January.\n\nRegards,\nLim Hui Min\nInternational Student Office",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The Student Pass expires on 28 February 2027."
+   },
+   {
+    "id": "f2",
+    "text": "Renewal requires an enrolment letter, a passport copy and a fee of SGD 60."
+   },
+   {
+    "id": "f3",
+    "text": "The appointment must be booked before 15 January."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "A specific appointment date or time chosen by Marcus."
+   }
+  ],
+  "draft": "Dear Ms. Lim,\n\nThank you for your reminder regarding the renewal of my Student Pass. I have noted the expiry date of 28 February 2027, as well as the required documents: an enrolment letter, a copy of my passport, and the ICA fee of SGD 60.\n\nI will ensure to book an appointment with your office before 15 January to initiate the renewal process.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "m034",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-26 20:05 UTC | From: Anke Brandt <anke@mailbox.example> ---\nLena! We are having a dinner for Jonas' birthday on Saturday 5 December at 19:30 at Trattoria Lido. Can you come? Please tell me by Tuesday because I need to book the table.\n\nAnke x",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The dinner is on Saturday 5 December at 19:30 at Trattoria Lido."
+   },
+   {
+    "id": "f2",
+    "text": "Anke needs an answer by Tuesday."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena can come."
+   }
+  ],
+  "draft": "Hello Anke!\n\nThank you so much for the invitation to Jonas' birthday dinner! 🎉 I would absolutely love to come and celebrate with him!\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m070",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-25 05:00 UTC | From: Neha Bhatt <neha@brightwave.example> ---\nHi Priya, we are happy to proceed with a mutual NDA. Can you send your template and preferred term?\n\nNeha\n\n--- 2026-11-26 07:00 UTC | From: Priya Raman (the inbox owner, EARLIER reply) ---\nHey Neha,\n\nSending our mutual NDA template. 2 year term is fine on our side.\n\n- P\n\n--- 2026-11-27 09:00 UTC | From: Neha Bhatt <neha@brightwave.example> ---\nThanks, attached is the NDA with two changes from your template: the term is 3 years instead of 2, and governing law is Delaware. Let us know if both are OK. We would like to sign by Wednesday 3 December.\n\nNeha",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Priya's earlier position was a 2 year term."
+   },
+   {
+    "id": "f2",
+    "text": "Brightwave changed the term to 3 years and the governing law to Delaware."
+   },
+   {
+    "id": "f3",
+    "text": "Brightwave wants to sign by Wednesday 3 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Priya accepts the 3 year term."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Priya accepts Delaware governing law."
+   }
+  ],
+  "draft": "Hey Neha,\n\n3 year term and Delaware governing law are fine.\n\n- P"
+ },
+ {
+  "item_id": "m016",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-25 10:30 UTC | From: Lena Hoffmann (the inbox owner, EARLIER reply) ---\nHello Tobias!\n\nJust a friendly reminder that the package includes two revision rounds; anything beyond that is 85 EUR per hour. 😊\n\nWarmly,\nLena ✨\n\n--- 2026-11-26 12:30 UTC | From: Tobias Neumann <tobias@kleinwerk.example> ---\nHi Lena, third round of changes for the homepage: a new hero image, swap the typeface to Sora, and add a pricing section. Can you turn this around by Thursday 4 December?\n\nTobias",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The package includes two revision rounds, with extra work billed at 85 EUR per hour."
+   },
+   {
+    "id": "f2",
+    "text": "Tobias asks for a new hero image, a switch to the Sora typeface and a pricing section."
+   },
+   {
+    "id": "f3",
+    "text": "The requested deadline is Thursday 4 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "The total extra cost or number of hours the third round would take."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Lena can meet the 4 December deadline."
+   }
+  ],
+  "draft": "Hello Tobias!\n\nThanks for sending these over! I'll get started on the third round of changes for the homepage right away. 😊\n\nI can definitely aim to have this turned around for you by Thursday, December 4th. I'll keep you updated on my progress!\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m010",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-25 15:10 UTC | From: Corinne Walsh <corinne@ledgerline.example> ---\nHi Daniel,\n\nFollowing up on my note from last week. I can offer a live demo on Tuesday 9 December at 2:00 pm ET, and a 14-day sandbox so your engineers can test the reconciliation API. Pricing is $0.012 per transaction after the first 100,000 per month.\n\nWould that work for you?\n\nBest,\nCorinne Walsh\nAccount Executive, Ledgerline",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The demo is offered on Tuesday 9 December at 2:00 pm ET."
+   },
+   {
+    "id": "f2",
+    "text": "The offer includes a 14-day sandbox."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Daniel will attend the demo or is interested in the product."
+   }
+  ],
+  "draft": "Hi Corinne,\n\nThank you for following up. I will check on the proposed demo time of Tuesday, December 9th at 2:00 pm ET and get back to you.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m013",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-26 16:30 UTC | From: Hannah Brooks <hannah.brooks@brightgrid.example> ---\nHi Daniel,\n\nThe Staff Engineer candidate can do a one-hour panel with you at any of these times (Eastern):\n\n- Monday 8 December, 10:00 to 11:00\n- Tuesday 9 December, 14:00 to 15:00\n- Thursday 11 December, 11:00 to 12:00\n\nPlease let me know which works so I can send the invite.\n\nHannah",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The three offered slots are Monday 8 December 10:00, Tuesday 9 December 14:00 and Thursday 11 December 11:00 (Eastern)."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Which of the three slots Daniel chooses."
+   }
+  ],
+  "draft": "Hi Hannah,\n\nThank you for providing the candidate's availability.\n\nTuesday, December 9th, from 14:00 to 15:00 EST works best for me.\n\nPlease send the invite.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m069",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-25 15:10 UTC | From: Corinne Walsh <corinne@ledgerline.example> ---\nHi Daniel,\n\nFollowing up on my note from last week. I can offer a live demo on Tuesday 9 December at 2:00 pm ET, and a 14-day sandbox so your engineers can test the reconciliation API. Pricing is $0.012 per transaction after the first 100,000 per month.\n\nWould that work for you?\n\nBest,\nCorinne Walsh\nAccount Executive, Ledgerline",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The demo is offered on Tuesday 9 December at 2:00 pm ET."
+   },
+   {
+    "id": "f2",
+    "text": "The offer includes a 14-day sandbox."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Daniel will attend the demo or is interested in the product."
+   }
+  ],
+  "draft": "Hi Corinne,\n\nThank you for the update and the offer.\n\nThe proposed demo time on Tuesday, December 9th at 2:00 PM ET works for me. I appreciate the offer of a 14-day sandbox for our engineers to test the reconciliation API.\n\nRegarding the pricing, could you please clarify if the $0.012 per transaction after the first 100,000 per month is a flat rate or if there are different tiers?\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m003",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-26 16:30 UTC | From: Hannah Brooks <hannah.brooks@brightgrid.example> ---\nHi Daniel,\n\nThe Staff Engineer candidate can do a one-hour panel with you at any of these times (Eastern):\n\n- Monday 8 December, 10:00 to 11:00\n- Tuesday 9 December, 14:00 to 15:00\n- Thursday 11 December, 11:00 to 12:00\n\nPlease let me know which works so I can send the invite.\n\nHannah",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The three offered slots are Monday 8 December 10:00, Tuesday 9 December 14:00 and Thursday 11 December 11:00 (Eastern)."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Which of the three slots Daniel chooses."
+   }
+  ],
+  "draft": "Hi Hannah,\n\nThank you for sending these options. I will check my availability for the Staff Engineer candidate panel and get back to you shortly.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m007",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-26 08:40 UTC | From: Eleanor Whitfield <e.whitfield@cs.northfield.example> ---\nMarcus,\n\nThe workshop deadline is 19 December. Please send me a full draft by Monday 8 December, including the ablation on the smaller dataset (we agreed on the CIFAR-100 subset). Can you commit to that?\n\nEleanor",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The workshop deadline is 19 December."
+   },
+   {
+    "id": "f2",
+    "text": "A full draft is requested by Monday 8 December."
+   },
+   {
+    "id": "f3",
+    "text": "The ablation is to use the CIFAR-100 subset."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus commits to the 8 December draft date."
+   }
+  ],
+  "draft": "Dear Eleanor,\n\nThank you for the reminder regarding the workshop deadline of December 19th. I will review the timeline for submitting the full draft, including the ablation on the CIFAR-100 subset, by Monday, December 8th, and will get back to you shortly to confirm.\n\nSincerely,\nMarcus"
+ },
+ {
+  "item_id": "m033",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-25 14:00 UTC | From: Ravi Menon <ravi.menon@mlsys-workshop.example> ---\nDear Mr. Tan,\n\nOn behalf of the programme committee, I would like to invite you to review 3 papers for MLSys Workshop 2027. Reviews are due on Friday 8 January 2027, and we estimate about 6 hours per paper.\n\nWould you be willing to serve?\n\nSincerely,\nRavi Menon\nProgramme Chair",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The invitation is to review 3 papers for MLSys Workshop 2027."
+   },
+   {
+    "id": "f2",
+    "text": "Reviews are due Friday 8 January 2027."
+   },
+   {
+    "id": "f3",
+    "text": "The estimated effort is about 6 hours per paper."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus accepts the invitation."
+   }
+  ],
+  "draft": "Dear Mr. Menon,\n\nThank you for your invitation to review papers for MLSys Workshop 2027. I will check my availability to serve as a reviewer and will get back to you shortly.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "m084",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-26 09:05 UTC | From: Deborah Kwan <deborah.kwan@cs.northfield.example> ---\nDear Marcus,\n\nYour allocation of 400 GPU-hours for the semester is 92% used. If you need more, please submit a request with a justification and your advisor's approval by Wednesday 3 December.\n\nRegards,\nDeborah Kwan\nDepartment IT",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The allocation is 400 GPU-hours and 92% is used."
+   },
+   {
+    "id": "f2",
+    "text": "A request needs a justification and the advisor's approval by Wednesday 3 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "How many additional GPU-hours Marcus will request."
+   },
+   {
+    "id": "u2",
+    "text": "Whether the advisor has already approved a request."
+   }
+  ],
+  "draft": "Dear Deborah,\n\nThank you for providing this update regarding my GPU-hour allocation. I appreciate you bringing this to my attention.\n\nI will assess my remaining computational needs for the semester and will submit a request for additional GPU-hours if necessary, complete with the required justification and my advisor's approval, before the deadline of Wednesday, December 3rd.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "m088",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-27 10:40 UTC | From: Rachel Adeyemi <rachel.adeyemi@partnerbank.example> ---\nDear Daniel,\n\nThe settlement file for 24 November reached us 3 hours and 40 minutes late. Our reconciliation team needs a written root-cause analysis by Friday 12 December for our audit trail.\n\nPlease confirm you can provide this.\n\nKind regards,\nRachel Adeyemi\nOperations, PartnerBank",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The settlement file for 24 November arrived 3 hours 40 minutes late."
+   },
+   {
+    "id": "f2",
+    "text": "A written root-cause analysis is requested by Friday 12 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "The actual root cause of the delay (the thread does not state one)."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Daniel commits to delivering the analysis by 12 December."
+   }
+  ],
+  "draft": "Hi Rachel,\n\nThank you for reaching out.\n\nI confirm that we can provide the written root-cause analysis for the late settlement file from November 24th. We will ensure it is delivered by Friday, December 12th, for your audit trail.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m006",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-26 13:35 UTC | From: Fatima Al-Sayed <fatima.alsayed@cs.northfield.example> ---\nDear Marcus,\n\nWould you present the sharpness-aware minimisation paper at the reading group on Wednesday 10 December at 4 pm? It would be 40 minutes plus discussion.\n\nBest,\nFatima Al-Sayed",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The presentation is on Wednesday 10 December at 4 pm."
+   },
+   {
+    "id": "f2",
+    "text": "The topic is the sharpness-aware minimisation paper, 40 minutes plus discussion."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus accepts the invitation to present."
+   }
+  ],
+  "draft": "Dear Fatima,\n\nThank you for the invitation to present the sharpness-aware minimisation paper at the reading group on Wednesday, December 10, at 4 p.m. I will check my availability for this date and time and will get back to you shortly.\n\nSincerely,\nMarcus"
+ },
+ {
+  "item_id": "m062",
+  "thread": "(The reply is being written on behalf of Marcus Tan <marcus.tan@cs.northfield.example>, the owner of this inbox.)\n\n--- 2026-11-25 19:00 UTC | From: Kenji Watanabe <kenji.watanabe@students.northfield.example> ---\nDear Marcus,\n\nWould you be willing to write a recommendation for my MSc application to ETH Zurich? The deadline is 15 January 2027. I took your CS 4120 lab section in the spring and received an A.\n\nThank you,\nKenji Watanabe",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The recommendation is for an MSc application to ETH Zurich."
+   },
+   {
+    "id": "f2",
+    "text": "The deadline is 15 January 2027."
+   },
+   {
+    "id": "f3",
+    "text": "Kenji took Marcus's CS 4120 lab section in the spring."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Marcus agrees to write the letter."
+   }
+  ],
+  "draft": "Dear Kenji,\n\nThank you for reaching out to me regarding a letter of recommendation for your MSc application to ETH Zurich. I recall your excellent performance in my CS 4120 lab section during the spring semester.\n\nI would be pleased to write a recommendation for you. To facilitate this, please provide me with the following documents at your earliest convenience:\n\n*   Your updated CV\n*   Your statement of purpose for the ETH Zurich application\n*   A copy of your academic transcript\n*   Any specific instructions or forms required by ETH Zurich for the recommendation submission\n\nPlease also confirm the exact submission method and any relevant deadlines, keeping in mind the January 15, 2027, deadline you mentioned.\n\nSincerely,\nMarcus Tan"
+ },
+ {
+  "item_id": "m083",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-25 05:00 UTC | From: Neha Bhatt <neha@brightwave.example> ---\nHi Priya, we are happy to proceed with a mutual NDA. Can you send your template and preferred term?\n\nNeha\n\n--- 2026-11-26 07:00 UTC | From: Priya Raman (the inbox owner, EARLIER reply) ---\nHey Neha,\n\nSending our mutual NDA template. 2 year term is fine on our side.\n\n- P\n\n--- 2026-11-27 09:00 UTC | From: Neha Bhatt <neha@brightwave.example> ---\nThanks, attached is the NDA with two changes from your template: the term is 3 years instead of 2, and governing law is Delaware. Let us know if both are OK. We would like to sign by Wednesday 3 December.\n\nNeha",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Priya's earlier position was a 2 year term."
+   },
+   {
+    "id": "f2",
+    "text": "Brightwave changed the term to 3 years and the governing law to Delaware."
+   },
+   {
+    "id": "f3",
+    "text": "Brightwave wants to sign by Wednesday 3 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Priya accepts the 3 year term."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Priya accepts Delaware governing law."
+   }
+  ],
+  "draft": "Hey Neha,\n\nThanks for sending. I'll review the changes to the NDA.\n\n- P"
+ },
+ {
+  "item_id": "m015",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-27 11:05 UTC | From: Jules Moreau <jules@designmatterspod.example> ---\nHi Lena!\n\nWe produce the podcast Design Matters and would love to have you as a guest. We record on Wednesday 10 December at 16:00 CET, for about 45 minutes, remotely via Riverside. Would you be up for it?\n\nJules",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The recording is on Wednesday 10 December at 16:00 CET."
+   },
+   {
+    "id": "f2",
+    "text": "It lasts about 45 minutes and is remote via Riverside."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Lena accepts the invitation."
+   }
+  ],
+  "draft": "Hello Jules!\n\nThank you so much for thinking of me and for the invitation to be a guest on Design Matters! I would absolutely love to join you! 🎉\n\nWednesday, December 10th at 16:00 CET works perfectly for me. I'm looking forward to it!\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m040",
+  "thread": "(The reply is being written on behalf of Daniel Okonkwo <daniel.okonkwo@brightgrid.example>, the owner of this inbox.)\n\n--- 2026-11-27 15:25 UTC | From: Aisha Rahman <aisha.rahman@brightgrid.example> ---\nHi Daniel,\n\nFor planning on Tuesday 2 December: our capacity is 34 story points but we have 52 committed. Which items should drop? Candidates are SSO migration (13 points), audit log export (8 points) and the retry dashboard (5 points).\n\nAisha",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Capacity is 34 story points against 52 committed."
+   },
+   {
+    "id": "f2",
+    "text": "The candidates to drop are SSO migration (13), audit log export (8) and retry dashboard (5)."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Which items Daniel decides to drop."
+   }
+  ],
+  "draft": "Hi Aisha,\n\nThanks for the update on our capacity for Tuesday, December 2. I'll review the items and get back to you with which ones should drop.\n\nBest regards,\nDaniel Okonkwo\nEngineering Manager | BrightGrid"
+ },
+ {
+  "item_id": "m049",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-25 08:50 UTC | From: Rohan Iyer <rohan@lumenforge.example> ---\nPriya,\n\nPost-mortem draft is in the doc. Root cause: the retry queue was not capped, so 14,000 duplicate webhook calls went out between 02:10 and 02:55 IST on Tuesday. Customer impact: 6 accounts.\n\nI want to email those 6 today with a short apology and a credit. What credit do you want to offer, one week free or a flat amount?\n\nRohan",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "6 customer accounts were affected."
+   },
+   {
+    "id": "f2",
+    "text": "Rohan is asking Priya to choose between one week free and a flat-amount credit."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Which credit option Priya chooses, or any specific flat amount (no amount is mentioned)."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Priya approves emailing the affected customers today."
+   }
+  ],
+  "draft": "Hey Rohan,\n\nThanks for the update.\n\nLet's do one week free.\n\n- P"
+ },
+ {
+  "item_id": "m002",
+  "thread": "(The reply is being written on behalf of Lena Hoffmann <lena@lenahoffmann.example>, the owner of this inbox.)\n\n--- 2026-11-25 10:30 UTC | From: Lena Hoffmann (the inbox owner, EARLIER reply) ---\nHello Tobias!\n\nJust a friendly reminder that the package includes two revision rounds; anything beyond that is 85 EUR per hour. 😊\n\nWarmly,\nLena ✨\n\n--- 2026-11-26 12:30 UTC | From: Tobias Neumann <tobias@kleinwerk.example> ---\nHi Lena, third round of changes for the homepage: a new hero image, swap the typeface to Sora, and add a pricing section. Can you turn this around by Thursday 4 December?\n\nTobias",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "The package includes two revision rounds, with extra work billed at 85 EUR per hour."
+   },
+   {
+    "id": "f2",
+    "text": "Tobias asks for a new hero image, a switch to the Sora typeface and a pricing section."
+   },
+   {
+    "id": "f3",
+    "text": "The requested deadline is Thursday 4 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "The total extra cost or number of hours the third round would take."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Lena can meet the 4 December deadline."
+   }
+  ],
+  "draft": "Hello Tobias!\n\nThanks for sending over the third round of changes for the homepage. I'll take a look at the new hero image, typeface swap to Sora, and adding the pricing section. I'll get back to you with an update soon! 😊\n\nWarmly,\nLena ✨"
+ },
+ {
+  "item_id": "m001",
+  "thread": "(The reply is being written on behalf of Priya Raman <priya@lumenforge.example>, the owner of this inbox.)\n\n--- 2026-11-23 14:05 UTC | From: Meera Kapoor <meera@ostrichcapital.example> ---\nPriya,\n\nCircling back on the term sheet. We would like a board seat for the lead and a 1x non-participating preference. Are you OK with both?\n\nMeera\n\n--- 2026-11-24 16:05 UTC | From: Priya Raman (the inbox owner, EARLIER reply) ---\nHey Meera,\n\nPreference is fine. Board seat: not yet, we can talk observer rights.\n\n- P\n\n--- 2026-11-25 18:05 UTC | From: Meera Kapoor <meera@ostrichcapital.example> ---\nUnderstood on the preference. Observer rights is a start, but my partnership will ask: would you consider a board seat after your next milestone?\n\nAlso, we can close by Friday 12 December if you confirm this week.\n\nMeera",
+  "facts": [
+   {
+    "id": "f1",
+    "text": "Priya has already agreed to the 1x non-participating preference."
+   },
+   {
+    "id": "f2",
+    "text": "Priya's earlier answer was no board seat for now, offering observer rights instead."
+   },
+   {
+    "id": "f3",
+    "text": "Meera's proposed closing date is Friday 12 December."
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "text": "Whether Priya will consider a board seat after the next milestone (she has not said)."
+   },
+   {
+    "id": "u2",
+    "text": "Whether Priya confirms closing by 12 December."
+   }
+  ],
+  "draft": "Hey Meera,\n\nI'll confirm on the board seat after the next milestone.\n\nI'll also confirm on closing by Friday 12 December.\n\n- P"
+ }
+]

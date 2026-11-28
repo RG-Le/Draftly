@@ -123,7 +123,8 @@ async def amain(args) -> int:
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
     ds = dseed.load_dataset()
-    config = {"dataset_manifest": man["files"], "max_llm_calls": args.max_llm_calls, "arms": ["profile", "no_profile"]}
+    config = {"dataset_manifest": man["files"], "max_llm_calls": args.max_llm_calls, "arms": args.arms.split(","),
+              "subset": args.subset}
     cfg = out / "run_config.json"
     resume = cfg.exists() and (out / "checkpoint.jsonl").exists()
     if resume and json.loads(cfg.read_text())["dataset_manifest"] != man["files"]:
@@ -152,13 +153,18 @@ async def amain(args) -> int:
         from src.pipelines.profile_pipeline import create_profile_pipeline
         from src.pipelines.draft_pipeline import create_draft_pipeline
         from src.infrastructure.llm.prompt_manager import PromptManager, _FALLBACK_PROMPTS
+        from src.pipelines.draft_pipeline import DRAFT_PROMPT_NAME
 
         # which prompt text will the real draft pipeline use?
-        tpl = await PromptManager().get_template("draft_v1")
-        fb = _FALLBACK_PROMPTS["draft_v1"]
-        prompt_info = {"draft_v1_system_sha256": hashlib.sha256(tpl["system_prompt"].encode()).hexdigest(),
-                       "draft_v1_user_template_sha256": hashlib.sha256(tpl["user_prompt_template"].encode()).hexdigest(),
+        tpl = await PromptManager().get_template(DRAFT_PROMPT_NAME)
+        fb = _FALLBACK_PROMPTS[DRAFT_PROMPT_NAME]
+        prompt_info = {"prompt_name": DRAFT_PROMPT_NAME,
+                       "system_sha256": hashlib.sha256(tpl["system_prompt"].encode()).hexdigest(),
+                       "user_template_sha256": hashlib.sha256(tpl["user_prompt_template"].encode()).hexdigest(),
                        "identical_to_code_fallback": tpl == fb}
+        print("prompt:", prompt_info)
+        if tpl != fb:
+            print("WARNING: DB prompt differs from the code fallback", file=sys.stderr)
 
         done = {c["unit"] for c in metrics._read_jsonl(out / "checkpoint.jsonl")}
         if not resume:
@@ -200,14 +206,17 @@ async def amain(args) -> int:
             else:
                 seeded["thread_ids"] = {t["id"]: str(dseed.thread_uuid(t["id"])) for t in ds["threads"]}
             draft_pipe = create_draft_pipeline()
-            for arm in ("profile", "no_profile"):
+            subset = None
+            if args.subset != "all":
+                subset = set(json.loads((DATA / "split.json").read_text(encoding="utf-8"))[args.subset])
+            for arm in args.arms.split(","):
                 if arm == "no_profile" and f"arm_switch|no_profile" not in done:
                     async with get_engine().begin() as conn:
                         await conn.execute(text("DELETE FROM user_profiles"))
                     append_jsonl(out / "checkpoint.jsonl", [{"unit": "arm_switch|no_profile", "wall_ms": 0, "n_calls": 0}])
                 for t in ds["threads"]:
                     unit = f"draft|{arm}|{t['id']}"
-                    if unit in done:
+                    if unit in done or (subset is not None and t["id"] not in subset):
                         continue
                     try:
                         r, calls = await run_draft(arm, t, seeded, draft_pipe)
@@ -252,6 +261,8 @@ def main():
     ap.add_argument("--out", default="bench/results/drafts")
     ap.add_argument("--max-llm-calls", type=int, default=300)
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--arms", default="profile,no_profile", help="comma list of: profile, no_profile (v2 runs use profile only)")
+    ap.add_argument("--subset", default="all", choices=["all", "dev", "test"], help="threads from data/split.json (dev = 16, test = 32)")
     args = ap.parse_args()
     try:
         return asyncio.run(amain(args))

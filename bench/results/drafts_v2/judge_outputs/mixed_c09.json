@@ -1,0 +1,182 @@
+[
+ {
+  "item_id": "m076",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m035",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m017",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m096",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "present"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   },
+   {
+    "id": "f3",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m039",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m055",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   },
+   {
+    "id": "f3",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m044",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "absent"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ },
+ {
+  "item_id": "m025",
+  "facts": [
+   {
+    "id": "f1",
+    "verdict": "absent"
+   },
+   {
+    "id": "f2",
+    "verdict": "present"
+   }
+  ],
+  "unknowns": [
+   {
+    "id": "u1",
+    "verdict": "not_asserted"
+   },
+   {
+    "id": "u2",
+    "verdict": "not_asserted"
+   }
+  ],
+  "invented_specifics": []
+ }
+]

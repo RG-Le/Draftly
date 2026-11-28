@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "git_sha": "d27d46ec62155823fa0675e8c5212819c93b2c06",
+  "git_branch": "bench/eval-harness",
+  "git_dirty": true,
+  "preflight": {
+    "configured_primary": "openai/google/gemini-2.5-flash",
+    "configured_fallback": "openai/google/gemini-2.5-flash-lite",
+    "answered_model": "openai/google/gemini-2.5-flash",
+    "input_tokens": 15,
+    "output_tokens": 1
+  },
+  "prompt": {
+    "prompt_name": "draft_v2",
+    "system_sha256": "45728122ba9c11487236c676b5634af2ad22d6e56f9dc409d4f68f1ceb6a6f7b",
+    "user_template_sha256": "1321842cae6b9758ee29c84521f8650ee8cf2184ea5e1a4d8ed9825b063e085f",
+    "identical_to_code_fallback": true
+  },
+  "n_drafts_recorded": 16,
+  "dataset_manifest": {
+    "personas.json": "7300149e01b6840f0e52ff5e920dfe20a5de050f13a4277548c7bbdb18dd38f6",
+    "samples.jsonl": "edeb4f74e0ac0becd13068886a46433cc67d41d5239ce474e50fb8ac016b6271",
+    "threads.jsonl": "7598cdad90791edaf198bdc0b5dbb480d79c8e887f046e16cb834ecbcef30251"
+  },
+  "mock_events": 0,
+  "llm_calls_total_attempts": 21,
+  "max_llm_calls": 40,
+  "elapsed_s_this_invocation": 34.0
+}
