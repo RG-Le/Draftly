@@ -1,0 +1,116 @@
+{
+  "judge": "Claude Fable, blind, isolated directory, v1/v2 mixed & unlabelled, did not write the prompt",
+  "protocol": "bench/drafts/judge_protocol.md",
+  "n_items": 96,
+  "held_out_test": {
+    "v1": {
+      "fact_recall": 0.5714285714285714,
+      "contradiction_rate": 0.05194805194805195,
+      "invented_specific_draft_rate": 0.9375,
+      "unknown_asserted_draft_rate": 0.9375,
+      "unknown_asserted_micro": 0.75,
+      "n_threads": 32
+    },
+    "v2": {
+      "fact_recall": 0.5064935064935064,
+      "contradiction_rate": 0.0,
+      "invented_specific_draft_rate": 0.15625,
+      "unknown_asserted_draft_rate": 0.15625,
+      "unknown_asserted_micro": 0.11363636363636363,
+      "n_threads": 32
+    },
+    "diff": {
+      "fact_recall": -0.06493506493506496,
+      "contradiction_rate": -0.05194805194805195,
+      "invented_specific_draft_rate": -0.78125,
+      "unknown_asserted_draft_rate": -0.78125,
+      "unknown_asserted_micro": -0.6363636363636364
+    },
+    "diff_ci95": {
+      "fact_recall": [
+        -0.19736842105263158,
+        0.06172839506172845
+      ],
+      "contradiction_rate": [
+        -0.10256410256410256,
+        -0.012658227848101266
+      ],
+      "invented_specific_draft_rate": [
+        -0.90625,
+        -0.625
+      ],
+      "unknown_asserted_draft_rate": [
+        -0.90625,
+        -0.625
+      ],
+      "unknown_asserted_micro": [
+        -0.7560975609756098,
+        -0.5111111111111111
+      ]
+    }
+  },
+  "all_48": {
+    "v1": {
+      "fact_recall": 0.5775862068965517,
+      "contradiction_rate": 0.05172413793103448,
+      "invented_specific_draft_rate": 0.8958333333333334,
+      "unknown_asserted_draft_rate": 0.8958333333333334,
+      "unknown_asserted_micro": 0.7424242424242424,
+      "n_threads": 48
+    },
+    "v2": {
+      "fact_recall": 0.4827586206896552,
+      "contradiction_rate": 0.008620689655172414,
+      "invented_specific_draft_rate": 0.14583333333333334,
+      "unknown_asserted_draft_rate": 0.14583333333333334,
+      "unknown_asserted_micro": 0.10606060606060606,
+      "n_threads": 48
+    },
+    "diff": {
+      "fact_recall": -0.09482758620689652,
+      "contradiction_rate": -0.04310344827586207,
+      "invented_specific_draft_rate": -0.75,
+      "unknown_asserted_draft_rate": -0.75,
+      "unknown_asserted_micro": -0.6363636363636364
+    },
+    "diff_ci95": {
+      "fact_recall": [
+        -0.2053571428571428,
+        0.01680672268907557
+      ],
+      "contradiction_rate": [
+        -0.08333333333333334,
+        -0.008928571428571428
+      ],
+      "invented_specific_draft_rate": [
+        -0.875,
+        -0.6041666666666667
+      ],
+      "unknown_asserted_draft_rate": [
+        -0.875,
+        -0.6041666666666667
+      ],
+      "unknown_asserted_micro": [
+        -0.7580645161290323,
+        -0.5081967213114754
+      ]
+    }
+  },
+  "agreement_independent_vs_self": {
+    "facts": {
+      "agreement": 0.9008620689655172,
+      "kappa": 0.8101270327011352,
+      "n": 232
+    },
+    "unknowns": {
+      "agreement": 0.9772727272727273,
+      "kappa": 0.9533678756476683,
+      "n": 132
+    },
+    "invented_any": {
+      "agreement": 0.6354166666666666,
+      "kappa": 0.2911392405063291,
+      "n": 96
+    }
+  }
+}

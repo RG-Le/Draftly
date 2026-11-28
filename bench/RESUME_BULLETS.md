@@ -106,3 +106,15 @@ The `figure used` column is hand-rounded (down where larger is better) and is de
 | 7 | held-out threads | 32 [ref: draft_eval_v2.json#meta.n_test] | 32 |
 | 7 | dev threads | 16 [ref: draft_eval_v2.json#meta.n_dev] | 16 |
 | 7 | dev iterations used | 3 [ref: draft_eval_v2.json#meta.dev_iterations_used] | 3 |
+
+
+---
+**9. Eval-driven prompt fix, independently judged (recommended version of the draft-quality bullet)**
+> Cut unsupported commitments in AI-drafted email replies from 94% to 16% of drafts, with no significant loss of fact recall. Measured on a held-out synthetic test split by a blind, independent LLM judge (κ 0.95 agreement with a second judge). Achieved through eval-driven prompt iteration on a separate dev split.
+*Interview defense:* The dev/test split was frozen with a hash before any iteration. v1 and v2 drafts were mixed and unlabelled for judging. The independent judge never saw the prompt. Caveat: n=32 synthetic threads and LLM judges only. Fact recall fell 6.5 pp, which is not significant. Cost per draft rose because the prompt is longer.
+
+| quantity | raw value | figure used |
+|---|---|---|
+| v1 unknown-asserted draft rate | 93.8% [ref: draft_eval_v2_independent.json#held_out_test.v1.unknown_asserted_draft_rate *100] | 94% |
+| v2 unknown-asserted draft rate | 15.6% [ref: draft_eval_v2_independent.json#held_out_test.v2.unknown_asserted_draft_rate *100] | 16% |
+| judge agreement on unknowns (κ) | 0.95 [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.unknowns.kappa] | 0.95 |

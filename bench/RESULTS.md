@@ -623,3 +623,33 @@ The three original `300`-VU runs ranged from 242.88 [ref: gateway_load.json#scen
 | F1, F7, F8, F9, F10, F11 | **not fixed** (out of WP9 scope) |
 
 Known gaps: the approve endpoint does not check `expectedVersion` (a user can approve a draft version they have not seen); a failure between the atomic approve and the enqueue (for example Redis down) would still leave a draft `approved`; blind PUT clients (no `expectedVersion`) now get HTTP `428`, an API break for any client other than the bundled frontend; the worker still has no Gmail-side idempotency check.
+
+## 8c. Independent re-judge of the v1→v2 prompt fix
+
+Section 8b was judged by the same agent that wrote the v2 prompt. To remove that conflict, a second judge re-scored the same 96 mixed drafts.
+- **Judge:** Claude Fable, working in an isolated directory with only the judge protocol and the unlabelled items. It had no access to the prompt or to the generation context, and it did not author the prompt.
+- **Inputs:** v1 and v2 drafts mixed together, shuffled, and without version labels.
+- **Script:** `bench/drafts/independent_rejudge.py`
+- **Results file:** `bench/results/draft_eval_v2_independent.json`
+
+**Held-out test split** (n = 32 threads [ref: draft_eval_v2_independent.json#held_out_test.v1.n_threads]), v1 → v2, paired bootstrap 95% CI over threads:
+- **Drafts asserting an unresolved decision** (an unsupported commitment): 93.8% [ref: draft_eval_v2_independent.json#held_out_test.v1.unknown_asserted_draft_rate *100] → 15.6% [ref: draft_eval_v2_independent.json#held_out_test.v2.unknown_asserted_draft_rate *100].
+  - CI on the difference: -90.6 [ref: draft_eval_v2_independent.json#held_out_test.diff_ci95.unknown_asserted_draft_rate.0 *100] to -62.5 [ref: draft_eval_v2_independent.json#held_out_test.diff_ci95.unknown_asserted_draft_rate.1 *100] pp.
+- **Unknowns asserted, micro:** 75.0% [ref: draft_eval_v2_independent.json#held_out_test.v1.unknown_asserted_micro *100] → 11.4% [ref: draft_eval_v2_independent.json#held_out_test.v2.unknown_asserted_micro *100].
+- **Contradiction rate:** 5.2% [ref: draft_eval_v2_independent.json#held_out_test.v1.contradiction_rate *100] → 0.0% [ref: draft_eval_v2_independent.json#held_out_test.v2.contradiction_rate *100].
+- **Fact recall:** 57.1% [ref: draft_eval_v2_independent.json#held_out_test.v1.fact_recall *100] → 50.6% [ref: draft_eval_v2_independent.json#held_out_test.v2.fact_recall *100].
+  - CI on the difference: -19.7 [ref: draft_eval_v2_independent.json#held_out_test.diff_ci95.fact_recall.0 *100] to 6.2 [ref: draft_eval_v2_independent.json#held_out_test.diff_ci95.fact_recall.1 *100] pp.
+  - The interval spans zero, so this is not a significant change. The direction is a decline.
+
+**Agreement between the independent judge and the self-judge (section 8b):**
+- **Unknowns:** 97.7% [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.unknowns.agreement *100] agreement, κ 0.95 [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.unknowns.kappa]. The headline metric is therefore robust to the choice of judge.
+- **Facts:** 90.1% [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.facts.agreement *100], κ 0.81 [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.facts.kappa].
+- **Invented specifics (any per draft):** only κ 0.29 [ref: draft_eval_v2_independent.json#agreement_independent_vs_self.invented_any.kappa].
+  - The two judges draw the line between "invented specific" and "asserted unknown" differently.
+  - Do **not** quote the invented-specific rate as a headline. Use the unknown-asserted rate.
+
+**Caveats:**
+- The data is synthetic, and n is 32.
+- Both judges are LLMs; there are no human ratings.
+- v2 replies are shorter and more often defer. No one has evaluated whether the deferrals are actually useful.
+- Cost per draft rose (see section 8b).
